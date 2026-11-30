@@ -10,7 +10,6 @@ namespace Airborne.Building {
         
         [HideInInspector] public RenderElementState State;
         
-        // todo: hook this up
         public readonly CastableEvent<RenderElementState> OnStateChange = new CastableEvent<RenderElementState>();
         
 #if UNITY_EDITOR
@@ -25,13 +24,11 @@ namespace Airborne.Building {
 #endif // UNITY_EDITOR
         
         public void OnRoomEnabled() {
-            if (State != RenderElementState.Disabled) {
-                gameObject.SetActive(true);
-            }
+            OnStateChange.Invoke(State);
         }
 
         public void OnRoomDisabled() {
-            gameObject.SetActive(false);
+            OnStateChange.Invoke(RenderElementState.Disabled);
         }
     }
 
