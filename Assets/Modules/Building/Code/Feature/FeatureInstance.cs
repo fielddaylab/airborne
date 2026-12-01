@@ -14,9 +14,24 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = name;
+
+            var renderElement = GetComponent<RoomRenderElement>();
+            if (renderElement) {
+                renderElement.OnStateChange.Register(OnStateChange);
+            }
+            
             return true;
         }
 
 #endif // UNITY_EDITOR
+
+        void OnStateChange(RenderElementState state) {
+            if (state == RenderElementState.Disabled) {
+                gameObject.SetActive(false);
+            }
+            else {
+                gameObject.SetActive(true);
+            }
+        }
     }
 }
