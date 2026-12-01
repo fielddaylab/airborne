@@ -16,13 +16,16 @@ namespace Airborne.Schedule {
         [NonSerialized] public PassageTimeline[] DefaultPassageTimelines;
         [NonSerialized] public ulong TimelineHash;
 
+        // Player spawn location
+        [NonSerialized] public PlayerSpawnLocation SpawnLocation = new PlayerSpawnLocation() {
+            RoomIndex = BuildingConsts.NullIndex,
+            PostIndex = BuildingConsts.NullIndex
+        };
+
         // Active timelines. Copied from default on loop start, modified from script.
         [NonSerialized] public ResidentTimeline[] LiveResidentTimelines;
         [NonSerialized] public FeatureTimeline[] LiveFeatureTimelines;
         [NonSerialized] public PassageTimeline[] LivePassageTimelines;
-
-        // Disruption trackers. Reset on loop start, modified by player actions.
-        [NonSerialized] public BitSet32 DisruptedItems;
     }
 
     /// <summary>
@@ -77,6 +80,11 @@ namespace Airborne.Schedule {
         // note: this can only be a byte as long as BuildingConsts.MaxHours <= 8
         // if expanded, please update the type accordingly
         public byte EnabledMask;
+    }
+
+    public struct PlayerSpawnLocation {
+        public byte RoomIndex;
+        public byte PostIndex;
     }
 
     static public partial class ScheduleUtility {
@@ -202,8 +210,6 @@ namespace Airborne.Schedule {
             fixed (PassageTimeline* liveSchedule = scheduler.LivePassageTimelines) {
                 Unsafe.FastCopyArray(defaultSchedule, scheduler.DefaultPassageTimelines.Length, liveSchedule);
             }
-
-            scheduler.DisruptedItems.Clear();
         }
 
         #endregion // Timeline
@@ -297,5 +303,81 @@ namespace Airborne.Schedule {
         }
 
         #endregion // Resident Info
+
+        #region Feature Info
+
+        /// <summary>
+        /// Defines if a feature is enabled during a given time block.
+        /// </summary>
+        static public void DefineFeatureEnabled(ref FeatureTimeline timeline, int index, bool enabled) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines when a feature is enabled by filling in all subsequent hours that are not set to the same value.
+        /// </summary>
+        static public void DefineFeatureEnabledFill(ref FeatureTimeline timeline, int startIndex, bool enabled) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+
+            uint castedMask = (uint) timeline.EnabledMask;
+            for (int i = startIndex; i < BuildingConsts.MaxHours; i++) {
+                if (Bits.Contains(castedMask, i) == enabled) {
+                    break;
+                }
+
+                castedMask = Bits.Set(castedMask, i, enabled);
+            }
+
+            timeline.EnabledMask = (byte) castedMask;
+        }
+
+        /// <summary>
+        /// Returns if a feature is enabled during the given time block.
+        /// </summary>
+        static public bool GetFeatureEnabled(in FeatureTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            return Bits.Contains(timeline.EnabledMask, index);
+        }
+
+        #endregion // Feature Info
+
+        #region Passage Info
+
+        /// <summary>
+        /// Defines if a passage is enabled during a given time block.
+        /// </summary>
+        static public void DefinePassageEnabled(ref PassageTimeline timeline, int index, bool enabled) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines when a passage is enabled by filling in all subsequent hours that are not set to the same value.
+        /// </summary>
+        static public void DefinePassageEnabledFill(ref PassageTimeline timeline, int startIndex, bool enabled) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+
+            uint castedMask = (uint) timeline.EnabledMask;
+            for (int i = startIndex; i < BuildingConsts.MaxHours; i++) {
+                if (Bits.Contains(castedMask, i) == enabled) {
+                    break;
+                }
+
+                castedMask = Bits.Set(castedMask, i, enabled);
+            }
+
+            timeline.EnabledMask = (byte) castedMask;
+        }
+
+        /// <summary>
+        /// Returns if a passage is enabled during the given time block.
+        /// </summary>
+        static public bool GetPassageEnabled(in PassageTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            return Bits.Contains(timeline.EnabledMask, index);
+        }
+
+        #endregion // Passage Info
     }
 }

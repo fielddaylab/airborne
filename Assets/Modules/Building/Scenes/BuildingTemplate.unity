@@ -4527,7 +4527,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4967652549294821467, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 74.240005
+      value: 42.24
       objectReference: {fileID: 0}
     - target: {fileID: 5124698107078550843, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_CurrentTarget
@@ -4539,7 +4539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5124698107078550843, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_TargetWorldOffset.Local.y
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7825423179061307598, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_Name

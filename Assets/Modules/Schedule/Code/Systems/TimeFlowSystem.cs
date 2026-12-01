@@ -1,0 +1,76 @@
+using System;
+using BeauUtil.Debugger;
+using FieldDay;
+using FieldDay.Scripting;
+using FieldDay.Systems;
+
+namespace Airborne.Schedule {
+    public sealed class TimeFlowSystem : SystemComponent {
+        public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
+            ecs.Register(&Execute,
+                new SysUpdate(GameLoopPhase.Update, 200),
+                new SysPermissions()
+                    .ReadWriteShared<TimeState>()
+                    .ReadShared<TimeScheduler>()
+                );
+        }
+
+        static private void Execute(float dt) {
+            Find.State(out TimeState state, out TimeScheduler time);
+
+            if (state.Phase < TimePhase.Observation || state.Phase > TimePhase.Mitigation) {
+                return;
+            }
+
+            // Cap deltaTime at 1 second
+            dt = Math.Min(dt, 1);
+
+            float secondsPerHour;
+            if (state.Phase == TimePhase.Mitigation) {
+                secondsPerHour = TimeState.Config.MitigationSecondsPerHour;
+            } else {
+                secondsPerHour = TimeState.Config.ObservationSecondsPerHour;
+            }
+
+            TimeFlowMode mode = state.FlowMode;
+
+            float advanceMinutes = (dt * 60) / secondsPerHour;
+            float timeScale = 0;
+            switch (mode) {
+                case TimeFlowMode.Playing:
+                    timeScale = 1;
+                    break;
+                case TimeFlowMode.FastForward:
+                    timeScale = TimeState.Config.FastForwardTimeScale;
+                    break;
+            }
+
+            if (timeScale > 0 && state.CurrentHourIndex >= time.HourCount) {
+                TimeUtility.QueueLoopEnd(state, time);
+                return;
+            }
+
+            float currentMinutes = state.CurrentMinuteAccumulator;
+
+            if (timeScale > 0) {
+                currentMinutes += advanceMinutes;
+
+                Assert.True(currentMinutes < 90); // if this advances too far at once we're in trouble
+
+                int hoursToAdvance = (int) (currentMinutes / 60f);
+                currentMinutes -= hoursToAdvance * 60;
+
+                state.CurrentMinuteAccumulator = currentMinutes;
+
+                if (hoursToAdvance > 0) {
+                    state.CurrentHourIndex += hoursToAdvance;
+                    if (state.CurrentHourIndex >= time.HourCount) {
+                        TimeUtility.QueueLoopEnd(state, time);
+                    } else {
+                        state.QueuedActions |= TimeActionFlags.LoadHour;
+                    }
+                }
+            }
+        }
+    }
+}

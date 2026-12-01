@@ -16,7 +16,7 @@ namespace Airborne.Schedule {
         [LeafMember("DefineHourRange")]
         static public void DefineHourRange(int startClockHour, int endClockHour) {
             Find.State(out TimeScheduler time);
-            ScheduleUtility.DefineHourRange(time, startClockHour, endClockHour);
+            TimeUtility.DefineHourRange(time, startClockHour, endClockHour);
         }
 
         #endregion // TIme
@@ -31,7 +31,7 @@ namespace Airborne.Schedule {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -47,7 +47,7 @@ namespace Airborne.Schedule {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -63,7 +63,7 @@ namespace Airborne.Schedule {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -79,8 +79,8 @@ namespace Airborne.Schedule {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int sourceHourIndex = ScheduleUtility.GetHourIndex(time, sourceClockHour);
-            int destHourIndex = ScheduleUtility.GetHourIndex(time, destClockHour);
+            int sourceHourIndex = TimeUtility.GetHourIndex(time, sourceClockHour);
+            int destHourIndex = TimeUtility.GetHourIndex(time, destClockHour);
 
             ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
 
@@ -95,8 +95,8 @@ namespace Airborne.Schedule {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int startHourIndex = ScheduleUtility.GetHourIndex(time, startClockHour);
-            int endHourIndex = ScheduleUtility.GetHourIndex(time, endClockHour);
+            int startHourIndex = TimeUtility.GetHourIndex(time, startClockHour);
+            int endHourIndex = TimeUtility.GetHourIndex(time, endClockHour);
 
             ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
 
@@ -108,10 +108,10 @@ namespace Airborne.Schedule {
         /// </summary>
         [LeafMember("OverrideResidentLocation")]
         static public void OverrideResidentLocation(int clockHour, StringHash32 residentName, StringHash32 roomName, StringHash32 postName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out ScheduleState state);
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
             Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -125,10 +125,10 @@ namespace Airborne.Schedule {
         /// </summary>
         [LeafMember("OverrideResidentSymptom")]
         static public void OverrideResidentSymptom(int clockHour, StringHash32 residentName, StringSlice symptomName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out ScheduleState state);
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
             Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -142,10 +142,10 @@ namespace Airborne.Schedule {
         /// </summary>
         [LeafMember("OverrideResidentScript")]
         static public void OverrideResidentScript(int clockHour, StringHash32 residentName, StringHash32 nodeId) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out ScheduleState state);
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
             Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int hourIndex = ScheduleUtility.GetHourIndex(time, clockHour);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
@@ -159,11 +159,11 @@ namespace Airborne.Schedule {
         /// </summary>
         [LeafMember("OverrideResidentCopy")]
         static public void OverrideResidentCopy(int sourceClockHour, int destClockHour, StringHash32 residentName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out ScheduleState state);
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
             Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int sourceHourIndex = ScheduleUtility.GetHourIndex(time, sourceClockHour);
-            int destHourIndex = ScheduleUtility.GetHourIndex(time, destClockHour);
+            int sourceHourIndex = TimeUtility.GetHourIndex(time, sourceClockHour);
+            int destHourIndex = TimeUtility.GetHourIndex(time, destClockHour);
 
             ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
 
@@ -172,5 +172,55 @@ namespace Airborne.Schedule {
         }
 
         #endregion // Residents
+
+        #region State Queries
+
+        /// <summary>
+        /// Returns the current hour index.
+        /// </summary>
+        [LeafMember("HourIndex")]
+        static public int GetHourIndex() {
+            Find.State(out TimeState state);
+            return state.CurrentHourIndex;
+        }
+
+        /// <summary>
+        /// Returns the number of loops the player has been through.
+        /// </summary>
+        [LeafMember("LoopCount")]
+        static public int GetLoopCount() {
+            Find.State(out TimeState state);
+            return state.LoopCount;
+        }
+
+        /// <summary>
+        /// Returns if the current phase is the mitigation phase.
+        /// </summary>
+        [LeafMember("IsMitigationPhase")]
+        static public bool IsMitigationPhase() {
+            Find.State(out TimeState state);
+            return state.Phase == TimePhase.Mitigation;
+        }
+
+        #endregion // State Queries
+
+        #region Player
+
+        /// <summary>
+        /// Defines the player's default spawn location.
+        /// </summary>
+        [LeafMember("DefinePlayerSpawn")]
+        static public void DefinePlayerSpawn(StringHash32 roomName, StringHash32 postName) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
+            Assert.True(time.IsInitializing, "Spawn state can only be adjusted on initialization");
+
+            int roomIndex = BuildingLookup.GetRoomIndex(manifest, roomName);
+            int postIndex = BuildingLookup.GetPostIndex(BuildingLookup.GetRoomInstance(manifest, roomIndex), postName);
+
+            scheduler.SpawnLocation.RoomIndex = (byte) roomIndex;
+            scheduler.SpawnLocation.PostIndex = (byte) postIndex;
+        }
+
+        #endregion // Player
     }
 }

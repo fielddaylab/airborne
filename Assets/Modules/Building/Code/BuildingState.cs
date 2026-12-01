@@ -25,6 +25,12 @@ namespace Airborne.Building {
         [NonSerialized] public BitSet32 EnabledPassages;
         [NonSerialized] public BitSet32 EnabledClues;
         [NonSerialized] public BitSet64 EnabledFeatures;
+
+        // Disruption trackers. Reset on loop start, modified by player actions.
+        [NonSerialized] public BitSet32 DisruptedItems;
+        [NonSerialized] public BitSet32 DisruptedResidents;
+        [NonSerialized] public BitSet64 DisruptedFeatures;
+        [NonSerialized] public BitSet32 DisruptedPassages;
     }
 
     public struct RuntimeRoomState {

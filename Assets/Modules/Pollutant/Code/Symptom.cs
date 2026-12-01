@@ -92,6 +92,18 @@ namespace Airborne.Pollutants {
         }
 
         #endregion // Utilities
+
+        #region Operators
+
+        static public bool operator==(Symptom a, Symptom b) {
+            return a.m_PackedValue == b.m_PackedValue;
+        }
+
+        static public bool operator !=(Symptom a, Symptom b) {
+            return a.m_PackedValue != b.m_PackedValue;
+        }
+
+        #endregion // Operators
     }
 
     /// <summary>

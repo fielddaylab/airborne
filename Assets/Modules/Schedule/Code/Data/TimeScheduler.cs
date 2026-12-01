@@ -16,7 +16,7 @@ namespace Airborne.Schedule {
         [NonSerialized] public bool IsInitializing;
     }
 
-    static public partial class ScheduleUtility {
+    static public partial class TimeUtility {
         #region Hours
 
         /// <summary>
@@ -25,6 +25,7 @@ namespace Airborne.Schedule {
         static public void DefineHourRange(TimeScheduler scheduler, int startHourClock, int endHourClock) {
             Assert.NotNullOrDestroyed(scheduler);
 
+            Assert.True(scheduler.IsInitializing, "Cannot change time range outside of initialization");
             Assert.True(scheduler.MinHour < 0 || (startHourClock == scheduler.MinHour && scheduler.MaxHour == endHourClock), "Cannot change time range without reloading level");
 
             Assert.True(endHourClock > startHourClock, "End hour {0} must be greater than start hour {1}", endHourClock, startHourClock);
