@@ -173,6 +173,24 @@ namespace Airborne.Schedule {
 
         #endregion // Residents
 
+        #region Features
+
+        /// <summary>
+        /// Schedules a feature to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("ScheduleFeatureEnabled")]
+        static public void ScheduleFeatureEnabled(int clockHour, StringHash32 featureName, bool enabled) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
+            Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
+            int featureIndex = BuildingLookup.GetFeatureIndex(manifest, featureName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref FeatureTimeline timeline = ref scheduler.DefaultFeatureTimelines[featureIndex];
+            ScheduleUtility.DefineFeatureEnabled(ref timeline, hourIndex, enabled);
+        }
+
+        #endregion // Features
+
         #region State Queries
 
         /// <summary>

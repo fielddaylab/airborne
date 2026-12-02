@@ -57,8 +57,11 @@ namespace Airborne.Scenario {
             if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.LoadHour)) {
                 if (timeState.Phase == TimePhase.Observation) {
 #if SIM_VALIDATE_DETERMINISM
-                    ScenarioUtility.CheckForDisruptions(scheduler, building, sim.TickCount);
-                    
+                    ScenarioUtility.CheckForResidentDisruptions(scheduler, building, sim.TickCount);
+                    Assert.False(ScenarioUtility.AreResidentsOrItemsDisrupted(building), "Residents or items have been disrupted in Observation Phase");
+
+                    ScenarioUtility.CheckForSimulationDisruptions(scheduler, building, sim.TickCount);
+                    Assert.False(ScenarioUtility.AreSimulationElementsDisrupted())
 #else
                     SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
 #endif // SIM_VALIDATE_DETERMINISM

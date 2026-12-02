@@ -100,24 +100,11 @@ namespace Airborne.Scenario {
         #region Disruptions
 
         /// <summary>
-        /// Checks for any disrupted residents, features, and 
+        /// Checks for any disrupted features and passages
         /// </summary>
-        static public unsafe void CheckForDisruptions(ActorScheduler scheduler, BuildingState building, int hourIndex) {
+        static public unsafe void CheckForSimulationDisruptions(ActorScheduler scheduler, BuildingState building, int hourIndex) {
             Assert.NotNullOrDestroyed(scheduler);
             Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "Hour index {0} out of range", hourIndex);
-
-            for (int residentIndex = 0; residentIndex < scheduler.DefaultResidentTimelines.Length; residentIndex++) {
-                ResidentTimeBlock blockDefault = scheduler.DefaultResidentTimelines[residentIndex][hourIndex];
-                RuntimeResidentState blockCurrent = building.Residents[residentIndex];
-
-                if (blockDefault.RoomIndex != blockCurrent.RoomIndex
-                    | blockDefault.PostIndex != blockCurrent.PostIndex
-                    | blockDefault.Symptom != blockCurrent.Symptom
-                    | blockDefault.Flags != blockCurrent.Flags
-                    | blockDefault.ScriptNode != blockCurrent.ScriptNode) {
-                    building.DisruptedResidents.Set(residentIndex);
-                }
-            }
 
             int hourBitMask = (1 << hourIndex);
 
@@ -141,12 +128,33 @@ namespace Airborne.Scenario {
         }
 
         /// <summary>
-        /// Returns if any passages, features, or residents have been disrupted.
+        /// Checks for any disrupted residents
         /// </summary>
-        static public bool AreTrackedElementsDisrupted(BuildingState state) {
+        static public unsafe void CheckForResidentDisruptions(ActorScheduler scheduler, BuildingState building, int hourIndex) {
+            Assert.NotNullOrDestroyed(scheduler);
+            Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "Hour index {0} out of range", hourIndex);
+
+            for (int residentIndex = 0; residentIndex < scheduler.DefaultResidentTimelines.Length; residentIndex++) {
+                ResidentTimeBlock blockDefault = scheduler.DefaultResidentTimelines[residentIndex][hourIndex];
+                RuntimeResidentState blockCurrent = building.Residents[residentIndex];
+
+                if (blockDefault.RoomIndex != blockCurrent.RoomIndex
+                    | blockDefault.PostIndex != blockCurrent.PostIndex
+                    | blockDefault.Symptom != blockCurrent.Symptom
+                    | blockDefault.Flags != blockCurrent.Flags
+                    | blockDefault.ScriptNode != blockCurrent.ScriptNode) {
+                    building.DisruptedResidents.Set(residentIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns if any residents or items have been disrupted.
+        /// </summary>
+        static public bool AreResidentsOrItemsDisrupted(BuildingState state) {
             Assert.NotNullOrDestroyed(state);
 
-            return !state.DisruptedFeatures.IsEmpty | !state.DisruptedPassages.IsEmpty | !state.DisruptedResidents.IsEmpty | !state.DisruptedItems.IsEmpty;
+            return !state.DisruptedResidents.IsEmpty | !state.DisruptedItems.IsEmpty;
         }
 
         /// <summary>
