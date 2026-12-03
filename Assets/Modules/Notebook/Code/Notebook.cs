@@ -1,3 +1,4 @@
+using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
 using FieldDay;
@@ -90,53 +91,14 @@ namespace Airborne
                 if (notebook.CurrDataAllocations.Count != 0
                     && notebook.CurrCategoryId != pageCategoryId)
                 {
-                    SerializablePool<VTSDataBase> pool = null;
-                    switch (notebook.CurrCategoryId)
-                    {
-                        case PageCategoryId.Resident:
-                            pool = dataPools.ResidentPool;
-                            break;
-                        case PageCategoryId.Feature:
-                            pool = dataPools.FeaturePool;
-                            break;
-                        case PageCategoryId.Meter:
-                            pool = dataPools.MeterPool;
-                            break;
-                        default:
-                            break;
-                    }
-
-                    for (int i = 0; i < notebook.CurrDataAllocations.Count; i++)
-                    {
-                        pool.Free(notebook.CurrDataAllocations[i]);
-                    }
-                    notebook.CurrDataAllocations.Clear();
+                    VTSDataPoolsUtility.ClearPoolAllocs(dataPools, notebook);
                 }
 
                 // create new pool allocations if not the same category
                 if (notebook.CurrCategoryId != pageCategoryId)
                 {
                     // create new allocations of the correct category
-                    SerializablePool<VTSDataBase> pool = null;
-                    switch (pageCategoryId)
-                    {
-                        case PageCategoryId.Resident:
-                            pool = dataPools.ResidentPool;
-                            break;
-                        case PageCategoryId.Feature:
-                            pool = dataPools.FeaturePool;
-                            break;
-                        case PageCategoryId.Meter:
-                            pool = dataPools.MeterPool;
-                            break;
-                        default:
-                            break;
-                    }
-
-                    for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
-                    {
-                        notebook.CurrDataAllocations.Add(pool.Alloc());
-                    }
+                    VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
 
                 // populate the allocations with relevant data
@@ -144,12 +106,36 @@ namespace Airborne
                 {
                     var slot = notebook.VerticalTimeline.Slots[i];
 
-                    // reset bg based on inventory state
-                    // reset data based on page flags
-                        // feature data
-                        // resident data
-                        // meter data
-                    // reset icons based on inventory state
+                    // TODO: reset bg based on inventory state
+
+                    // TODO: reset data based on page flags
+                    if ((pageConfig.Flags & NotebookPageFlags.Resident) != 0) 
+                    {
+                        // TODO: get data from specifierId lookup
+                        // -- TEMP --
+                        ResidentTimeBlock residentData = new ResidentTimeBlock();
+                        // -- /TEMP --
+                        VTSDataUtility.PopulateResidentData(residentData);
+                    }
+                    else if ((pageConfig.Flags & NotebookPageFlags.Feature) != 0)
+                    {
+                        // TODO: get data from specifierId lookup
+                        // -- TEMP --
+                        VTSFeatureData featureData = new VTSFeatureData();
+                        // -- /TEMP --
+                        VTSDataUtility.PopulateFeatureData(featureData);
+                    }
+                    else if ((pageConfig.Flags & NotebookPageFlags.Meter) != 0)
+                    {
+                        // TODO: get data from specifierId lookup
+                        // -- TEMP --
+                        VTSMeterData meterData = new VTSMeterData();
+                        // -- /TEMP --
+                        VTSDataUtility.PopulateMeterData(meterData);
+                    }
+
+                    // TODO: reset location icons based on inventory state
+
                 }
             }
 

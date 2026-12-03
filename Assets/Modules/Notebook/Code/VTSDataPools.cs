@@ -46,5 +46,54 @@ namespace Airborne
                 pool = null;
             }
         }
+
+        public static void ClearPoolAllocs(VTSDataPools dataPools, Notebook notebook)
+        {
+            SerializablePool<VTSDataBase> pool = null;
+            switch (notebook.CurrCategoryId)
+            {
+                case PageCategoryId.Resident:
+                    pool = dataPools.ResidentPool;
+                    break;
+                case PageCategoryId.Feature:
+                    pool = dataPools.FeaturePool;
+                    break;
+                case PageCategoryId.Meter:
+                    pool = dataPools.MeterPool;
+                    break;
+                default:
+                    break;
+            }
+
+            for (int i = 0; i < notebook.CurrDataAllocations.Count; i++)
+            {
+                pool.Free(notebook.CurrDataAllocations[i]);
+            }
+            notebook.CurrDataAllocations.Clear();
+        }
+
+        public static void CreatePoolAllocs(VTSDataPools dataPools, Notebook notebook, PageCategoryId pageCategoryId)
+        {
+            SerializablePool<VTSDataBase> pool = null;
+            switch (pageCategoryId)
+            {
+                case PageCategoryId.Resident:
+                    pool = dataPools.ResidentPool;
+                    break;
+                case PageCategoryId.Feature:
+                    pool = dataPools.FeaturePool;
+                    break;
+                case PageCategoryId.Meter:
+                    pool = dataPools.MeterPool;
+                    break;
+                default:
+                    break;
+            }
+
+            for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
+            {
+                notebook.CurrDataAllocations.Add(pool.Alloc());
+            }
+        }
     }
 }
