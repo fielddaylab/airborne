@@ -143,7 +143,7 @@ namespace Airborne.Schedule {
                 state.QueuedActions |= TimeActionFlags.EvaluateMitigation;
             }
             state.CurrentHourIndex = time.HourCount;
-            state.CurrentMinuteAccumulator = 60;
+            state.CurrentMinuteAccumulator = 0;
             state.FlowMode = TimeFlowMode.Stopped;
             state.Phase = TimePhase.Ended;
         }

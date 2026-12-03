@@ -95,7 +95,7 @@ namespace Airborne.Schedule {
         /// <summary>
         /// Copies a resident's schedule over a specific range.
         /// </summary>
-        [LeafMember("CoopyResidentScheduleRange")]
+        [LeafMember("CopyResidentScheduleRange")]
         static public void CopyResidentScheduleRange(int startClockHour, int endClockHour, StringHash32 residentName) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
 

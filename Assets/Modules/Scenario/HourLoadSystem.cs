@@ -15,7 +15,7 @@ namespace Airborne.Scenario {
     public sealed class HourLoadSystem : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
             ecs.Register(&Update,
-                new SysUpdate(GameLoopPhase.LateUpdate, -1000),
+                new SysUpdate(GameLoopPhase.Update, 500),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
                     .ReadWriteShared<Simulator>()

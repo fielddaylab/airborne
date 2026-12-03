@@ -1,10 +1,8 @@
 using System;
-using Airborne.Inventory;
 using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
-using FieldDay.Collections;
 using FieldDay.SharedState;
 
 namespace Airborne.Building {
@@ -34,6 +32,7 @@ namespace Airborne.Building {
         [NonSerialized] public BitSet32 DisruptedPassages;
 
         // Visual update queue
+        [NonSerialized] public bool PauseVisualUpdates = false;
         [NonSerialized] public BitSet32 QueuedResidentVisualUpdates;
         [NonSerialized] public BitSet32 QueuedPassageVisualUpdates;
         [NonSerialized] public BitSet64 QueuedFeatureVisualUpdates;
@@ -79,32 +78,6 @@ namespace Airborne.Building {
         }
 
         #endregion // Initialization
-
-        #region Residents
-
-        static public void SyncResidentVisualPositions(BuildingState buildingState, BuildingManifest manifest) {
-            Assert.NotNullOrDestroyed(buildingState);
-            Assert.NotNullOrDestroyed(manifest);
-
-            int residentCount = manifest.Residents.Length;
-            for (int residentIndex = 0; residentIndex < residentCount; residentIndex++) {
-                RuntimeResidentState state = buildingState.Residents[residentIndex];
-                Resident instance = manifest.Residents[residentIndex];
-
-                if ((state.Flags & ResidentTimeBlockFlags.Hidden) != 0) {
-                    instance.gameObject.SetActive(false);
-                } else {
-                    instance.gameObject.SetActive(true);
-
-                    RoomInstance room = BuildingLookup.GetRoomInstance(manifest, state.RoomIndex);
-                    ActionPost post = BuildingLookup.GetPostInstance(room, state.PostIndex);
-
-                    instance.transform.position = post.transform.position;
-                }
-            }
-        }
-
-        #endregion // Residents
 
         #region Items
 
@@ -223,5 +196,38 @@ namespace Airborne.Building {
         }
 
         #endregion // Visual Update Queues
+
+        #region Visual Updates
+
+        static public void UpdateResidentVisuals(Resident instance, RuntimeResidentState state, BuildingManifest manifest) {
+            if ((state.Flags & ResidentTimeBlockFlags.Hidden) != 0) {
+                instance.gameObject.SetActive(false);
+            } else {
+                instance.gameObject.SetActive(true);
+
+                RoomInstance room = BuildingLookup.GetRoomInstance(manifest, state.RoomIndex);
+                ActionPost post = BuildingLookup.GetPostInstance(room, state.PostIndex);
+
+                instance.transform.position = post.transform.position;
+            }
+        }
+
+        static public void UpdateFeatureVisuals(FeatureInstance instance, bool isEnabled, BuildingManifest manifest) {
+            
+        }
+
+        static public void UpdatePassageVisuals(PassageInstance instance, bool isEnabled, BuildingManifest manifest) {
+
+        }
+
+        static public void UpdateItemVisuals(ItemInstance instance, bool isEnabled, RuntimeItemState itemState, BuildingManifest manifest) {
+
+        }
+
+        static public void UpdateClueVisuals(ClueInstance instance, bool isEnabled, BuildingManifest manifest) {
+
+        }
+
+        #endregion // Visual Updates
     }
 }

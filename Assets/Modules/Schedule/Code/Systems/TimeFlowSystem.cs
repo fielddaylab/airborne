@@ -55,7 +55,7 @@ namespace Airborne.Schedule {
             if (timeScale > 0) {
                 currentMinutes += advanceMinutes;
 
-                Assert.True(currentMinutes < 90); // if this advances too far at once we're in trouble
+                Assert.True(currentMinutes < 120); // if this advances too far at once we're in trouble
 
                 int hoursToAdvance = (int) (currentMinutes / 60f);
                 currentMinutes -= hoursToAdvance * 60;

@@ -82,14 +82,11 @@ namespace Airborne
 
         static private void DebugJumpToTimeIndex(int index) {
             Find.State(out BuildingManifest manifest, out BuildingState state, out ActorScheduler scheduler);
-            ScenarioUtility.ApplyActorSchedulesToState(index, scheduler, state);
-            Find.State(out Simulator simulator, out SimulationCache cache);
-            SimulatorUtility.UnpackFromCache(cache, simulator, index);
+            Find.State(out Simulator simulator, out SimulationCache cache, out TimeState timeState);
 
-            BuildingUtility.SyncResidentVisualPositions(state, manifest);
-
-            Find.State(out TimeState timeState);
             timeState.CurrentHourIndex = index;
+            SimulatorUtility.UnpackFromCache(cache, simulator, index);
+            ScenarioUtility.ApplyActorSchedulesToState(index, scheduler, state);
         }
     }
 }
