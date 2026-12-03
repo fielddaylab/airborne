@@ -26,23 +26,23 @@ namespace Airborne
 
     public static class VTSDataPoolsUtility
     {
-        public static void LookupPoolFromFlags(VTSDataPools pools, NotebookPageFlags flags, out SerializablePool<VTSDataBase> pool)
+        public static void LookupPoolFromCategory(VTSDataPools pools, PageCategoryId category, out SerializablePool<VTSDataBase> pool)
         {
-            if ((flags & NotebookPageFlags.Resident) != 0)
+            if (category == PageCategoryId.Resident)
             {
                 pool = pools.ResidentPool;
             }
-            else if ((flags & NotebookPageFlags.Feature) != 0)
+            else if (category == PageCategoryId.Feature)
             {
                 pool = pools.FeaturePool;
             }
-            else if ((flags & NotebookPageFlags.Meter) != 0)
+            else if (category == PageCategoryId.Meter)
             {
                 pool = pools.MeterPool;
             }
             else
             {
-                Debug.LogError("[VTSDataPools] No pool found with lookup of flags " + flags);
+                Debug.LogError("[VTSDataPools] No pool found with lookup of flags " + category);
                 pool = null;
             }
         }

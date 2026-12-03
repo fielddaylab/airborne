@@ -11,11 +11,6 @@ namespace Airborne
     {
         None = 0,
         Timeline = 1,
-        Resident = 1 << 1,
-        Feature = 1 << 2,
-        Meter = 1 << 3,
-        Pollutant = 1 << 4,
-        Theory = 1 << 5,
     }
 
     public struct NotebookHeader
@@ -30,7 +25,9 @@ namespace Airborne
         None,
         Resident,
         Feature,
-        Meter
+        Meter,
+        Pollutant,
+        Theory
     }
 
     public class NotebookPageConfig : MonoBehaviour

@@ -85,7 +85,7 @@ namespace Airborne
             {
                 // get relevant data pools
                 var dataPools = Find.State<VTSDataPools>();
-                VTSDataPoolsUtility.LookupPoolFromFlags(dataPools, pageConfig.Flags, out var dataPool);
+                VTSDataPoolsUtility.LookupPoolFromCategory(dataPools, pageConfig.PageCategoryId, out var dataPool);
 
                 // clear existing pool allocations if any exist and are not the same category
                 if (notebook.CurrDataAllocations.Count != 0
@@ -109,7 +109,7 @@ namespace Airborne
                     // TODO: reset bg based on inventory state
 
                     // TODO: reset data based on page flags
-                    if ((pageConfig.Flags & NotebookPageFlags.Resident) != 0) 
+                    if (pageConfig.PageCategoryId == PageCategoryId.Resident) 
                     {
                         // TODO: get data from specifierId lookup
                         // -- TEMP --
@@ -117,7 +117,7 @@ namespace Airborne
                         // -- /TEMP --
                         VTSDataUtility.PopulateResidentData(residentData);
                     }
-                    else if ((pageConfig.Flags & NotebookPageFlags.Feature) != 0)
+                    else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
                     {
                         // TODO: get data from specifierId lookup
                         // -- TEMP --
@@ -125,7 +125,7 @@ namespace Airborne
                         // -- /TEMP --
                         VTSDataUtility.PopulateFeatureData(featureData);
                     }
-                    else if ((pageConfig.Flags & NotebookPageFlags.Meter) != 0)
+                    else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
                         // TODO: get data from specifierId lookup
                         // -- TEMP --

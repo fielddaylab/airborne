@@ -187,10 +187,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bed7946688c3014c84c4051556ea493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PageCategoryId:
-    m_Source: Theory
-    m_HashValue: 2660566056
-  Flags: 32
+  PageCategoryId: 5
+  Flags: 0
 --- !u!1 &1677600685442022604
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,8 +245,10 @@ MonoBehaviour:
   PrimaryHeaderText: {fileID: 5889201526434932556}
   SecondaryHeaderText: {fileID: 1689142814958034513}
   VerticalTimeline: {fileID: 4977094372203486662}
+  CurrCategoryId: 0
   CurrSpecifierId:
     m_HashValue: 0
+  CurrDataAllocations: []
 --- !u!114 &4471075441498018408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,10 +288,6 @@ MonoBehaviour:
     m_DefaultPoolRoot: {fileID: 0}
     m_DefaultSpawnRoot: {fileID: 0}
     m_ResetTransformOnAlloc: 1
-  Entries:
-  - Flags: 2
-  - Flags: 4
-  - Flags: 8
 --- !u!1 &2392723227239709437
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,10 +336,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bed7946688c3014c84c4051556ea493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PageCategoryId:
-    m_Source: Resident
-    m_HashValue: 642995585
-  Flags: 3
+  PageCategoryId: 1
+  Flags: -1
 --- !u!1 &2794577070517447171
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,10 +386,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bed7946688c3014c84c4051556ea493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PageCategoryId:
-    m_Source: Meter
-    m_HashValue: 2539364994
-  Flags: 9
+  PageCategoryId: 3
+  Flags: -1
 --- !u!1 &3328212402677227650
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,10 +436,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bed7946688c3014c84c4051556ea493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PageCategoryId:
-    m_Source: Pollutant
-    m_HashValue: 3378933106
-  Flags: 16
+  PageCategoryId: 4
+  Flags: 0
 --- !u!1 &4068024652906770441
 GameObject:
   m_ObjectHideFlags: 0
@@ -496,10 +486,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bed7946688c3014c84c4051556ea493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PageCategoryId:
-    m_Source: Feature
-    m_HashValue: 4270916317
-  Flags: 5
+  PageCategoryId: 2
+  Flags: -1
 --- !u!1 &5181931523616754284
 GameObject:
   m_ObjectHideFlags: 0
