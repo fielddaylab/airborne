@@ -34,6 +34,13 @@ namespace Airborne.Pollutants {
     }
 
     static public partial class SimulatorUtility {
+        public const bool ShouldValidateWithCache =
+#if SIM_VALIDATE_DETERMINISM
+            true;
+#else
+            false;
+#endif // SIM_VALIDATE_DETERMINISM
+
         static public void AllocateCache(SimulationCache cache, int roomCount) {
             Assert.NotNullOrDestroyed(cache);
             Assert.True(cache.RoomConditions == null, "Cache already initialized");
@@ -41,10 +48,11 @@ namespace Airborne.Pollutants {
             cache.RoomConditions = new RecordedRoomLevels[roomCount];
         }
 
-        static public void RecordToCache(SimulationCache cache, Simulator simulator, int hourIndex) {
+        static public void RecordToCache(SimulationCache cache, Simulator simulator) {
             Assert.NotNullOrDestroyed(cache);
             Assert.NotNullOrDestroyed(simulator);
 
+            int hourIndex = simulator.TickCount;
             int roomCount = simulator.RoomConditions.Current.Length;
             for(int roomIndex = 0; roomIndex < roomCount; roomIndex++) {
                 ref CompressedPollutantLevels compressed = ref cache.RoomConditions[roomIndex][hourIndex];
@@ -61,13 +69,16 @@ namespace Airborne.Pollutants {
                 CompressedPollutantLevels compressed = cache.RoomConditions[roomIndex][hourIndex];
                 simulator.RoomConditions.Current[roomIndex] = SimulatorUtility.DecompressLevels(compressed);
             }
+
+            simulator.TickCount = hourIndex;
         }
 
 #if !SIM_VALIDATE_DETERMINISM
         [System.Diagnostics.Conditional("__NEVER")]
 #endif // !SIM_VALIDATE_DETERMINISM
-        static public void ValidateWithCache(SimulationCache cache, Simulator simulator, int hourIndex) {
+        static public void ValidateWithCache(SimulationCache cache, Simulator simulator) {
 #if SIM_VALIDATE_DETERMINISM
+            int hourIndex = simulator.TickCount;
             int roomCount = simulator.RoomConditions.Current.Length;
             BitSet32 erroredRooms = default;
             for (int roomIndex = 0; roomIndex < roomCount; roomIndex++) {

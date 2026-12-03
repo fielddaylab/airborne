@@ -91,7 +91,58 @@ namespace Airborne.Pollutants {
             return SymptomSeverity.Minor;
         }
 
+        /// <summary>
+        /// Returns the script name of the given type.
+        /// </summary>
+        static public StringHash32 GetScriptName(SymptomType type) {
+            return SymptomNames.Type_Hashes_Script[(int)type];
+        }
+
+        /// <summary>
+        /// Returns the script name of the given type.
+        /// </summary>
+        static public StringHash32 GetScriptName(SymptomSeverity type) {
+            if (type == SymptomSeverity.Major) {
+                return SymptomNames.Severity_Major_Script;
+            }
+            return SymptomNames.Severity_Minor_Script;
+        }
+
         #endregion // Utilities
+
+        #region Overrides
+
+        public override bool Equals(object obj) {
+            if (obj is Symptom) {
+                return m_PackedValue == ((Symptom) obj).m_PackedValue;
+            }
+            return false;
+        }
+
+        public override int GetHashCode() {
+            return m_PackedValue;
+        }
+
+        public override string ToString() {
+            if (Type == SymptomType.None) {
+                return "None";
+            }
+            return string.Format("{0} {1}", Severity.ToString(), Type.ToString());
+        }
+
+        #endregion // Overrides
+
+        #region Operators
+
+        static public bool operator==(Symptom a, Symptom b) {
+            return a.m_PackedValue == b.m_PackedValue;
+        }
+
+        static public bool operator !=(Symptom a, Symptom b) {
+            return a.m_PackedValue != b.m_PackedValue;
+        }
+
+        #endregion // Operators
     }
 
     /// <summary>
@@ -144,6 +195,9 @@ namespace Airborne.Pollutants {
         static public readonly StringHash32 Severity_Major = StringHash32.CaseInsensitive("Major");
         static public readonly StringHash32 Severity_Minor = StringHash32.CaseInsensitive("Minor");
 
+        static public readonly StringHash32 Severity_Major_Script = "Major";
+        static public readonly StringHash32 Severity_Minor_Script = "Minor";
+
         // keep this in parallel with SymptomType
         static public readonly StringHash32[] Type_Hashes = new StringHash32[] {
             StringHash32.CaseInsensitive("None"),
@@ -158,6 +212,21 @@ namespace Airborne.Pollutants {
             StringHash32.CaseInsensitive("Cough"),
             StringHash32.CaseInsensitive("AirwayIrritation"),
             StringHash32.CaseInsensitive("Fatigue"),
+        };
+
+        static public readonly StringHash32[] Type_Hashes_Script = new StringHash32[] {
+            "None",
+            "Fainting",
+            "Headache",
+            "ShortnessOfBreath",
+            "Dizziness",
+            "EyeIrritation",
+            "ChestPain",
+            "Nausea",
+            "Confusion",
+            "Cough",
+            "AirwayIrritation",
+            "Fatigue",
         };
     }
 }

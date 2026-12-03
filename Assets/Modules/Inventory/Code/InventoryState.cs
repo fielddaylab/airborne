@@ -5,9 +5,10 @@ using FieldDay.SharedState;
 using BeauUtil;
 using Airborne.Pollutants;
 using BeauUtil.Debugger;
+using FieldDay.Data;
 
 namespace Airborne.Inventory {
-    public sealed class InventoryState : SharedStateComponent {
+    public sealed class InventoryState : SharedStateComponent, IByteSerializable {
         // asserts for items and clues counts
         private const byte StaticAssert_RoomsIs16 = (BuildingConsts.MaxRooms <= 16 ? 0 : -1);
         private const byte StaticAssert_ItemsIs32 = (BuildingConsts.MaxItems <= 32 ? 0 : -1);
@@ -19,8 +20,27 @@ namespace Airborne.Inventory {
         [NonSerialized] public FeatureInventory[] Features;
 
         [NonSerialized] public ushort RoomsObservedBits;
+        [NonSerialized] public ushort ResidentsObservedBits;
+        [NonSerialized] public BitSet32 PassagesObservedBits;
+        [NonSerialized] public BitSet64 FeaturesObservedBits;
+
         [NonSerialized] public BitSet32 ItemsCollected;
         [NonSerialized] public BitSet32 CluesCollected;
+
+        [NonSerialized] public int MetersUsed;
+
+        [NonSerialized] public InventoryDirtyFlags DirtyBits;
+
+        public const int Version = 1;
+
+        void IByteReadable.ReadFrom(ref ByteReader reader) {
+            int version = 0;
+            reader.Read(ref version);
+        }
+
+        void IByteWritable.WriteTo(ref ByteWriter writer) {
+            writer.Write(Version);
+        }
     }
 
     public struct ResidentInventory {
@@ -39,7 +59,20 @@ namespace Airborne.Inventory {
         public RecordedRoomLevels RoomLevels;
     }
 
+    [Flags]
+    public enum InventoryDirtyFlags {
+        Items = 0x01,
+        Clues = 0x02,
+        Rooms = 0x04,
+        Residents = 0x10,
+        Passages = 0x20,
+        Features = 0x40,
+        RoomPollutants = 0x80
+    }
+
     static public partial class InventoryUtility {
+        #region Initialization
+
         /// <summary>
         /// Allocates buffers for the player's inventory state.
         /// </summary>
@@ -57,13 +90,64 @@ namespace Airborne.Inventory {
             inv.CluesCollected = default;
         }
 
+        #endregion // Initialization
+
+        #region Items
+
+        /// <summary>
+        /// Returns if the player has a certain item in their inventory.
+        /// </summary>
+        static public bool HasItem(InventoryState inv, int itemIndex) {
+            Assert.NotNullOrDestroyed(inv);
+            Assert.True(itemIndex >= 0 && itemIndex < BuildingConsts.MaxItems, "Index {0} out of range");
+
+            return inv.ItemsCollected.IsSet(itemIndex);
+        }
+
+        /// <summary>
+        /// Adds an item to the player's inventory.
+        /// </summary>
+        static public bool AddItem(InventoryState inv, int itemIndex) {
+            Assert.NotNullOrDestroyed(inv);
+            Assert.True(itemIndex >= 0 && itemIndex < BuildingConsts.MaxItems, "Index {0} out of range");
+
+            if (!inv.ItemsCollected.IsSet(itemIndex)) {
+                inv.ItemsCollected.Set(itemIndex);
+                inv.DirtyBits |= InventoryDirtyFlags.Items;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Removes an item from the player's inventory.
+        /// </summary>
+        static public bool RemoveItem(InventoryState inv, int itemIndex) {
+            Assert.NotNullOrDestroyed(inv);
+            Assert.True(itemIndex >= 0 && itemIndex < BuildingConsts.MaxItems, "Index {0} out of range");
+
+            if (inv.ItemsCollected.IsSet(itemIndex)) {
+                inv.ItemsCollected.Unset(itemIndex);
+                inv.DirtyBits |= InventoryDirtyFlags.Items;
+                return true;
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// Clears the player's inventory of items.
         /// </summary>
         static public void ClearItems(InventoryState inv) {
             Assert.NotNullOrDestroyed(inv);
-            
-            inv.ItemsCollected.Clear();
+
+            if (!inv.ItemsCollected.IsEmpty) {
+                inv.ItemsCollected.Clear();
+                inv.DirtyBits |= InventoryDirtyFlags.Items;
+            }
         }
+
+        #endregion // Items
     }
 }

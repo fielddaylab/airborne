@@ -1,13 +1,9 @@
 using System;
-using System.Collections.Generic;
 using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay.SharedState;
-using ScriptableBake;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Airborne.Building {
     /// <summary>
@@ -23,8 +19,25 @@ namespace Airborne.Building {
         [NonSerialized] public RuntimeMeterState[] Meters;
 
         [NonSerialized] public BitSet32 EnabledPassages;
-        [NonSerialized] public BitSet32 EnabledClues;
         [NonSerialized] public BitSet64 EnabledFeatures;
+        [NonSerialized] public BitSet32 EnabledItems;
+        [NonSerialized] public BitSet32 EnabledClues;
+
+        [NonSerialized] public BitSet32 DisruptedClues;
+
+        // Disruption trackers. Reset on loop start, modified by player actions.
+        [NonSerialized] public BitSet32 DisruptedItems;
+        [NonSerialized] public BitSet32 DisruptedResidents;
+        [NonSerialized] public BitSet64 DisruptedFeatures;
+        [NonSerialized] public BitSet32 DisruptedPassages;
+
+        // Visual update queue
+        [NonSerialized] public bool PauseVisualUpdates = false;
+        [NonSerialized] public BitSet32 QueuedResidentVisualUpdates;
+        [NonSerialized] public BitSet32 QueuedPassageVisualUpdates;
+        [NonSerialized] public BitSet64 QueuedFeatureVisualUpdates;
+        [NonSerialized] public BitSet32 QueuedItemVisualUpdates;
+        [NonSerialized] public BitSet32 QueuedClueVisualUpdates;
     }
 
     public struct RuntimeRoomState {
@@ -52,6 +65,8 @@ namespace Airborne.Building {
     }
 
     static public partial class BuildingUtility {
+        #region Initialization
+
         static public void AllocateStateBuffers(BuildingState buildingState, BuildingManifestCounts objectCounts, int meterCount) {
             Assert.NotNullOrDestroyed(buildingState);
             Assert.True(buildingState.Rooms == null, "State buffers already initialized");
@@ -62,26 +77,157 @@ namespace Airborne.Building {
             buildingState.Meters = new RuntimeMeterState[meterCount];
         }
 
-        static public void SyncResidentVisualPositions(BuildingState buildingState, BuildingManifest manifest) {
+        #endregion // Initialization
+
+        #region Items
+
+        /// <summary>
+        /// Attempts to set an item's enabled state.
+        /// </summary>
+        static public bool TrySetItemEnabled(BuildingState buildingState, int itemIndex, bool enabled) {
             Assert.NotNullOrDestroyed(buildingState);
-            Assert.NotNullOrDestroyed(manifest);
 
-            int residentCount = manifest.Residents.Length;
-            for(int residentIndex = 0; residentIndex < residentCount; residentIndex++) {
-                RuntimeResidentState state = buildingState.Residents[residentIndex];
-                Resident instance = manifest.Residents[residentIndex];
+            if (buildingState.EnabledItems.IsSet(itemIndex) != enabled) {
+                buildingState.EnabledItems.Set(itemIndex, enabled);
+                QueueItemUpdate(buildingState, itemIndex);
+                return true;
+            }
 
-                if ((state.Flags & ResidentTimeBlockFlags.Hidden) != 0) {
-                    instance.gameObject.SetActive(false);
-                } else {
-                    instance.gameObject.SetActive(true);
+            return false;
+        }
 
-                    RoomInstance room = BuildingLookup.GetRoomInstance(manifest, state.RoomIndex);
-                    ActionPost post = BuildingLookup.GetPostInstance(room, state.PostIndex);
+        /// <summary>
+        /// Has the given item been disrupted?
+        /// </summary>
+        static public bool IsItemDisrupted(BuildingState buildingState, int itemIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+            return buildingState.DisruptedItems.IsSet(itemIndex);
+        }
 
-                    instance.transform.position = post.transform.position;
-                }
+        static private void ChangeItemRoomRegistration(BuildingState buildingState, int itemIndex, byte start, byte end) {
+            if (start == end) {
+                return;
+            }
+
+            ref RuntimeItemState itemState = ref buildingState.Items[itemIndex];
+            if (start != BuildingConsts.NullIndex) {
+                buildingState.Rooms[start].Items.Set(itemIndex, false);
+            }
+            if (end != BuildingConsts.NullIndex) {
+                buildingState.Rooms[end].Items.Set(itemIndex, true);
             }
         }
+
+        #endregion // Items
+
+        #region Clues
+
+        /// <summary>
+        /// Attempts to set a clue's enabled state.
+        /// </summary>
+        static public bool TrySetClueEnabled(BuildingState buildingState, int clueIndex, bool enabled) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            if (buildingState.EnabledClues.IsSet(clueIndex) != enabled) {
+                buildingState.EnabledClues.Set(clueIndex, enabled);
+                QueueClueUpdate(buildingState, clueIndex);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Has the given clue been disrupted?
+        /// </summary>
+        static public bool IsClueDisrupted(BuildingState buildingState, int clueIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            return buildingState.DisruptedClues.IsSet(clueIndex);
+        }
+
+        #endregion // Clues
+
+        #region Visual Update Queues
+
+        /// <summary>
+        /// Queues a passage to have its visual state updated.
+        /// </summary>
+        static public void QueueResidentUpdate(BuildingState buildingState, int residentIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedResidentVisualUpdates.Set(residentIndex);
+        }
+
+        /// <summary>
+        /// Queues a passage to have its visual state updated.
+        /// </summary>
+        static public void QueueFeatureUpdate(BuildingState buildingState, int featureIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedFeatureVisualUpdates.Set(featureIndex);
+        }
+
+        /// <summary>
+        /// Queues a passage to have its visual state updated.
+        /// </summary>
+        static public void QueuePassageUpdate(BuildingState buildingState, int passageIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedPassageVisualUpdates.Set(passageIndex);
+        }
+
+        /// <summary>
+        /// Queues an item to have its visual state updated.
+        /// </summary>
+        static public void QueueItemUpdate(BuildingState buildingState, int itemIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedItemVisualUpdates.Set(itemIndex);
+        }
+
+        /// <summary>
+        /// Queues a clue to have its visual state updated.
+        /// </summary>
+        static public void QueueClueUpdate(BuildingState buildingState, int clueIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedClueVisualUpdates.Set(clueIndex);
+        }
+
+        #endregion // Visual Update Queues
+
+        #region Visual Updates
+
+        static public void UpdateResidentVisuals(Resident instance, RuntimeResidentState state, BuildingManifest manifest) {
+            if ((state.Flags & ResidentTimeBlockFlags.Hidden) != 0) {
+                instance.gameObject.SetActive(false);
+            } else {
+                instance.gameObject.SetActive(true);
+
+                RoomInstance room = BuildingLookup.GetRoomInstance(manifest, state.RoomIndex);
+                ActionPost post = BuildingLookup.GetPostInstance(room, state.PostIndex);
+
+                instance.transform.position = post.transform.position;
+            }
+        }
+
+        static public void UpdateFeatureVisuals(FeatureInstance instance, bool isEnabled, BuildingManifest manifest) {
+            
+        }
+
+        static public void UpdatePassageVisuals(PassageInstance instance, bool isEnabled, BuildingManifest manifest) {
+
+        }
+
+        static public void UpdateItemVisuals(ItemInstance instance, bool isEnabled, RuntimeItemState itemState, BuildingManifest manifest) {
+
+        }
+
+        static public void UpdateClueVisuals(ClueInstance instance, bool isEnabled, BuildingManifest manifest) {
+
+        }
+
+        #endregion // Visual Updates
     }
 }

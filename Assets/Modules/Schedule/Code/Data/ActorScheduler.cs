@@ -1,12 +1,13 @@
-using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Airborne.Building;
 using Airborne.Pollutants;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay.Debugging;
 using FieldDay.SharedState;
+using System;
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.InteropServices;
 
 namespace Airborne.Schedule {
     public sealed class ActorScheduler : SharedStateComponent {
@@ -16,13 +17,16 @@ namespace Airborne.Schedule {
         [NonSerialized] public PassageTimeline[] DefaultPassageTimelines;
         [NonSerialized] public ulong TimelineHash;
 
+        // Player spawn location
+        [NonSerialized] public PlayerSpawnLocation SpawnLocation = new PlayerSpawnLocation() {
+            RoomIndex = BuildingConsts.NullIndex,
+            PostIndex = BuildingConsts.NullIndex
+        };
+
         // Active timelines. Copied from default on loop start, modified from script.
         [NonSerialized] public ResidentTimeline[] LiveResidentTimelines;
         [NonSerialized] public FeatureTimeline[] LiveFeatureTimelines;
         [NonSerialized] public PassageTimeline[] LivePassageTimelines;
-
-        // Disruption trackers. Reset on loop start, modified by player actions.
-        [NonSerialized] public BitSet32 DisruptedItems;
     }
 
     /// <summary>
@@ -68,6 +72,7 @@ namespace Airborne.Schedule {
         // note: this can only be a byte as long as BuildingConsts.MaxHours <= 8
         // if expanded, please update the type accordingly
         public byte EnabledMask;
+        public byte SwitchMask;
     }
 
     public struct PassageTimeline {
@@ -77,6 +82,12 @@ namespace Airborne.Schedule {
         // note: this can only be a byte as long as BuildingConsts.MaxHours <= 8
         // if expanded, please update the type accordingly
         public byte EnabledMask;
+        public byte SwitchMask;
+    }
+
+    public struct PlayerSpawnLocation {
+        public byte RoomIndex;
+        public byte PostIndex;
     }
 
     static public partial class ScheduleUtility {
@@ -120,6 +131,14 @@ namespace Airborne.Schedule {
 
             if (hadHoles) {
                 DebugDraw.AddLogText("Resident timelines had undefined blocks - make sure residents have a scheduled location for every hour!", ColorBank.Yellow, 5);
+            }
+
+            for(int featureIdx = 0; featureIdx < scheduler.DefaultFeatureTimelines.Length; featureIdx++) {
+                PatchFeatureTimeline(ref scheduler.DefaultFeatureTimelines[featureIdx]);
+            }
+
+            for (int passageIdx = 0; passageIdx < scheduler.DefaultPassageTimelines.Length; passageIdx++) {
+                PatchPassageTimeline(ref scheduler.DefaultPassageTimelines[passageIdx]);
             }
         }
 
@@ -202,8 +221,6 @@ namespace Airborne.Schedule {
             fixed (PassageTimeline* liveSchedule = scheduler.LivePassageTimelines) {
                 Unsafe.FastCopyArray(defaultSchedule, scheduler.DefaultPassageTimelines.Length, liveSchedule);
             }
-
-            scheduler.DisruptedItems.Clear();
         }
 
         #endregion // Timeline
@@ -297,5 +314,136 @@ namespace Airborne.Schedule {
         }
 
         #endregion // Resident Info
+
+        #region Feature Info
+
+        /// <summary>
+        /// Defines if a feature is enabled during a given time block.
+        /// </summary>
+        static public void DefineFeatureChange(ref FeatureTimeline timeline, int index, bool enabled) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte) Bits.Set((uint) timeline.SwitchMask, index, true);
+            timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines that a feature does not change during a given time block.
+        /// </summary>
+        static public void ClearFeatureChange(ref FeatureTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte)Bits.Set((uint)timeline.SwitchMask, index, false);
+        }
+
+        /// <summary>
+        /// Returns if a feature is enabled during the given time block.
+        /// </summary>
+        static public bool GetFeatureEnabled(in FeatureTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            return Bits.Contains(timeline.EnabledMask, index);
+        }
+
+        /// <summary>
+        /// Patches enabled states across a feature's timeline.
+        /// </summary>
+        static public void PatchFeatureTimeline(ref FeatureTimeline timeline) {
+            timeline.EnabledMask = PatchSwitchMask(timeline.EnabledMask, timeline.SwitchMask);
+        }
+
+        /// <summary>
+        /// Patches enabled states across part of a feature's timeline.
+        /// </summary>
+        static public void PatchPartialFeatureTimeline(ref FeatureTimeline timeline, int startIndex) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+            timeline.EnabledMask = PatchPartialSwitchMask(timeline.EnabledMask, timeline.SwitchMask, startIndex);
+        }
+
+        #endregion // Feature Info
+
+        #region Passage Info
+
+        /// <summary>
+        /// Defines if a passage is enabled during a given time block.
+        /// </summary>
+        static public void DefinePassageChange(ref PassageTimeline timeline, int index, bool enabled) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte) Bits.Set((uint) timeline.SwitchMask, index, true);
+            timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines that a passage does not change during a given time block.
+        /// </summary>
+        static public void ClearPassageChange(ref PassageTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte)Bits.Set((uint)timeline.SwitchMask, index, false);
+        }
+
+        /// <summary>
+        /// Returns if a passage is enabled during the given time block.
+        /// </summary>
+        static public bool GetPassageEnabled(in PassageTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            return Bits.Contains(timeline.EnabledMask, index);
+        }
+
+        /// <summary>
+        /// Patches enabled states across a passages's timeline.
+        /// </summary>
+        static public void PatchPassageTimeline(ref PassageTimeline timeline) {
+            timeline.EnabledMask = PatchSwitchMask(timeline.EnabledMask, timeline.SwitchMask);
+        }
+
+        /// <summary>
+        /// Patches enabled states across part of a passages's timeline.
+        /// </summary>
+        static public void PatchPartialPassageTimeline(ref PassageTimeline timeline, int startIndex) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+            timeline.EnabledMask = PatchPartialSwitchMask(timeline.EnabledMask, timeline.SwitchMask, startIndex);
+        }
+
+        #endregion // Passage Info
+
+        #region Helpers
+
+        static private byte PatchSwitchMask(byte enabledStates, byte switchMask) {
+            uint bits = 0;
+            for(int i = 0; i < 8; i++) {
+                uint mask = 1u << i;
+                uint fullMask = ~(mask - 1);
+                if ((switchMask & mask) == 0) {
+                    continue;
+                }
+
+                bool value = (enabledStates & mask) != 0;
+                if (value) {
+                    bits |= fullMask;
+                } else {
+                    bits &= ~fullMask;
+                }
+            }
+            return (byte) bits;
+        }
+
+        static private byte PatchPartialSwitchMask(byte enabledStates, byte switchMask, int startIndex) {
+            uint bits = ((uint) enabledStates) & ((1u << startIndex) - 1); // preserve all bits from previous hours, important that we don't rewrite history
+
+            for (int i = startIndex; i < 8; i++) {
+                uint mask = 1u << i;
+                uint fullMask = ~(mask - 1);
+                if ((switchMask & mask) == 0) {
+                    continue;
+                }
+
+                bool value = (enabledStates & mask) != 0;
+                if (value) {
+                    bits |= fullMask;
+                } else {
+                    bits &= ~fullMask;
+                }
+            }
+            return (byte)bits;
+        }
+
+        #endregion // Helpers
     }
 }
