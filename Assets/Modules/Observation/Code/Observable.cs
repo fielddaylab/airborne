@@ -8,11 +8,11 @@ using FieldDay.Scenes;
 namespace Airborne.Observation {
     public class Observable : BatchedComponent, IScenePreload {
         public ObservationView View;
-        public StringHash32 FeatureName;
+        public int FeatureIndex;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
-            if (featureInstance) FeatureName = featureInstance.Id;
+            if (featureInstance) FeatureIndex = featureInstance.Index;
             return null;
         }
         
@@ -20,7 +20,7 @@ namespace Airborne.Observation {
         public void OnInteract() {
             // todo: I don't think this should be in a state...
             Find.State(out ObservationState state);
-            ObservationUtility.SetAndEnableObservation(state, View, FeatureName);
+            ObservationUtility.SetAndEnableObservation(state, View, FeatureIndex);
         }
     }
 }

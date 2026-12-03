@@ -28,6 +28,7 @@ namespace Airborne.Observation {
         }
         
         public void SetEnabledView() {
+            // todo: this will likely be more complicated with animation/sfx
             EnabledView.SetActive(true);
             DisabledView.SetActive(false);
         }
