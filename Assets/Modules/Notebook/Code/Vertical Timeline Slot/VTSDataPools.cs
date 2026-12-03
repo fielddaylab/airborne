@@ -14,9 +14,9 @@ namespace Airborne
     /// </summary>
     public class VTSDataPools : SharedStateComponent
     {
-        [Serializable] public sealed class ResidentDataPool : SerializablePool<VTSDataBase> { }
-        [Serializable] public sealed class FeatureDataPool : SerializablePool<VTSDataBase> { }
-        [Serializable] public sealed class MeterDataPool : SerializablePool<VTSDataBase> { }
+        [Serializable] public sealed class ResidentDataPool : SerializablePool<VTSDataDisplayBase> { }
+        [Serializable] public sealed class FeatureDataPool : SerializablePool<VTSDataDisplayBase> { }
+        [Serializable] public sealed class MeterDataPool : SerializablePool<VTSDataDisplayBase> { }
 
         public ResidentDataPool ResidentPool;
         public FeatureDataPool FeaturePool;
@@ -26,7 +26,7 @@ namespace Airborne
 
     public static class VTSDataPoolsUtility
     {
-        public static void LookupPoolFromCategory(VTSDataPools pools, PageCategoryId category, out SerializablePool<VTSDataBase> pool)
+        public static void LookupPoolFromCategory(VTSDataPools pools, PageCategoryId category, out SerializablePool<VTSDataDisplayBase> pool)
         {
             if (category == PageCategoryId.Resident)
             {
@@ -49,7 +49,7 @@ namespace Airborne
 
         public static void ClearPoolAllocs(VTSDataPools dataPools, Notebook notebook)
         {
-            SerializablePool<VTSDataBase> pool = null;
+            SerializablePool<VTSDataDisplayBase> pool = null;
             switch (notebook.CurrCategoryId)
             {
                 case PageCategoryId.Resident:
@@ -74,7 +74,7 @@ namespace Airborne
 
         public static void CreatePoolAllocs(VTSDataPools dataPools, Notebook notebook, PageCategoryId pageCategoryId)
         {
-            SerializablePool<VTSDataBase> pool = null;
+            SerializablePool<VTSDataDisplayBase> pool = null;
             switch (pageCategoryId)
             {
                 case PageCategoryId.Resident:

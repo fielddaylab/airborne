@@ -262,7 +262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ResidentPool:
-    m_Prefab: {fileID: 0}
+    m_Prefab: {fileID: 2107160024236254552, guid: 8030e22992bfd2048b7443faa7744840, type: 3}
     m_Name: 
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_DefaultSpawnRoot: {fileID: 0}
     m_ResetTransformOnAlloc: 1
   FeaturePool:
-    m_Prefab: {fileID: 0}
+    m_Prefab: {fileID: 5063343851744304920, guid: 4f464d579c426ea45988e5fdd32be9ee, type: 3}
     m_Name: 
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1
@@ -280,7 +280,7 @@ MonoBehaviour:
     m_DefaultSpawnRoot: {fileID: 0}
     m_ResetTransformOnAlloc: 1
   MeterPool:
-    m_Prefab: {fileID: 0}
+    m_Prefab: {fileID: 7294950370686205696, guid: 92bc9d6dd9b2c2d4486ce345e5bd26ef, type: 3}
     m_Name: 
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1

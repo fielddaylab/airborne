@@ -23,7 +23,7 @@ namespace Airborne
         [HideInInspector] public PageCategoryId CurrCategoryId;
         [HideInInspector] public StringHash32 CurrSpecifierId;
 
-        [HideInInspector] public List<VTSDataBase> CurrDataAllocations = new List<VTSDataBase>();
+        [HideInInspector] public List<VTSDataDisplayBase> CurrDataAllocations = new List<VTSDataDisplayBase>();
 
         #region IRegistration
 
@@ -115,7 +115,7 @@ namespace Airborne
                         // -- TEMP --
                         ResidentTimeBlock residentData = new ResidentTimeBlock();
                         // -- /TEMP --
-                        VTSDataUtility.PopulateResidentData(residentData);
+                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrDataAllocations[i], residentData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
                     {
@@ -123,7 +123,7 @@ namespace Airborne
                         // -- TEMP --
                         VTSFeatureData featureData = new VTSFeatureData();
                         // -- /TEMP --
-                        VTSDataUtility.PopulateFeatureData(featureData);
+                        TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrDataAllocations[i], featureData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
@@ -131,7 +131,7 @@ namespace Airborne
                         // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
                         // -- /TEMP --
-                        VTSDataUtility.PopulateMeterData(meterData);
+                        TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrDataAllocations[i], meterData);
                     }
 
                     // TODO: reset location icons based on inventory state

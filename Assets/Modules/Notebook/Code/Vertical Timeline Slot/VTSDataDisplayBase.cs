@@ -19,7 +19,7 @@ namespace Airborne
         public int RoomIndex;
     }
 
-    public class VTSDataBase : MonoBehaviour
+    public class VTSDataDisplayBase : MonoBehaviour
     {
 
     }
