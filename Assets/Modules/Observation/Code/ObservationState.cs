@@ -12,13 +12,12 @@ namespace Airborne.Observation {
     
     public static class ObservationUtility {
         public static void SetAndEnableObservation(ObservationState obState, ObservationView view, int featureIndex) {
-            // will also need an identifier for the observable and how to grab on/off data from it
-            
             obState.ActiveView = view;
-            // todo: get current scrub time!
-            SetObservationEnabledState(view, featureIndex, 0);
-            // todo: enable scrubbable timeline
-            // todo: enable vertical timeline of observed object
+
+            Find.State(out ScrubbableTimeState scrubTime);
+            SetObservationEnabledState(view, featureIndex, scrubTime.CurrentHourIndex);
+            // todo: enable scrubbable timeline UI
+            // todo: enable vertical timeline UI relevant to observed object
             // todo: how does this view update with time? (register to an event?)
             obState.ActiveView.OpenView();
         }
