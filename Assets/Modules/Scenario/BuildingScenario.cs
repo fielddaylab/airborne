@@ -26,8 +26,9 @@ namespace Airborne.Schedule {
         int IBaked.Order { get { return -10000; } }
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
-            if (Pollutants.Length > 4) {
-                Array.Resize(ref Pollutants, 4);
+            if (Pollutants.Length > BuildingConsts.MaxPollutants) {
+                Array.Resize(ref Pollutants, BuildingConsts.MaxPollutants);
+                Log.Warn("[BuildingScenario] Scenario in '{0}' had too many pollutants assigned!", context.Scene.name);
                 return true;
             }
 

@@ -48,10 +48,18 @@ namespace Airborne.Scenario {
 
         #region Loop
 
-        static public void WriteInitialDataForLoop(ActorScheduler actorScheduler, Simulator simulator, InventoryState inv) {
+        static public void WriteInitialDataForLoop(ActorScheduler actorScheduler, Simulator simulator, InventoryState inv, TimeState timeState, BuildingState building) {
             ScheduleUtility.MakeTimelineLive(actorScheduler);
             SimulatorUtility.ApplyInitialStates(simulator);
             InventoryUtility.ClearItems(inv);
+
+            timeState.LoopScriptVariables.Clear();
+            ScriptUtility.ClearHistory(ScriptNodeMemoryScope.Level);
+
+            building.DisruptedItems.Clear();
+            building.DisruptedFeatures.Clear();
+            building.DisruptedPassages.Clear();
+            building.DisruptedResidents.Clear();
         }
 
         static public void ApplyActorSchedulesToState(int hourIndex, ActorScheduler actorSchedule, BuildingState state) {
@@ -61,14 +69,20 @@ namespace Airborne.Scenario {
 
             for (int i = 0, len = actorSchedule.LivePassageTimelines.Length; i < len; i++) {
                 bool isEnabled = (actorSchedule.LivePassageTimelines[i].EnabledMask & hourBitCheck) != 0;
-                state.EnabledPassages.Set(i, isEnabled);
+                if (state.EnabledPassages.IsSet(i) != isEnabled) {
+                    state.EnabledPassages.Set(i, isEnabled);
+                    BuildingUtility.QueuePassageUpdate(state, i);
+                }
             }
 
             // features
 
             for (int i = 0, len = actorSchedule.LiveFeatureTimelines.Length; i < len; i++) {
                 bool isEnabled = (actorSchedule.LiveFeatureTimelines[i].EnabledMask & hourBitCheck) != 0;
-                state.EnabledFeatures.Set(i, isEnabled);
+                if (state.EnabledFeatures.IsSet(i) != isEnabled) {
+                    state.EnabledFeatures.Set(i, isEnabled);
+                    BuildingUtility.QueueFeatureUpdate(state, i);
+                }
             }
 
             // residents
@@ -76,15 +90,99 @@ namespace Airborne.Scenario {
             for (int i = 0, len = actorSchedule.LiveResidentTimelines.Length; i < len; i++) {
                 ResidentTimeBlock block = actorSchedule.LiveResidentTimelines[i][hourIndex];
                 ref RuntimeResidentState residentState = ref state.Residents[i];
-                residentState.RoomIndex = block.RoomIndex;
-                residentState.PostIndex = block.PostIndex;
-                residentState.Flags = block.Flags;
-                residentState.Symptom = block.Symptom;
-                residentState.ScriptNode = block.ScriptNode;
+                if (!AreResidentTimeBlocksEqual(block, residentState)) {
+                    residentState.RoomIndex = block.RoomIndex;
+                    residentState.PostIndex = block.PostIndex;
+                    residentState.Flags = block.Flags;
+                    residentState.Symptom = block.Symptom;
+                    residentState.ScriptNode = block.ScriptNode;
+                    BuildingUtility.QueueResidentUpdate(state, i);
+                }
             }
         }
 
+        static public void PrepareAndTickSimulation(Simulator sim, BuildingState building) {
+            SimulatorUtility.ApplyPassageStates(sim, building.EnabledPassages);
+            SimulatorUtility.AccumulateFeatureContributions(sim, building.EnabledFeatures);
+            SimulatorUtility.Simulate(sim);
+        }
+
         #endregion // Loop
+
+        #region Disruptions
+
+        /// <summary>
+        /// Checks for any disrupted features and passages
+        /// </summary>
+        static public unsafe void CheckForSimulationDisruptions(ActorScheduler scheduler, BuildingState building, int hourIndex) {
+            Assert.NotNullOrDestroyed(scheduler);
+            Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "Hour index {0} out of range", hourIndex);
+
+            int hourBitMask = (1 << hourIndex);
+
+            for (int featureIndex = 0; featureIndex < scheduler.DefaultFeatureTimelines.Length; featureIndex++) {
+                bool blockEnabledDefault = (scheduler.DefaultFeatureTimelines[featureIndex].EnabledMask & hourBitMask) != 0;
+                bool blockEnabledCurrent = building.EnabledFeatures.IsSet(featureIndex);
+
+                if (blockEnabledDefault != blockEnabledCurrent) {
+                    building.DisruptedFeatures.Set(featureIndex);
+                }
+            }
+
+            for (int passageIndex = 0; passageIndex < scheduler.DefaultPassageTimelines.Length; passageIndex++) {
+                bool blockEnabledDefault = (scheduler.DefaultPassageTimelines[passageIndex].EnabledMask & hourBitMask) != 0;
+                bool blockEnabledCurrent = building.EnabledPassages.IsSet(passageIndex);
+
+                if (blockEnabledDefault != blockEnabledCurrent) {
+                    building.DisruptedPassages.Set(passageIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks for any disrupted residents
+        /// </summary>
+        static public unsafe void CheckForResidentDisruptions(ActorScheduler scheduler, BuildingState building, int hourIndex) {
+            Assert.NotNullOrDestroyed(scheduler);
+            Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "Hour index {0} out of range", hourIndex);
+
+            for (int residentIndex = 0; residentIndex < scheduler.DefaultResidentTimelines.Length; residentIndex++) {
+                ResidentTimeBlock blockDefault = scheduler.DefaultResidentTimelines[residentIndex][hourIndex];
+                RuntimeResidentState blockCurrent = building.Residents[residentIndex];
+
+                if (!AreResidentTimeBlocksEqual(blockDefault, blockCurrent)) {
+                    building.DisruptedResidents.Set(residentIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns if any residents or items have been disrupted.
+        /// </summary>
+        static public bool AreResidentsOrItemsDisrupted(BuildingState state) {
+            Assert.NotNullOrDestroyed(state);
+
+            return !state.DisruptedResidents.IsEmpty | !state.DisruptedItems.IsEmpty;
+        }
+
+        /// <summary>
+        /// Returns if any passages or features have been disrupted.
+        /// </summary>
+        static public bool AreSimulationElementsDisrupted(BuildingState state) {
+            Assert.NotNullOrDestroyed(state);
+
+            return !state.DisruptedFeatures.IsEmpty | !state.DisruptedPassages.IsEmpty;
+        }
+
+        static private bool AreResidentTimeBlocksEqual(in ResidentTimeBlock blockDefault, in RuntimeResidentState blockCurrent) {
+            return blockDefault.RoomIndex == blockCurrent.RoomIndex
+                & blockDefault.PostIndex == blockCurrent.PostIndex
+                & blockDefault.Symptom == blockCurrent.Symptom
+                & blockDefault.Flags == blockCurrent.Flags
+                & blockDefault.ScriptNode == blockCurrent.ScriptNode;
+        }
+
+        #endregion // Disruptions
 
         #region Pollutants
 
@@ -115,24 +213,26 @@ namespace Airborne.Scenario {
             using (Profiling.Time("generating simulation cache")) {
                 Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
                 Find.State(out ActorScheduler scheduler, out TimeScheduler time, out BuildingScenario scenario, out InventoryState inv);
+                Find.State(out TimeState timeState);
 
                 Log.Msg("[ScenarioUtility] Generating simulation cache...");
-                ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv);
+                ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
-                SimulatorUtility.RecordToCache(cache, sim, 0);
+                SimulatorUtility.RecordToCache(cache, sim);
                 yield return null;
 
                 for (int i = 1; i < time.HourCount; i++) {
                     Log.Msg("[ScenarioUtility] Simulating for hour {0}...", i);
-                    SimulatorUtility.ApplyPassageStates(sim, building.EnabledPassages);
-                    SimulatorUtility.AccumulateFeatureContributions(sim, building.EnabledFeatures);
-                    SimulatorUtility.Simulate(sim);
-                    SimulatorUtility.RecordToCache(cache, sim, i);
+                    PrepareAndTickSimulation(sim, building);
+                    SimulatorUtility.RecordToCache(cache, sim);
                     ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building);
                     yield return null;
                 }
 
                 Log.Msg("[ScenarioUtility] Simulation cache generated!");
+
+                ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
             }
         }
 

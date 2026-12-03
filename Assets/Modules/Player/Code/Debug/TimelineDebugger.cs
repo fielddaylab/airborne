@@ -20,7 +20,7 @@ namespace Airborne
         }
 
         static private void Update(float dt) {
-            Find.State(out TimeScheduler time);
+            Find.State(out TimeScheduler time, out TimeState state);
             for(int i = 0; i < time.HourCount; i++) {
                 KeyCode key = KeyCode.Alpha1 + i;
                 if (DebugInput.IsPressed(key)) {
@@ -29,8 +29,37 @@ namespace Airborne
                 }
             }
 
+            if (DebugInput.IsPressed(KeyCode.O)) {
+                state.Phase = (TimePhase) ((int)(state.Phase + 1) % 4);
+            }
+            if (DebugInput.IsPressed(KeyCode.I)) {
+                state.FlowMode = state.FlowMode == TimeFlowMode.Stopped ? TimeFlowMode.Playing : TimeFlowMode.Stopped;
+            }
+
             Find.State(out Simulator simulator, out BuildingState building, out BuildingManifest manifest, out BuildingScenario scenario);
             using(PooledStringBuilder psb = PooledStringBuilder.Create()) {
+                int clockHour = TimeUtility.GetClockHour(time, state.CurrentHourIndex);
+                psb.Builder.Append("Current Time: ").AppendNoAlloc(clockHour, 2).Append(":").AppendNoAlloc((int) state.CurrentMinuteAccumulator, 2)
+                    .Append("\n\tPhase: ");
+                switch (state.Phase) {
+                    case TimePhase.Ready:
+                        psb.Builder.Append("READY");
+                        break;
+                    case TimePhase.Investigation:
+                        psb.Builder.Append("INVESTIGATION");
+                        break;
+                    case TimePhase.Mitigation:
+                        psb.Builder.Append("MITIGATION");
+                        break;
+                    case TimePhase.Ended:
+                        psb.Builder.Append("ENDED");
+                        break;
+                }
+                if (state.PauseFlags != 0) {
+                    psb.Builder.Append(" (PAUSED)");
+                }
+                psb.Builder.Append("\n\n");
+
                 int roomCount = building.Rooms.Length;
                 int pollutantCount = simulator.PollutantTypeCount;
                 for(int i = 0; i < roomCount; i++) {
@@ -53,14 +82,11 @@ namespace Airborne
 
         static private void DebugJumpToTimeIndex(int index) {
             Find.State(out BuildingManifest manifest, out BuildingState state, out ActorScheduler scheduler);
-            ScenarioUtility.ApplyActorSchedulesToState(index, scheduler, state);
-            Find.State(out Simulator simulator, out SimulationCache cache);
+            Find.State(out Simulator simulator, out SimulationCache cache, out TimeState timeState);
+
+            timeState.CurrentHourIndex = index;
             SimulatorUtility.UnpackFromCache(cache, simulator, index);
-
-            BuildingUtility.SyncResidentVisualPositions(state, manifest);
-
-            Find.State(out ScheduleState scheduleState);
-            scheduleState.CurrentHourIndex = index;
+            ScenarioUtility.ApplyActorSchedulesToState(index, scheduler, state);
         }
     }
 }

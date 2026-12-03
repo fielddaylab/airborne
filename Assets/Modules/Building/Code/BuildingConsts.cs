@@ -1,5 +1,7 @@
 namespace Airborne.Building {
     static public class BuildingConsts {
+        public const byte NullIndex = 255;
+
         public const int MaxFloors = 3;
         public const int MaxRoomsPerFloor = 4;
         public const int MaxRooms = 16;
@@ -20,5 +22,21 @@ namespace Airborne.Building {
         public const int MaxClues = 32;
 
         public const int MaxMeters = 12;
+    }
+
+    public enum BuildingObjectType : byte {
+        None = 0,
+        Room,
+        Resident,
+        Feature,
+        Passage,
+        Item,
+        Clue,
+        Meter
+    }
+
+    public struct BuildingObjectIndex {
+        public BuildingObjectType Type;
+        public byte Index;
     }
 }

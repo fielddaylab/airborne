@@ -8,12 +8,21 @@ using UnityEngine;
 
 namespace Airborne.Building {
     public sealed class RoomInstance : ScriptActorComponent, IBaked {
+        #region Auto-generated
+
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+
         [HideInInspector] public ActionPost[] Posts;
         [HideInInspector] public RoomRenderElement[] RenderElements;
-        [HideInInspector] public BitSet64 PassageMask;
+
+        [HideInInspector] public BitSet32 PassageMask;
         [HideInInspector] public BitSet64 FeatureMask;
+
+        #endregion // Auto-generated
+
+        [Required] public BoxCollider2D WorldBounds;
+        [Required] public CameraRail CameraBounds;
 
 #if UNITY_EDITOR
 
@@ -21,17 +30,21 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = StringHash32.First(ScriptUtility.ActorId(this), name);
+
             Posts = GetComponentsInChildren<ActionPost>(true);
             Array.Sort(Posts, (a, b) => a.Id.CompareTo(b.Id));
             for(int i = 0; i < Posts.Length; i++) {
                 Posts[i].Index = i;
             }
+
             RenderElements = GetComponentsInChildren<RoomRenderElement>(true);
             Array.Sort(RenderElements, (a, b) => a.Id.CompareTo(b.Id));
             for(int i = 0; i < RenderElements.Length; i++) {
                 RenderElements[i].Index = i;
             }
+
             PassageMask = default;
+            FeatureMask = default;
             return true;
         }
 

@@ -28,6 +28,15 @@ namespace FieldDay.Data {
         }
 
         /// <summary>
+        /// Writes the given version data to the buffer.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public unsafe void WriteVersion<T>(in T val) where T : unmanaged, Enum {
+            Assert.True(sizeof(T) == 2, "Version type {0} must be a ushort", typeof(T));
+            Unsafe.Write(Enums.ToUShort(val), ref Head, ref Written, Capacity);
+        }
+
+        /// <summary>
         /// Overwrites data at the given marker.
         /// </summary>
         public unsafe void Overwrite<T>(T val, uint marker) where T : unmanaged {
@@ -210,6 +219,24 @@ namespace FieldDay.Data {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public unsafe void Read<T>(ref T val) where T : unmanaged {
             val = Unsafe.Read<T>(ref Head, ref Remaining);
+        }
+
+        /// <summary>
+        /// Reads version info from the buffer.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public unsafe T ReadVersion<T>() where T : unmanaged, Enum {
+            Assert.True(sizeof(T) == 2, "Version type {0} must be a ushort", typeof(T));
+            return Enums.ToEnum<T>(Unsafe.Read<ushort>(ref Head, ref Remaining));
+        }
+
+        /// <summary>
+        /// Reads version info from the buffer.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public unsafe void ReadVersion<T>(out T val) where T : unmanaged, Enum {
+            Assert.True(sizeof(T) == 2, "Version type {0} must be a ushort", typeof(T));
+            val = Enums.ToEnum<T>(Unsafe.Read<ushort>(ref Head, ref Remaining));
         }
 
         /// <summary>

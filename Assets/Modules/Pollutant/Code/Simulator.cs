@@ -31,6 +31,7 @@ namespace Airborne.Pollutants {
 
         // dynamic data
 
+        [NonSerialized] public int TickCount;
         [NonSerialized] public BitSet64 EnabledConnections;
         [NonSerialized] public WorkList<QueuedAdjustment> AdjustmentQueue;
         [NonSerialized] public DoubleBuffered<PollutantLevels[]> RoomConditions;
@@ -336,15 +337,13 @@ namespace Airborne.Pollutants {
             fixed(PollutantLevels* targetPtr = simulator.RoomConditions.Current) {
                 Unsafe.FastCopyArray(initialPtr, roomCount, targetPtr);
             }
+
+            simulator.TickCount = 0;
         }
 
         #endregion // Initial State
 
-        #region Opening/Closing Passages
-
-        #endregion // Opening/Closing Passages
-
-        #region Features
+        #region Features and Passages
 
         static public unsafe void ApplyPassageStates(Simulator simulator, BitSet32 enabledPassages) {
             Assert.NotNullOrDestroyed(simulator);
@@ -391,7 +390,7 @@ namespace Airborne.Pollutants {
             }
         }
 
-        #endregion // Features
+        #endregion // Features and Passages
 
         #region Simulation
 
@@ -415,6 +414,7 @@ namespace Airborne.Pollutants {
             input.RoomCount = simulator.Rooms.Length;
 
             StepSimulation(input, ref buffers);
+            simulator.TickCount++;
 
             // TODO: clean up
         }
