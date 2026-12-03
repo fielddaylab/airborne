@@ -9,6 +9,7 @@ namespace Airborne
     /// </summary>
     public class VTSDataContainer : MonoBehaviour
     {
+        public Transform Root;
 
     }
 }

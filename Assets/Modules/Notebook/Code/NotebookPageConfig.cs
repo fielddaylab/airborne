@@ -25,9 +25,17 @@ namespace Airborne
         public string SecondaryHeader;
     }
 
+    public enum PageCategoryId
+    {
+        None,
+        Resident,
+        Feature,
+        Meter
+    }
+
     public class NotebookPageConfig : MonoBehaviour
     {
-        public SerializedHash32 PageCategoryId;
+        public PageCategoryId PageCategoryId;
         public NotebookPageFlags Flags;
     }
 }
