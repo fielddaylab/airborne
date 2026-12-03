@@ -2,12 +2,6 @@ using UnityEngine;
 using FieldDay.Debugging;
 using BeauUtil;
 
-
-
-#if UNITY_EDITOR
-using UnityEditor;
-#endif // UNITY_EDITOR
-
 namespace Airborne.Building {
     public sealed class CameraRail : MonoBehaviour {
         public float ClipHeight = 12;

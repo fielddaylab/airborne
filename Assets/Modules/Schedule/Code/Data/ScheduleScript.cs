@@ -74,33 +74,43 @@ namespace Airborne.Schedule {
         /// <summary>
         /// Copies a resident's schedule from a different time.
         /// </summary>
-        [LeafMember("ScheduleResidentCopy")]
-        static public void ScheduleResidentCopy(int sourceClockHour, int destClockHour, StringHash32 residentName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
-            Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
+        [LeafMember("CopyResidentSchedule")]
+        static public void CopyResidentSchedule(int sourceClockHour, int destClockHour, StringHash32 residentName) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+            
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
             int sourceHourIndex = TimeUtility.GetHourIndex(time, sourceClockHour);
             int destHourIndex = TimeUtility.GetHourIndex(time, destClockHour);
 
-            ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
-
-            ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
+            if (time.IsInitializing) {
+                ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
+                ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
+            } else {
+                Assert.True(state.Phase == TimePhase.Mitigation, "Schedule changes can only happen during initialization or mitigation");
+                ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
+                ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
+            }
         }
 
         /// <summary>
         /// Copies a resident's schedule over a specific range.
         /// </summary>
-        [LeafMember("ScheduleResidentCopyRange")]
-        static public void ScheduleResidentCopyRange(int startClockHour, int endClockHour, StringHash32 residentName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
-            Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
+        [LeafMember("CoopyResidentScheduleRange")]
+        static public void CopyResidentScheduleRange(int startClockHour, int endClockHour, StringHash32 residentName) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
             int startHourIndex = TimeUtility.GetHourIndex(time, startClockHour);
             int endHourIndex = TimeUtility.GetHourIndex(time, endClockHour);
 
-            ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
-
-            ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+            if (time.IsInitializing) {
+                ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
+                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+            } else {
+                Assert.True(state.Phase == TimePhase.Mitigation, "Schedule changes can only happen during initialization or mitigation");
+                ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
+                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+            }
         }
 
         /// <summary>
@@ -154,23 +164,6 @@ namespace Airborne.Schedule {
             block.Flags |= ResidentTimeBlockFlags.IsOverride;
         }
 
-        /// <summary>
-        /// Overrides a resident's schedule by copying from a different time.
-        /// </summary>
-        [LeafMember("OverrideResidentCopy")]
-        static public void OverrideResidentCopy(int sourceClockHour, int destClockHour, StringHash32 residentName) {
-            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
-            int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
-            int sourceHourIndex = TimeUtility.GetHourIndex(time, sourceClockHour);
-            int destHourIndex = TimeUtility.GetHourIndex(time, destClockHour);
-
-            ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
-
-            ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
-            timeline[destHourIndex].Flags |= ResidentTimeBlockFlags.IsOverride;
-        }
-
         #endregion // Residents
 
         #region Features
@@ -178,7 +171,7 @@ namespace Airborne.Schedule {
         /// <summary>
         /// Schedules a feature to be enabled/disabled at a specific time block.
         /// </summary>
-        [LeafMember("ScheduleFeatureEnabled")]
+        [LeafMember("ScheduleFeatureChange")]
         static public void ScheduleFeatureEnabled(int clockHour, StringHash32 featureName, bool enabled) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
             Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
@@ -186,13 +179,13 @@ namespace Airborne.Schedule {
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref FeatureTimeline timeline = ref scheduler.DefaultFeatureTimelines[featureIndex];
-            ScheduleUtility.DefineFeatureEnabled(ref timeline, hourIndex, enabled);
+            ScheduleUtility.DefineFeatureChange(ref timeline, hourIndex, enabled);
         }
 
         /// <summary>
         /// Overrides a feature to be enabled/disabled at a specific time block.
         /// </summary>
-        [LeafMember("OverrideFeatureEnabled")]
+        [LeafMember("OverrideFeatureChange")]
         static public void OverrideFeatureEnabled(int clockHour, StringHash32 featureName, bool enabled) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
             Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
@@ -201,19 +194,127 @@ namespace Airborne.Schedule {
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
             ref FeatureTimeline timeline = ref scheduler.LiveFeatureTimelines[featureIndex];
-            ScheduleUtility.DefineFeatureEnabled(ref timeline, hourIndex, enabled);
-            ScheduleUtility.PatchFeatureTimeline(ref timeline);
+            ScheduleUtility.DefineFeatureChange(ref timeline, hourIndex, enabled);
+            ScheduleUtility.PatchPartialFeatureTimeline(ref timeline, state.CurrentHourIndex);
 
             if (hourIndex == state.CurrentHourIndex) {
                 Find.State(out BuildingState building);
                 if (building.EnabledFeatures.IsSet(featureIndex) != enabled) {
                     building.EnabledFeatures.Set(featureIndex, enabled);
-                    // TODO: Queue visual update
+                    BuildingUtility.QueueFeatureUpdate(building, featureIndex);
                 }
             }
         }
 
+        /// <summary>
+        /// Overrides a feature to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("ClearFeatureChange")]
+        static public void ClearFeatureChange(int clockHour, StringHash32 featureName) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+
+            int featureIndex = BuildingLookup.GetFeatureIndex(manifest, featureName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref FeatureTimeline timeline = ref scheduler.LiveFeatureTimelines[featureIndex];
+            ScheduleUtility.ClearFeatureChange(ref timeline, hourIndex);
+            ScheduleUtility.PatchPartialFeatureTimeline(ref timeline, state.CurrentHourIndex);
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building);
+                bool enabled = ScheduleUtility.GetFeatureEnabled(timeline, hourIndex);
+                if (building.EnabledFeatures.IsSet(featureIndex) != enabled) {
+                    building.EnabledFeatures.Set(featureIndex, enabled);
+                    BuildingUtility.QueueFeatureUpdate(building, featureIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Overrides a feature to be enabled/disabled at the current time block.
+        /// </summary>
+        [LeafMember("OverrideFeatureState")]
+        static public void OverrideFeatureState(StringHash32 featureName, bool enabled) {
+            OverrideFeatureEnabled(Find.State<TimeState>().CurrentHourIndex, featureName, enabled);
+        }
+
         #endregion // Features
+
+        #region Passages
+
+        /// <summary>
+        /// Schedules a passage to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("SchedulePassageChange")]
+        static public void SchedulePassageEnabled(int clockHour, StringHash32 passageName, bool enabled) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest);
+            Assert.True(time.IsInitializing, "Default schedules can only be adjusted within a level initialization");
+            int passageIndex = BuildingLookup.GetPassageIndex(manifest, passageName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref PassageTimeline timeline = ref scheduler.DefaultPassageTimelines[passageIndex];
+            ScheduleUtility.DefinePassageChange(ref timeline, hourIndex, enabled);
+        }
+
+        /// <summary>
+        /// Overrides a passage to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("OverridePassageChange")]
+        static public void OverridePassageEnabled(int clockHour, StringHash32 passageName, bool enabled) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+
+            int passageIndex = BuildingLookup.GetPassageIndex(manifest, passageName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref PassageTimeline timeline = ref scheduler.LivePassageTimelines[passageIndex];
+            ScheduleUtility.DefinePassageChange(ref timeline, hourIndex, enabled);
+            ScheduleUtility.PatchPartialPassageTimeline(ref timeline, state.CurrentHourIndex);
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building);
+                if (building.EnabledPassages.IsSet(passageIndex) != enabled) {
+                    building.EnabledPassages.Set(passageIndex, enabled);
+                    BuildingUtility.QueuePassageUpdate(building, passageIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Overrides a passage to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("ClearPassageChange")]
+        static public void ClearPassageChange(int clockHour, StringHash32 passageName) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+
+            int passageIndex = BuildingLookup.GetPassageIndex(manifest, passageName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref PassageTimeline timeline = ref scheduler.LivePassageTimelines[passageIndex];
+            ScheduleUtility.ClearPassageChange(ref timeline, hourIndex);
+            ScheduleUtility.PatchPartialPassageTimeline(ref timeline, state.CurrentHourIndex);
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building);
+                bool enabled = ScheduleUtility.GetPassageEnabled(timeline, hourIndex);
+                if (building.EnabledPassages.IsSet(passageIndex) != enabled) {
+                    building.EnabledPassages.Set(passageIndex, enabled);
+                    BuildingUtility.QueuePassageUpdate(building, passageIndex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Overrides a passage to be enabled/disabled at the current time block.
+        /// </summary>
+        [LeafMember("OverridePassageState")]
+        static public void OverridePassageState(StringHash32 passageName, bool enabled) {
+            OverridePassageEnabled(Find.State<TimeState>().CurrentHourIndex, passageName, enabled);
+        }
+
+        #endregion // Passages
 
         #region State Queries
 

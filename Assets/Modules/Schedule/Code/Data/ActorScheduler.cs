@@ -1,12 +1,13 @@
-using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Airborne.Building;
 using Airborne.Pollutants;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay.Debugging;
 using FieldDay.SharedState;
+using System;
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.InteropServices;
 
 namespace Airborne.Schedule {
     public sealed class ActorScheduler : SharedStateComponent {
@@ -319,10 +320,18 @@ namespace Airborne.Schedule {
         /// <summary>
         /// Defines if a feature is enabled during a given time block.
         /// </summary>
-        static public void DefineFeatureEnabled(ref FeatureTimeline timeline, int index, bool enabled) {
+        static public void DefineFeatureChange(ref FeatureTimeline timeline, int index, bool enabled) {
             Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
             timeline.SwitchMask = (byte) Bits.Set((uint) timeline.SwitchMask, index, true);
             timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines that a feature does not change during a given time block.
+        /// </summary>
+        static public void ClearFeatureChange(ref FeatureTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte)Bits.Set((uint)timeline.SwitchMask, index, false);
         }
 
         /// <summary>
@@ -340,6 +349,14 @@ namespace Airborne.Schedule {
             timeline.EnabledMask = PatchSwitchMask(timeline.EnabledMask, timeline.SwitchMask);
         }
 
+        /// <summary>
+        /// Patches enabled states across part of a feature's timeline.
+        /// </summary>
+        static public void PatchPartialFeatureTimeline(ref FeatureTimeline timeline, int startIndex) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+            timeline.EnabledMask = PatchPartialSwitchMask(timeline.EnabledMask, timeline.SwitchMask, startIndex);
+        }
+
         #endregion // Feature Info
 
         #region Passage Info
@@ -347,10 +364,18 @@ namespace Airborne.Schedule {
         /// <summary>
         /// Defines if a passage is enabled during a given time block.
         /// </summary>
-        static public void DefinePassageEnabled(ref PassageTimeline timeline, int index, bool enabled) {
+        static public void DefinePassageChange(ref PassageTimeline timeline, int index, bool enabled) {
             Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
             timeline.SwitchMask = (byte) Bits.Set((uint) timeline.SwitchMask, index, true);
             timeline.EnabledMask = (byte) Bits.Set((uint) timeline.EnabledMask, index, enabled);
+        }
+
+        /// <summary>
+        /// Defines that a passage does not change during a given time block.
+        /// </summary>
+        static public void ClearPassageChange(ref PassageTimeline timeline, int index) {
+            Assert.True(index >= 0 && index < BuildingConsts.MaxHours, "Index {0} out of range", index);
+            timeline.SwitchMask = (byte)Bits.Set((uint)timeline.SwitchMask, index, false);
         }
 
         /// <summary>
@@ -368,6 +393,14 @@ namespace Airborne.Schedule {
             timeline.EnabledMask = PatchSwitchMask(timeline.EnabledMask, timeline.SwitchMask);
         }
 
+        /// <summary>
+        /// Patches enabled states across part of a passages's timeline.
+        /// </summary>
+        static public void PatchPartialPassageTimeline(ref PassageTimeline timeline, int startIndex) {
+            Assert.True(startIndex >= 0 && startIndex < BuildingConsts.MaxHours, "Index {0} out of range", startIndex);
+            timeline.EnabledMask = PatchPartialSwitchMask(timeline.EnabledMask, timeline.SwitchMask, startIndex);
+        }
+
         #endregion // Passage Info
 
         #region Helpers
@@ -376,7 +409,7 @@ namespace Airborne.Schedule {
             uint bits = 0;
             for(int i = 0; i < 8; i++) {
                 uint mask = 1u << i;
-                uint fullMask = (mask & (mask - 1));
+                uint fullMask = ~(mask - 1);
                 if ((switchMask & mask) == 0) {
                     continue;
                 }
@@ -389,6 +422,26 @@ namespace Airborne.Schedule {
                 }
             }
             return (byte) bits;
+        }
+
+        static private byte PatchPartialSwitchMask(byte enabledStates, byte switchMask, int startIndex) {
+            uint bits = ((uint) enabledStates) & ((1u << startIndex) - 1); // preserve all bits from previous hours, important that we don't rewrite history
+
+            for (int i = startIndex; i < 8; i++) {
+                uint mask = 1u << i;
+                uint fullMask = ~(mask - 1);
+                if ((switchMask & mask) == 0) {
+                    continue;
+                }
+
+                bool value = (enabledStates & mask) != 0;
+                if (value) {
+                    bits |= fullMask;
+                } else {
+                    bits &= ~fullMask;
+                }
+            }
+            return (byte)bits;
         }
 
         #endregion // Helpers

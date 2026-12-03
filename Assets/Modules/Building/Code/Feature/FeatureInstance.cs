@@ -1,12 +1,23 @@
 using BeauUtil;
+using FieldDay;
 using FieldDay.Components;
+using FieldDay.Scenes;
 using ScriptableBake;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Airborne.Building {
-    public sealed class FeatureInstance : BatchedComponent, IBaked {
+    public sealed class FeatureInstance : BatchedComponent, IScenePreload, IBaked {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+
+        public IEnumerator<WorkSlicer.Result?> Preload() {
+            var renderElement = GetComponent<RoomRenderElement>();
+            if (renderElement) {
+                renderElement.OnStateChange.Register(OnStateChange);
+            }
+            return null;
+        }
 
 #if UNITY_EDITOR
 
@@ -14,12 +25,6 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = name;
-
-            var renderElement = GetComponent<RoomRenderElement>();
-            if (renderElement) {
-                renderElement.OnStateChange.Register(OnStateChange);
-            }
-            
             return true;
         }
 

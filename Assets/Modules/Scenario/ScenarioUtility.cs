@@ -69,14 +69,20 @@ namespace Airborne.Scenario {
 
             for (int i = 0, len = actorSchedule.LivePassageTimelines.Length; i < len; i++) {
                 bool isEnabled = (actorSchedule.LivePassageTimelines[i].EnabledMask & hourBitCheck) != 0;
-                state.EnabledPassages.Set(i, isEnabled);
+                if (state.EnabledPassages.IsSet(i) != isEnabled) {
+                    state.EnabledPassages.Set(i, isEnabled);
+                    BuildingUtility.QueuePassageUpdate(state, i);
+                }
             }
 
             // features
 
             for (int i = 0, len = actorSchedule.LiveFeatureTimelines.Length; i < len; i++) {
                 bool isEnabled = (actorSchedule.LiveFeatureTimelines[i].EnabledMask & hourBitCheck) != 0;
-                state.EnabledFeatures.Set(i, isEnabled);
+                if (state.EnabledFeatures.IsSet(i) != isEnabled) {
+                    state.EnabledFeatures.Set(i, isEnabled);
+                    BuildingUtility.QueueFeatureUpdate(state, i);
+                }
             }
 
             // residents
@@ -84,11 +90,14 @@ namespace Airborne.Scenario {
             for (int i = 0, len = actorSchedule.LiveResidentTimelines.Length; i < len; i++) {
                 ResidentTimeBlock block = actorSchedule.LiveResidentTimelines[i][hourIndex];
                 ref RuntimeResidentState residentState = ref state.Residents[i];
-                residentState.RoomIndex = block.RoomIndex;
-                residentState.PostIndex = block.PostIndex;
-                residentState.Flags = block.Flags;
-                residentState.Symptom = block.Symptom;
-                residentState.ScriptNode = block.ScriptNode;
+                if (!AreResidentTimeBlocksEqual(block, residentState)) {
+                    residentState.RoomIndex = block.RoomIndex;
+                    residentState.PostIndex = block.PostIndex;
+                    residentState.Flags = block.Flags;
+                    residentState.Symptom = block.Symptom;
+                    residentState.ScriptNode = block.ScriptNode;
+                    BuildingUtility.QueueResidentUpdate(state, i);
+                }
             }
         }
 
@@ -141,11 +150,7 @@ namespace Airborne.Scenario {
                 ResidentTimeBlock blockDefault = scheduler.DefaultResidentTimelines[residentIndex][hourIndex];
                 RuntimeResidentState blockCurrent = building.Residents[residentIndex];
 
-                if (blockDefault.RoomIndex != blockCurrent.RoomIndex
-                    | blockDefault.PostIndex != blockCurrent.PostIndex
-                    | blockDefault.Symptom != blockCurrent.Symptom
-                    | blockDefault.Flags != blockCurrent.Flags
-                    | blockDefault.ScriptNode != blockCurrent.ScriptNode) {
+                if (!AreResidentTimeBlocksEqual(blockDefault, blockCurrent)) {
                     building.DisruptedResidents.Set(residentIndex);
                 }
             }
@@ -167,6 +172,14 @@ namespace Airborne.Scenario {
             Assert.NotNullOrDestroyed(state);
 
             return !state.DisruptedFeatures.IsEmpty | !state.DisruptedPassages.IsEmpty;
+        }
+
+        static private bool AreResidentTimeBlocksEqual(in ResidentTimeBlock blockDefault, in RuntimeResidentState blockCurrent) {
+            return blockDefault.RoomIndex == blockCurrent.RoomIndex
+                & blockDefault.PostIndex == blockCurrent.PostIndex
+                & blockDefault.Symptom == blockCurrent.Symptom
+                & blockDefault.Flags == blockCurrent.Flags
+                & blockDefault.ScriptNode == blockCurrent.ScriptNode;
         }
 
         #endregion // Disruptions

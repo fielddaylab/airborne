@@ -27,6 +27,8 @@ namespace Airborne.Inventory {
         [NonSerialized] public BitSet32 ItemsCollected;
         [NonSerialized] public BitSet32 CluesCollected;
 
+        [NonSerialized] public int MetersUsed;
+
         [NonSerialized] public InventoryDirtyFlags DirtyBits;
 
         public const int Version = 1;
