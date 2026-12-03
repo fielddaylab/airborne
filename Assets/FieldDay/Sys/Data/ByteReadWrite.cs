@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BeauData;
 using BeauUtil;
@@ -390,5 +391,37 @@ namespace FieldDay.Data {
     /// Interface for a class that can be written to and read from a ByteWriter/Reader
     /// </summary>
     public interface IByteSerializable : IByteReadable, IByteWritable {
+    }
+
+    /// <summary>
+    /// Byte serialization helpers
+    /// </summary>
+    static public partial class ByteSerialize {
+        /// <summary>
+        /// Writes a HashSet to the given byte writer.
+        /// </summary>
+        static public void WriteSet<T>(ref ByteWriter writer, HashSet<T> set) where T : unmanaged {
+            Assert.NotNull(set);
+            writer.Write(set.Count);
+            foreach(var value in set) {
+                writer.Write(value);
+            }
+        }
+
+        /// <summary>
+        /// Reads a HashSet from the given byte reader.
+        /// </summary>
+        static public void ReadSet<T>(ref ByteReader reader, HashSet<T> set) where T : unmanaged {
+            Assert.NotNull(set);
+            int count = reader.Read<int>();
+            set.Clear();
+            if (count > 0) {
+                set.Reserve((int)count);
+            }
+
+            for(int i = 0; i < count; i++) {
+                set.Add(reader.Read<T>());
+            }
+        }
     }
 }

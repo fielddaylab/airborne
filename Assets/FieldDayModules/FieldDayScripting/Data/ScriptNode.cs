@@ -26,6 +26,7 @@ namespace FieldDay.Scripting {
         public ScriptNodeMemoryScope PersistenceScope;
         public float SelectionWeight = 1;
 
+        [BlockMeta("style")] public StringHash32 Style;
         [BlockMeta("tag")] public StringHash32 Tag;
         [BlockMeta("group")] public StringHash32 Group;
         [BlockMeta("voxGroup")] public StringHash32 VoxGroup;

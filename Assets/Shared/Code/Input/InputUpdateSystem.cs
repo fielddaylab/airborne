@@ -57,8 +57,20 @@ namespace Airborne {
 
             ActionKeys actionKeys = 0;
 
-            if (Game.Input.IsKeyDown(KeyCode.Space) || Game.Input.IsKeyDown(KeyCode.E) || Game.Input.IsKeyDown(KeyCode.Return)) {
+            if (Game.Input.IsKeyDown(KeyCode.E)) {
                 actionKeys |= ActionKeys.Interact;
+            }
+            if (Game.Input.IsKeyDown(KeyCode.Z)) {
+                actionKeys |= ActionKeys.AlternateInteract;
+            }
+            if (Game.Input.IsKeyDown(KeyCode.Space)) {
+                actionKeys |= ActionKeys.PauseTime;
+            }
+            if (Game.Input.IsKeyDown(KeyCode.V)) {
+                actionKeys |= ActionKeys.PauseTime;
+            }
+            if (Game.Input.IsKeyDown(KeyCode.E) || Game.Input.IsKeyDown(KeyCode.Return)) {
+                actionKeys |= ActionKeys.Select;
             }
             if (Game.Input.IsKeyDown(KeyCode.Backspace) || Game.Input.IsKeyDown(KeyCode.Escape)) {
                 actionKeys |= ActionKeys.Back;

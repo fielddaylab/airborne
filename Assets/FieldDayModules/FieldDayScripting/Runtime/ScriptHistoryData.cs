@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay.Data;
 
 namespace FieldDay.Scripting {
     /// <summary>
@@ -132,5 +133,19 @@ namespace FieldDay.Scripting {
         }
 
         #endregion // Actions
+
+        #region Byte Serialization
+
+        public void ReadScopeFromBinary(ScriptNodeMemoryScope scope, ref ByteReader reader) {
+            Assert.True(scope > 0, "Cannot read Untracked scope");
+            ByteSerialize.ReadSet(ref reader, VisitedNodesMap[(int)scope]);
+        }
+
+        public void WriteScopeToBinary(ScriptNodeMemoryScope scope, ref ByteWriter writer) {
+            Assert.True(scope > 0, "Cannot write Untracked scope");
+            ByteSerialize.WriteSet(ref writer, VisitedNodesMap[(int)scope]);
+        }
+
+        #endregion // Byte Serialization
     }
 }

@@ -9,81 +9,97 @@ namespace FieldDay.Collections {
         #region Combine
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; or; ret")]
         static public ulong Combine(ulong a, ulong b) {
             return a | b;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; or; or; ret")]
         static public ulong Combine(ulong a, ulong b, ulong c) {
             return a | b | c;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; or; or; or; ret")]
         static public ulong Combine(ulong a, ulong b, ulong c, ulong d) {
             return a | b | c | d;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; ldarg.s e; or; or; or; or; ret")]
         static public ulong Combine(ulong a, ulong b, ulong c, ulong d, ulong e) {
             return a | b | c | d | e;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; or; ret")]
         static public uint Combine(uint a, uint b) {
             return a | b;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; or; or; ret")]
         static public uint Combine(uint a, uint b, uint c) {
             return a | b | c;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; or; or; or; ret")]
         static public uint Combine(uint a, uint b, uint c, uint d) {
             return a | b | c | d;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; ldarg.s e; or; or; or; or; ret")]
         static public uint Combine(uint a, uint b, uint c, uint d, uint e) {
             return a | b | c | d | e;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; or; ret")]
         static public ushort Combine(ushort a, ushort b) {
             return (ushort) (a | b);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; or; or; ret")]
         static public ushort Combine(ushort a, ushort b, ushort c) {
             return (ushort) (a | b | c);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; or; or; or; ret")]
         static public ushort Combine(ushort a, ushort b, ushort c, ushort d) {
             return (ushort) (a | b | c | d);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; ldarg.s e; or; or; or; or; ret")]
         static public ushort Combine(ushort a, ushort b, ushort c, ushort d, ushort e) {
             return (ushort) (a | b | c | d | e);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; or; ret")]
         static public byte Combine(byte a, byte b) {
             return (byte)(a | b);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; or; or; ret")]
         static public byte Combine(byte a, byte b, byte c) {
             return (byte)(a | b | c);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; or; or; or; ret")]
         static public byte Combine(byte a, byte b, byte c, byte d) {
             return (byte)(a | b | c | d);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [IntrinsicIL("ldarg.0; ldarg.1; ldarg.2; ldarg.3; ldarg.s e; or; or; or; or; ret")]
         static public byte Combine(byte a, byte b, byte c, byte d, byte e) {
             return (byte)(a | b | c | d | e);
         }

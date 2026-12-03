@@ -17,6 +17,7 @@ namespace Airborne.Schedule {
     /// <summary>
     /// Description of scenario-specific data (i.e. pollutants, meter count)
     /// </summary>
+    [SharedReadOnly]
     public sealed class BuildingScenario : SharedStateComponent, IBaked {
         [AssetName(typeof(PollutantDefinition))] public StringHash32[] Pollutants;
         [Range(0, BuildingConsts.MaxMeters)] public int MaxMeters = 4;
