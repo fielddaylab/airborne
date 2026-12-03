@@ -1150,7 +1150,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
-  Enabled: 0
+  State: 0
 --- !u!1 &580672363
 GameObject:
   m_ObjectHideFlags: 0
@@ -4077,6 +4077,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041792409}
   m_Mesh: {fileID: 0}
+--- !u!1 &2107385488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2107385490}
+  - component: {fileID: 2107385489}
+  m_Layer: 0
+  m_Name: Import SharedUI Scene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2107385489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107385488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02aa2d88699f4ca4480a543ab9c0f9f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Scene:
+    m_ScenePath: Assets/Shared/Scenes/SharedUI.unity
+    m_GUID: f0240642f03e57b4aa0da752517ef6bb
+  Flags: 0
+  Merge: 0
+  DestroyGameObject: 1
+  Transform: {fileID: 2107385490}
+  Tag:
+    m_Source: 
+    m_HashValue: 0
+--- !u!4 &2107385490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107385488}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2113222160
 GameObject:
   m_ObjectHideFlags: 0
@@ -4555,7 +4609,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4967652549294821467, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 640
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4967652549294821467, guid: 420c9e5ca918ca141b1c3201d5bac14f, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4706,3 +4760,4 @@ SceneRoots:
   - {fileID: 1705265635}
   - {fileID: 1124380584}
   - {fileID: 7724062056882250209}
+  - {fileID: 2107385490}

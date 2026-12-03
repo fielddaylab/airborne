@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2770712566661820867, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+      propertyPath: Fader
+      value: 
+      objectReference: {fileID: 6967840699149769327}
     - target: {fileID: 5513885026849663625, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
@@ -213,7 +217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5781032122312787688, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_Name
-      value: Shared Canvas Variant
+      value: Shared Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 5781032122312787688, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_IsActive
@@ -225,10 +229,31 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5724938980926773270, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7986197779182707982}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5781032122312787688, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3436461713434340577}
   m_SourcePrefab: {fileID: 100100000, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
 --- !u!224 &460578460098468389 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5724938980926773270, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
   m_PrefabInstance: {fileID: 5266779446982001203}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1814112919045227739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5781032122312787688, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+  m_PrefabInstance: {fileID: 5266779446982001203}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3436461713434340577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814112919045227739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0116d1a9283a31a4fb05bb30b5de9059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Fader: {fileID: 6967840699149769327}
