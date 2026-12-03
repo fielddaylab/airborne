@@ -189,6 +189,30 @@ namespace Airborne.Schedule {
             ScheduleUtility.DefineFeatureEnabled(ref timeline, hourIndex, enabled);
         }
 
+        /// <summary>
+        /// Overrides a feature to be enabled/disabled at a specific time block.
+        /// </summary>
+        [LeafMember("OverrideFeatureEnabled")]
+        static public void OverrideFeatureEnabled(int clockHour, StringHash32 featureName, bool enabled) {
+            Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
+            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+
+            int featureIndex = BuildingLookup.GetFeatureIndex(manifest, featureName);
+            int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
+
+            ref FeatureTimeline timeline = ref scheduler.LiveFeatureTimelines[featureIndex];
+            ScheduleUtility.DefineFeatureEnabled(ref timeline, hourIndex, enabled);
+            ScheduleUtility.PatchFeatureTimeline(ref timeline);
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building);
+                if (building.EnabledFeatures.IsSet(featureIndex) != enabled) {
+                    building.EnabledFeatures.Set(featureIndex, enabled);
+                    // TODO: Queue visual update
+                }
+            }
+        }
+
         #endregion // Features
 
         #region State Queries

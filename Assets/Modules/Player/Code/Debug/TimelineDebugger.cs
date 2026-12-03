@@ -32,7 +32,7 @@ namespace Airborne
             if (DebugInput.IsPressed(KeyCode.O)) {
                 state.Phase = (TimePhase) ((int)(state.Phase + 1) % 4);
             }
-            if (DebugInput.IsPressed(KeyCode.P)) {
+            if (DebugInput.IsPressed(KeyCode.I)) {
                 state.FlowMode = state.FlowMode == TimeFlowMode.Stopped ? TimeFlowMode.Playing : TimeFlowMode.Stopped;
             }
 
@@ -45,8 +45,8 @@ namespace Airborne
                     case TimePhase.Ready:
                         psb.Builder.Append("READY");
                         break;
-                    case TimePhase.Observation:
-                        psb.Builder.Append("OBSERVATION");
+                    case TimePhase.Investigation:
+                        psb.Builder.Append("INVESTIGATION");
                         break;
                     case TimePhase.Mitigation:
                         psb.Builder.Append("MITIGATION");

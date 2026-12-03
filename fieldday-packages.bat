@@ -1,0 +1,10 @@
+openupm add com.beauprime.beaudata
+openupm add com.beauprime.beaupools
+openupm add com.beauprime.beauroutine
+openupm add com.beauprime.beauroutine-extensions
+openupm add com.beauprime.beauroutine-spline
+openupm add com.beauprime.beauutil
+openupm add com.beauprime.leaf
+openupm add com.beauprime.tinyil-mono
+openupm add com.fieldday.opengamedata-unity
+openupm remove com.unity.textmeshpro

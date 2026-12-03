@@ -82,9 +82,6 @@ PrefabInstance:
       addedObject: {fileID: 1549445255921019620}
     - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 169258640900697761}
-    - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 8057724967635736029}
     - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
@@ -95,6 +92,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7838775020426445015}
+    - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3075589678403869104}
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3560364479516232536}
@@ -110,6 +110,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5181965763800626192}
+    - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8445511762617711784}
+    - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1343169888344879604}
     - targetCorrespondingSourceObject: {fileID: 4104035958165599519, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1087200914363789271}
@@ -182,6 +188,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0a45f2b07a443b9a0c9d4e3f9553d14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8445511762617711784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359462241117834859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22419eeccfd83e41acd2f0208fc5232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1343169888344879604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359462241117834859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5dc5b763e1118441b04048fee7ddf8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2252322103503389170 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
@@ -221,18 +251,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ba02677a17b7143ad871ae60737b56, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &169258640900697761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2252322103503389170}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd850346d1a27fe4488580a3233c7c41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &8057724967635736029
@@ -284,6 +302,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ActiveRoomIndex: 0
+--- !u!114 &3075589678403869104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252322103503389170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c0ada24edb6cb44aa5a6276a26a1809, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4660783730879248140 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4104035958165599519, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
@@ -306,11 +336,13 @@ MonoBehaviour:
   FeatureNames: []
   PassageNames: []
   ItemNames: []
+  ClueNames: []
   Rooms: []
   Residents: []
   Features: []
   Passages: []
   Items: []
+  Clues: []
   NamesHash: 0
 --- !u!114 &2642148989387065698
 MonoBehaviour:

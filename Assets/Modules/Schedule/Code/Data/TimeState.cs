@@ -15,7 +15,7 @@ namespace Airborne.Schedule {
 
         static public class Config {
             [ConfigVar("FastForward Timescale", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardTimeScale = 3;
-            [ConfigVar("Seconds Per Hour (Observation)", 3, 60, Category = "Timeline")] static public float ObservationSecondsPerHour = 10;
+            [ConfigVar("Seconds Per Hour (Investigation)", 3, 60, Category = "Timeline")] static public float InvestigationSecondsPerHour = 10;
             [ConfigVar("Seconds Per Hour (Mitigation)", 3, 60, Category = "Timeline")] static public float MitigationSecondsPerHour = 10;
         }
 
@@ -51,7 +51,7 @@ namespace Airborne.Schedule {
 
     public enum TimePhase {
         Ready,
-        Observation,
+        Investigation,
         Mitigation,
         Ended
     }
@@ -78,7 +78,7 @@ namespace Airborne.Schedule {
     public enum TimeActionFlags {
         LoadHour = 0x01,
         FinishLoop = 0x02,
-        EvaluateObservation = 0x04,
+        EvaluateInvestigation = 0x04,
         EvaluateMitigation = 0x08,
         ResetLoop = 0x10,
         Rewind = 0x20,
@@ -137,8 +137,8 @@ namespace Airborne.Schedule {
             Assert.True(state.QueuedActions == 0);
 
             state.QueuedActions = TimeActionFlags.FinishLoop;
-            if (state.Phase == TimePhase.Observation) {
-                state.QueuedActions |= TimeActionFlags.EvaluateObservation;
+            if (state.Phase == TimePhase.Investigation) {
+                state.QueuedActions |= TimeActionFlags.EvaluateInvestigation;
             } else {
                 state.QueuedActions |= TimeActionFlags.EvaluateMitigation;
             }

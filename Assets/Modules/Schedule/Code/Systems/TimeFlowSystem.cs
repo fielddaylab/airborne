@@ -18,7 +18,7 @@ namespace Airborne.Schedule {
         static private void Execute(float dt) {
             Find.State(out TimeState state, out TimeScheduler time);
 
-            if (state.Phase < TimePhase.Observation || state.Phase > TimePhase.Mitigation) {
+            if (state.Phase < TimePhase.Investigation || state.Phase > TimePhase.Mitigation) {
                 return;
             }
 
@@ -29,7 +29,7 @@ namespace Airborne.Schedule {
             if (state.Phase == TimePhase.Mitigation) {
                 secondsPerHour = TimeState.Config.MitigationSecondsPerHour;
             } else {
-                secondsPerHour = TimeState.Config.ObservationSecondsPerHour;
+                secondsPerHour = TimeState.Config.InvestigationSecondsPerHour;
             }
 
             TimeFlowMode mode = state.FlowMode;

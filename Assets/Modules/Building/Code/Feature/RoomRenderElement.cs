@@ -1,4 +1,5 @@
-﻿using BeauUtil;
+﻿using System;
+using BeauUtil;
 using FieldDay.Components;
 using ScriptableBake;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
         
-        [HideInInspector] public RenderElementState State;
+        [NonSerialized] public RenderElementState State;
         
         public readonly CastableEvent<RenderElementState> OnStateChange = new CastableEvent<RenderElementState>();
         

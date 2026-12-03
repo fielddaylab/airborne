@@ -93,6 +93,28 @@ namespace Airborne.Pollutants {
 
         #endregion // Utilities
 
+        #region Overrides
+
+        public override bool Equals(object obj) {
+            if (obj is Symptom) {
+                return m_PackedValue == ((Symptom) obj).m_PackedValue;
+            }
+            return false;
+        }
+
+        public override int GetHashCode() {
+            return m_PackedValue;
+        }
+
+        public override string ToString() {
+            if (Type == SymptomType.None) {
+                return "None";
+            }
+            return string.Format("{0} {1}", Severity.ToString(), Type.ToString());
+        }
+
+        #endregion // Overrides
+
         #region Operators
 
         static public bool operator==(Symptom a, Symptom b) {

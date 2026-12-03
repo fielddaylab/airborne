@@ -40,6 +40,8 @@ namespace Airborne.Scenario {
             Find.State(out ActorScheduler scheduler, out TimeScheduler time, out BuildingScenario scenario, out InventoryState inv);
 
             if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.ResetLoop)) {
+                Log.Msg("[HourLoadSystem] Resetting loop...");
+
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
 
@@ -55,37 +57,35 @@ namespace Airborne.Scenario {
             }
 
             if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.LoadHour)) {
-                if (timeState.Phase == TimePhase.Observation) {
+                Log.Msg("[HourLoadSystem] Loading hour {0}...", timeState.CurrentHourIndex);
+                int advanceCount = timeState.CurrentHourIndex - sim.TickCount;
+
+                Assert.True(advanceCount == 0 || advanceCount == 1, "Hour difference must be either 0 or 1 for LoadHour to work properly!");
+
+                if (advanceCount == 1) {
 #if SIM_VALIDATE_DETERMINISM
                     ScenarioUtility.CheckForResidentDisruptions(scheduler, building, sim.TickCount);
-                    Assert.False(ScenarioUtility.AreResidentsOrItemsDisrupted(building), "Residents or items have been disrupted in Observation Phase");
-
                     ScenarioUtility.CheckForSimulationDisruptions(scheduler, building, sim.TickCount);
-                    Assert.False(ScenarioUtility.AreSimulationElementsDisrupted())
-#else
-                    SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
 #endif // SIM_VALIDATE_DETERMINISM
-                }
 
-                bool wasDisrupted;
-                if (SimulatorUtility.ShouldValidateWithCache) {
-                    ScheduleUtility.CheckForDisruptions(scheduler, sim.TickCount);
-                    wasDisrupted = ScheduleUtility.AreSimulationElementsDisrupted(scheduler);
-                } else {
-                    wasDisrupted = false;
-                }
-                
-                if (timeState.Phase == TimePhase.Mitigation) {
-                    int advanceCount = timeState.CurrentHourIndex - sim.TickCount;
-                    Assert.True(advanceCount == 0 || advanceCount == 1, "Cannot rewind simulation in Mitigation phase");
-                    if (advanceCount == 1) {
-                        SimulatorUtility.ApplyPassageStates(sim, building.EnabledPassages);
-                        SimulatorUtility.AccumulateFeatureContributions(sim, building.EnabledFeatures);
-                        SimulatorUtility.Simulate(sim);
+                    if (timeState.Phase == TimePhase.Investigation) {
+#if SIM_VALIDATE_DETERMINISM
+                        Assert.False(ScenarioUtility.AreResidentsOrItemsDisrupted(building), "Residents or items have been disrupted in Investigation Phase");    
+                        Assert.False(ScenarioUtility.AreSimulationElementsDisrupted(building), "Passages or features have been disrupted in Investigation Phase");
+
+                        ScenarioUtility.PrepareAndTickSimulation(sim, building);
                         SimulatorUtility.ValidateWithCache(cache, sim);
+#else
+                        SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
+#endif // SIM_VALIDATE_DETERMINISM
+                    } else if (timeState.Phase == TimePhase.Mitigation) {
+                        ScenarioUtility.PrepareAndTickSimulation(sim, building);
+#if SIM_VALIDATE_DETERMINISM
+                        if (!ScenarioUtility.AreSimulationElementsDisrupted(building)) {
+                            SimulatorUtility.ValidateWithCache(cache, sim);
+                        }
+#endif // SIM_VALIDATE_DETERMINISM
                     }
-                } else {
-                    SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
                 }
 
                 ScenarioUtility.ApplyActorSchedulesToState(timeState.CurrentHourIndex, scheduler, building);
@@ -96,7 +96,8 @@ namespace Airborne.Scenario {
             }
 
             if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.FinishLoop)) {
-                bool observation = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.EvaluateObservation);
+                Log.Msg("[HourLoadSystem] Finishing loop...");
+                bool investigation = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.EvaluateInvestigation);
                 bool mitigation = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.EvaluateMitigation);
 
                 // TODO: play loop end animation

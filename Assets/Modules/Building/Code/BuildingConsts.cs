@@ -23,4 +23,20 @@ namespace Airborne.Building {
 
         public const int MaxMeters = 12;
     }
+
+    public enum BuildingObjectType : byte {
+        None = 0,
+        Room,
+        Resident,
+        Feature,
+        Passage,
+        Item,
+        Clue,
+        Meter
+    }
+
+    public struct BuildingObjectIndex {
+        public BuildingObjectType Type;
+        public byte Index;
+    }
 }

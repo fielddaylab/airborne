@@ -57,6 +57,9 @@ namespace Airborne.Scenario {
             ScriptUtility.ClearHistory(ScriptNodeMemoryScope.Level);
 
             building.DisruptedItems.Clear();
+            building.DisruptedFeatures.Clear();
+            building.DisruptedPassages.Clear();
+            building.DisruptedResidents.Clear();
         }
 
         static public void ApplyActorSchedulesToState(int hourIndex, ActorScheduler actorSchedule, BuildingState state) {
@@ -214,6 +217,9 @@ namespace Airborne.Scenario {
                 }
 
                 Log.Msg("[ScenarioUtility] Simulation cache generated!");
+
+                ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
             }
         }
 

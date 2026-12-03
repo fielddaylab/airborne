@@ -17,14 +17,14 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32[] FeatureNames;
         [HideInInspector] public StringHash32[] PassageNames;
         [HideInInspector] public StringHash32[] ItemNames;
+        [HideInInspector] public StringHash32[] ClueNames;
 
         [HideInInspector] public RoomInstance[] Rooms;
         [HideInInspector] public Resident[] Residents;
         [HideInInspector] public FeatureInstance[] Features;
         [HideInInspector] public PassageInstance[] Passages;
         [HideInInspector] public ItemInstance[] Items;
-
-        // TODO: add clues to manifest
+        [HideInInspector] public ClueInstance[] Clues;
 
         // Hash of all name tables.
         // Will be used to validate save data and if content changed between saves.
@@ -40,6 +40,7 @@ namespace Airborne.Building {
             BuildNameTable(context.Scene, BuildingConsts.MaxFeatures, out FeatureNames, out Features, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxPassages, out PassageNames, out Passages, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxItems, out ItemNames, out Items, (a) => a.Id, (a, i) => a.Index = i);
+            BuildNameTable(context.Scene, BuildingConsts.MaxClues, out ClueNames, out Clues, (a) => a.Id, (a, i) => a.Index = i);
 
             foreach (var passage in Passages) {
                 if (passage.Source) {
@@ -50,7 +51,15 @@ namespace Airborne.Building {
                 }
             }
 
-            foreach(var resident in Residents) {
+            foreach (var feature in Features) {
+                // TODO: locate room that feature resides in
+                RoomInstance room = null;
+                if (room != null) {
+                    room.FeatureMask.Set(feature.Index);
+                }
+            }
+
+            foreach (var resident in Residents) {
                 if (resident.transform.parent != null) {
                     Assert.Fail("Resident is not at root of hierarchy");
                 }
@@ -61,6 +70,7 @@ namespace Airborne.Building {
             hash = Unsafe.CombineHash32(hash, FeatureNames);
             hash = Unsafe.CombineHash32(hash, PassageNames);
             hash = Unsafe.CombineHash32(hash, ItemNames);
+            hash = Unsafe.CombineHash32(hash, ClueNames);
 
             NamesHash = hash;
 
@@ -112,7 +122,7 @@ namespace Airborne.Building {
             counts.FeatureCount = manifest.Features.Length;
             counts.PassageCount = manifest.Passages.Length;
             counts.ItemCount = manifest.Items.Length;
-            counts.ClueCount = 0; // TODO: add clues to manifest
+            counts.ClueCount = manifest.Clues.Length;
             return counts;
         }
 
@@ -143,71 +153,117 @@ namespace Airborne.Building {
 
         #region Resident Name Resolution
 
-        static public int GetResidentIndex(BuildingManifest manifest, StringHash32 roomName) {
+        static public int GetResidentIndex(BuildingManifest manifest, StringHash32 residentName) {
             Assert.NotNullOrDestroyed(manifest);
-            int index = ArrayUtils.IndexOf(manifest.ResidentNames, roomName);
-            Assert.True(index >= 0, "Resident '{0}' not present", roomName);
+            int index = ArrayUtils.IndexOf(manifest.ResidentNames, residentName);
+            Assert.True(index >= 0, "Resident '{0}' not present", residentName);
             return index;
         }
 
-        static public StringHash32 GetResidentId(BuildingManifest manifest, int roomIndex) {
+        static public StringHash32 GetResidentId(BuildingManifest manifest, int residentIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.ResidentNames.Length, "Resident index {0} is out of range");
-            return manifest.ResidentNames[roomIndex];
+            Assert.True(residentIndex >= 0 && residentIndex < manifest.ResidentNames.Length, "Resident index {0} is out of range");
+            return manifest.ResidentNames[residentIndex];
         }
 
-        static public Resident GetResidentInstance(BuildingManifest manifest, int roomIndex) {
+        static public Resident GetResidentInstance(BuildingManifest manifest, int residentIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.ResidentNames.Length, "Resident index {0} is out of range");
-            return manifest.Residents[roomIndex];
+            Assert.True(residentIndex >= 0 && residentIndex < manifest.ResidentNames.Length, "Resident index {0} is out of range");
+            return manifest.Residents[residentIndex];
         }
 
         #endregion // Resident Name Resolution
 
         #region Feature Name Resolution
 
-        static public int GetFeatureIndex(BuildingManifest manifest, StringHash32 roomName) {
+        static public int GetFeatureIndex(BuildingManifest manifest, StringHash32 featureName) {
             Assert.NotNullOrDestroyed(manifest);
-            int index = ArrayUtils.IndexOf(manifest.FeatureNames, roomName);
-            Assert.True(index >= 0, "Feature '{0}' not present", roomName);
+            int index = ArrayUtils.IndexOf(manifest.FeatureNames, featureName);
+            Assert.True(index >= 0, "Feature '{0}' not present", featureName);
             return index;
         }
 
-        static public StringHash32 GetFeatureId(BuildingManifest manifest, int roomIndex) {
+        static public StringHash32 GetFeatureId(BuildingManifest manifest, int featureIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.FeatureNames.Length, "Feature index {0} is out of range");
-            return manifest.FeatureNames[roomIndex];
+            Assert.True(featureIndex >= 0 && featureIndex < manifest.FeatureNames.Length, "Feature index {0} is out of range");
+            return manifest.FeatureNames[featureIndex];
         }
 
-        static public FeatureInstance GetFeatureInstance(BuildingManifest manifest, int roomIndex) {
+        static public FeatureInstance GetFeatureInstance(BuildingManifest manifest, int featureIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.FeatureNames.Length, "Feature index {0} is out of range");
-            return manifest.Features[roomIndex];
+            Assert.True(featureIndex >= 0 && featureIndex < manifest.FeatureNames.Length, "Feature index {0} is out of range");
+            return manifest.Features[featureIndex];
         }
 
         #endregion // Feature Name Resolution
 
         #region Passage Name Resolution
 
-        static public int GetPassageIndex(BuildingManifest manifest, StringHash32 roomName) {
+        static public int GetPassageIndex(BuildingManifest manifest, StringHash32 passageName) {
             Assert.NotNullOrDestroyed(manifest);
-            int index = ArrayUtils.IndexOf(manifest.PassageNames, roomName);
-            Assert.True(index >= 0, "Passage '{0}' not present", roomName);
+            int index = ArrayUtils.IndexOf(manifest.PassageNames, passageName);
+            Assert.True(index >= 0, "Passage '{0}' not present", passageName);
             return index;
         }
 
-        static public StringHash32 GetPassageId(BuildingManifest manifest, int roomIndex) {
+        static public StringHash32 GetPassageId(BuildingManifest manifest, int passageIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.PassageNames.Length, "Passage index {0} is out of range");
-            return manifest.PassageNames[roomIndex];
+            Assert.True(passageIndex >= 0 && passageIndex < manifest.PassageNames.Length, "Passage index {0} is out of range");
+            return manifest.PassageNames[passageIndex];
         }
 
-        static public PassageInstance GetPassageInstance(BuildingManifest manifest, int roomIndex) {
+        static public PassageInstance GetPassageInstance(BuildingManifest manifest, int passageIndex) {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(roomIndex >= 0 && roomIndex < manifest.PassageNames.Length, "Passage index {0} is out of range");
-            return manifest.Passages[roomIndex];
+            Assert.True(passageIndex >= 0 && passageIndex < manifest.PassageNames.Length, "Passage index {0} is out of range");
+            return manifest.Passages[passageIndex];
         }
 
         #endregion // Passage Name Resolution
+
+        #region Item Name Resolution
+
+        static public int GetItemIndex(BuildingManifest manifest, StringHash32 itemName) {
+            Assert.NotNullOrDestroyed(manifest);
+            int index = ArrayUtils.IndexOf(manifest.ItemNames, itemName);
+            Assert.True(index >= 0, "Item '{0}' not present", itemName);
+            return index;
+        }
+
+        static public StringHash32 GetItemId(BuildingManifest manifest, int itemIndex) {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(itemIndex >= 0 && itemIndex < manifest.ItemNames.Length, "Item index {0} is out of range");
+            return manifest.ItemNames[itemIndex];
+        }
+
+        static public ItemInstance GetItemInstance(BuildingManifest manifest, int itemIndex) {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(itemIndex >= 0 && itemIndex < manifest.ItemNames.Length, "Item index {0} is out of range");
+            return manifest.Items[itemIndex];
+        }
+
+        #endregion // Item Name Resolution
+
+        #region Clue Name Resolution
+
+        static public int GetClueIndex(BuildingManifest manifest, StringHash32 clueName) {
+            Assert.NotNullOrDestroyed(manifest);
+            int index = ArrayUtils.IndexOf(manifest.ClueNames, clueName);
+            Assert.True(index >= 0, "Clue '{0}' not present", clueName);
+            return index;
+        }
+
+        static public StringHash32 GetClueId(BuildingManifest manifest, int clueIndex) {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(clueIndex >= 0 && clueIndex < manifest.ClueNames.Length, "Clue index {0} is out of range");
+            return manifest.ClueNames[clueIndex];
+        }
+
+        static public ClueInstance GetClueInstance(BuildingManifest manifest, int clueIndex) {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(clueIndex >= 0 && clueIndex < manifest.ClueNames.Length, "Clue index {0} is out of range");
+            return manifest.Clues[clueIndex];
+        }
+
+        #endregion // Clue Name Resolution
     }
 }
