@@ -78,7 +78,7 @@ namespace Airborne.Pollutants {
         VolatileOrganics
     }
 
-    static public partial class SimulatorUtility {
+    static public unsafe partial class SimulatorUtility {
         /// <summary>
         /// Packs the given pollutant levels into a half-size container.
         /// </summary>
@@ -112,6 +112,7 @@ namespace Airborne.Pollutants {
         /// </summary>
         static public unsafe bool AreLevelsEqual(PollutantLevels a, PollutantLevels b) {
             
+
             return *(uint*) (&a) == *(uint*) (&b);
 
             //bool areEqual = true;

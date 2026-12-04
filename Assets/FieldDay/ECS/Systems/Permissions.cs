@@ -279,32 +279,32 @@ namespace FieldDay.Systems {
             for(int i = 0; i < maxComponent; i++) {
                 aRead = a.ReadComponentMask.IsSet(i);
                 aWrite = a.WriteComponentMask.IsSet(i);
-                if (aRead || aWrite) {
+                if (aRead | aWrite) {
                     bRead = b.ReadComponentMask.IsSet(i);
                     bWrite = b.WriteComponentMask.IsSet(i);
 
-                    if (aRead && aWrite && bRead && bWrite) {
+                    if (aRead & aWrite & bRead & bWrite) {
                         conflictSet.AddConflict(new Conflict() {
                             Type = ConflictType.FullAccess,
                             Flags = 0,
                             TypeIndex = (ushort)i
                         });
                     } else {
-                        if (aRead && bWrite) {
+                        if (aRead & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.ReadDuringWrite,
                                 Flags = 0,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bWrite) {
+                        if (aWrite & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringWrite,
                                 Flags = 0,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bRead) {
+                        if (aWrite & bRead) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringRead,
                                 Flags = 0,
@@ -319,32 +319,32 @@ namespace FieldDay.Systems {
             for(int i = 0; i < maxSharedState; i++) {
                 aRead = a.ReadSharedMask.IsSet(i);
                 aWrite = a.WriteSharedMask.IsSet(i);
-                if (aRead || aWrite) {
+                if (aRead | aWrite) {
                     bRead = b.ReadSharedMask.IsSet(i);
                     bWrite = b.WriteSharedMask.IsSet(i);
 
-                    if (aRead && aWrite && bRead && bWrite) {
+                    if (aRead & aWrite & bRead & bWrite) {
                         conflictSet.AddConflict(new Conflict() {
                             Type = ConflictType.FullAccess,
                             Flags = ConflictFlags.IsSharedState,
                             TypeIndex = (ushort)i
                         });
                     } else {
-                        if (aRead && bWrite) {
+                        if (aRead & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.ReadDuringWrite,
                                 Flags = ConflictFlags.IsSharedState,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bWrite) {
+                        if (aWrite & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringWrite,
                                 Flags = ConflictFlags.IsSharedState,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bRead) {
+                        if (aWrite & bRead) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringRead,
                                 Flags = ConflictFlags.IsSharedState,
@@ -359,32 +359,32 @@ namespace FieldDay.Systems {
             for (int i = 0; i < maxCustom; i++) {
                 aRead = a.ReadAreaMask.IsSet(i);
                 aWrite = a.WriteAreaMask.IsSet(i);
-                if (aRead || aWrite) {
+                if (aRead | aWrite) {
                     bRead = b.ReadAreaMask.IsSet(i);
                     bWrite = b.WriteAreaMask.IsSet(i);
 
-                    if (aRead && aWrite && bRead && bWrite) {
+                    if (aRead & aWrite & bRead & bWrite) {
                         conflictSet.AddConflict(new Conflict() {
                             Type = ConflictType.FullAccess,
                             Flags = ConflictFlags.IsCustomArea,
                             TypeIndex = (ushort)i
                         });
                     } else {
-                        if (aRead && bWrite) {
+                        if (aRead & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.ReadDuringWrite,
                                 Flags = ConflictFlags.IsCustomArea,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bWrite) {
+                        if (aWrite & bWrite) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringWrite,
                                 Flags = ConflictFlags.IsCustomArea,
                                 TypeIndex = (ushort)i
                             });
                         }
-                        if (aWrite && bRead) {
+                        if (aWrite & bRead) {
                             conflictSet.AddConflict(new Conflict() {
                                 Type = ConflictType.WriteDuringRead,
                                 Flags = ConflictFlags.IsCustomArea,

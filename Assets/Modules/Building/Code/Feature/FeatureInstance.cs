@@ -3,6 +3,7 @@ using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scenes;
 using ScriptableBake;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -38,5 +39,10 @@ namespace Airborne.Building {
                 gameObject.SetActive(true);
             }
         }
+    }
+
+    [Flags]
+    public enum FeatureFlags : uint {
+        IsSource = 0x01
     }
 }

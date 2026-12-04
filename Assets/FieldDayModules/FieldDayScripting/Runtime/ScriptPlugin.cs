@@ -311,7 +311,7 @@ namespace FieldDay.Scripting {
             IDialoguePrinter currentPrinter = thread.GetPrinter();
 
             if (currentPrinter == null && dialogBoxDesired) {
-                thread.TakeOwnership(ScriptUtility.GetDialoguePrinter(StringHash32.Null));
+                thread.TakeOwnership(ScriptUtility.GetDialoguePrinter(thread.PeekNode().Style));
                 currentPrinter = thread.GetPrinter();
             }
 

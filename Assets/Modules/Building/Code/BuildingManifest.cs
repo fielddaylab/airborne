@@ -11,6 +11,7 @@ namespace Airborne.Building {
     /// <summary>
     /// Manifest of all rooms, residents, features, and passages.
     /// </summary>
+    [SharedReadOnly]
     public sealed class BuildingManifest : SharedStateComponent, IBaked {
         [HideInInspector] public StringHash32[] RoomNames;
         [HideInInspector] public StringHash32[] ResidentNames;

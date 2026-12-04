@@ -14,6 +14,8 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
 
+        public ActionPostType Type;
+
         // TODO: facing, action
 
 #if UNITY_EDITOR
@@ -26,5 +28,17 @@ namespace Airborne.Building {
         }
 
 #endif // UNITY_EDITOR
+    }
+
+    public enum ActionPostType : uint {
+        Resident,
+        Item,
+        Meter,
+        PlayerSpawn
+    }
+
+    [Flags]
+    public enum ActionPostFlags : uint {
+        
     }
 }
