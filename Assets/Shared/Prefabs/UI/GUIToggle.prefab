@@ -79,7 +79,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5366964072384306533}
   - component: {fileID: 7342205642185808031}
-  - component: {fileID: 5325343049691857225}
+  - component: {fileID: 4967548156034047737}
   m_Layer: 5
   m_Name: GUIToggle
   m_TagString: Untagged
@@ -129,10 +129,12 @@ MonoBehaviour:
   m_Group:
     m_Source: 
     m_HashValue: 0
-  m_Cursor: {fileID: 0}
+  m_Cursor: {fileID: 4967548156034047737}
   m_PrimaryGraphic: {fileID: 1982758727044476927}
   m_Style: {fileID: 0}
---- !u!114 &5325343049691857225
+  m_Behavior: 1
+  m_DefaultToggleValue: 0
+--- !u!114 &4967548156034047737
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -141,12 +143,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 6535871335370426036}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b91c8bcf992e54a458e63ad9d9cbf849, type: 3}
+  m_Script: {fileID: 11500000, guid: 5a59a59fc4e9a014c8fbb22f00e5eeff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Button: {fileID: 7342205642185808031}
-  BG: {fileID: 1982758727044476927}
-  Slider: {fileID: 529584019486278509}
+  m_AlwaysFireClickEvents: 0
+  AcceptedMouseButtons: 1
+  CursorType:
+    m_HashValue: 413801980
+  Flags: 0
+  TooltipHeader: 
+  Tooltip: 
+  TooltipFooter: 
 --- !u!1 &8026370336516623450
 GameObject:
   m_ObjectHideFlags: 0

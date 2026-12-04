@@ -37,6 +37,8 @@ namespace Airborne
         {
             PopulateDataCommon(slot, displayBase);
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
+
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle);
         }
 
         public static void PopulateMeterData(TimelineSlot slot, VTSDataDisplayBase displayBase, VTSMeterData data)
