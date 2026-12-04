@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c18fb1cf50999644b41a4f913f27edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DataBG: {fileID: 1167974110394203529}
+  DataBG: {fileID: 0}
   IconBG: {fileID: 7403523968329469369}
   Icon: {fileID: 8052407629865171169}
   DataContainer: {fileID: 1150476133547141687}
@@ -322,7 +322,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3269335335832337995}
   - component: {fileID: 5116376009915787246}
-  - component: {fileID: 1167974110394203529}
+  - component: {fileID: 8030112789770337539}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -359,7 +359,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8364737149976327778}
   m_CullTransparentMesh: 1
---- !u!114 &1167974110394203529
+--- !u!114 &8030112789770337539
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -368,7 +368,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8364737149976327778}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3cce1025f282c247b38ed00ee6ddc0f, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -379,10 +379,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_CornerRadius: 5
-  m_Resolution: 0
-  m_Outline: 0
-  m_Thickness: 1
+  m_Sprite: {fileID: 21300000, guid: 5aa8b9e03aee8a547941e273238b978a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8791069901636833850
 GameObject:
   m_ObjectHideFlags: 0

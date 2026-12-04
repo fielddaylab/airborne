@@ -10,6 +10,7 @@ namespace Airborne
         public StringHash32 FeatureId; // used to look up feature-specific sprites and color schemes
         public bool IsEnabled;
         public int RoomIndex;
+        public bool IsHiddenOrNotDefined;
     }
 
     public struct VTSMeterData
@@ -17,10 +18,24 @@ namespace Airborne
         public StringHash32 MeterId; // used to look up feature-specific sprites and color schemes
         public int Measurement; // -1 sentinel value for none recorded
         public int RoomIndex;
+        public bool IsHiddenOrNotDefined;
     }
 
     public class VTSDataDisplayBase : MonoBehaviour
     {
 
+    }
+
+    public static class VTSDataDisplayUtility
+    {
+        public static void HideDisplay(VTSDataDisplayBase display)
+        {
+            display.gameObject.SetActive(false);
+        }
+
+        public static void ShowDisplay(VTSDataDisplayBase display)
+        {
+            display.gameObject.SetActive(true);
+        }
     }
 }
