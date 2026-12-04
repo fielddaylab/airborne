@@ -1,3 +1,5 @@
+using Airborne.Features;
+using BeauUtil;
 using FieldDay;
 using FieldDay.UI.Widgets;
 using System.Collections;
@@ -11,14 +13,12 @@ namespace Airborne
     public class EnabledToggleStyle : GuiButton.Style
     {
         public Graphic BG;
-        public Color OnColor, OffColor;
         public Graphic Slider;
 
         #region GuiButton.Style
 
         public override void OnClick(GuiButton button)
         {
-            ReflectToggleState(button);
         }
 
         public override void UpdateInteractionState(GuiWidgetInteractableState state, GuiWidget source, GuiWidgetUpdateFlags flags)
@@ -28,24 +28,23 @@ namespace Airborne
 
         #endregion // GuiButton.Style
 
-        public void SetColors(Color onColor, Color offColor)
+        public void InitVisuals(GuiButton button, ref Color onColor, ref Color offColor)
         {
-            OnColor = onColor;
-            OffColor = offColor;
+            ReflectToggleState(button, ref onColor, ref offColor);
         }
 
-        public void ReflectToggleState(GuiButton button)
+        public void ReflectToggleState(GuiButton button, ref Color onColor, ref Color offColor)
         {
             if (button.GetToggleState())
             {
                 // set to ON
-                BG.color = OnColor;
+                BG.color = onColor;
                 Slider.rectTransform.AlignToRightMiddle(-5);
             }
             else
             {
                 // set to OFF
-                BG.color = OffColor;
+                BG.color = offColor;
                 Slider.rectTransform.AlignToLeftMiddle(5);
             }
         }

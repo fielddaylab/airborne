@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9039bdbe1bd3214480cfef964046ab1, type: 3}
+  m_Name: Stove
+  m_EditorClassIdentifier: 
+  OnIcon: {fileID: 21300000, guid: 3388360056ff71e4497136da12f49103, type: 3}
+  OffIcon: {fileID: 21300000, guid: 3f61d92b3037a51498c4d59215370b36, type: 3}
+  OnColor: {r: 0.80784315, g: 0.24313726, b: 0.07450981, a: 1}
+  OffColor: {r: 0.73333335, g: 0.73333335, b: 0.73333335, a: 1}

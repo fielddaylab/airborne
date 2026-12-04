@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c851b7732477c547afd61fbd8cb94a2, type: 3}
+  m_Name: ConfigsMetaPack
+  m_EditorClassIdentifier: 
+  m_Packages:
+  - {fileID: 11400000, guid: 158bb712901e2fe47a9ca497c7c46327, type: 2}
+  - {fileID: 11400000, guid: 0ef5224db85c02c439f5b315b0933a46, type: 2}
+  - {fileID: 11400000, guid: e4b307acde0eaa342b81198020eee9d3, type: 2}
+  - {fileID: 11400000, guid: 8ff119a88ef2ec64facdfe375c4c0ba3, type: 2}

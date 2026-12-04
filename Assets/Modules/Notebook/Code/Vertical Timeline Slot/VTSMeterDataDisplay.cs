@@ -6,6 +6,6 @@ namespace Airborne
 {
     public class VTSMeterDataDisplay : VTSDataDisplayBase
     {
-
+        public Meter Meter;
     }
 }

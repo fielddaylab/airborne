@@ -394,7 +394,7 @@ MonoBehaviour:
   m_ShadingConfig:
     DefaultGraphicMaterial: {fileID: 2100000, guid: f7122e1f658491340a2fb026127f9f84, type: 2}
   m_GlobalAssetPacks:
-  - {fileID: 11400000, guid: 158bb712901e2fe47a9ca497c7c46327, type: 2}
+  - {fileID: 11400000, guid: 159309d396feb604abbc2fd58a4782c2, type: 2}
   - {fileID: 11400000, guid: 655c4049ba65ddc4b8f0c3ccb314c996, type: 2}
 --- !u!114 &1178917486542185276
 MonoBehaviour:
