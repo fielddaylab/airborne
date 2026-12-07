@@ -111,6 +111,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5513885026849663625, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+      propertyPath: m_SortingOrder
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 5513885026849663625, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_SortingLayerID
       value: 29713035
       objectReference: {fileID: 0}
