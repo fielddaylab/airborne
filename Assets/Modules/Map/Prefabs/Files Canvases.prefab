@@ -114,6 +114,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0de5c4a0e6924d42b41ea7b42f979c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InteractionMask:
+    serializedVersion: 2
+    m_Bits: 16384
   IconPool:
     m_Prefab: {fileID: 0}
     m_Name: 
@@ -124,9 +127,6 @@ MonoBehaviour:
     m_DefaultSpawnRoot: {fileID: 0}
     m_ResetTransformOnAlloc: 1
   DragCanvas: {fileID: 3917479257680243598}
-  InteractionMask:
-    serializedVersion: 2
-    m_Bits: 16384
   CurrentDrag: {fileID: 0}
 --- !u!1 &8528555835149572600
 GameObject:
@@ -256,7 +256,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8804415972129116473, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}

@@ -21,7 +21,7 @@ namespace Airborne
         [HideInInspector] public List<RaycastResult> RaycastResults = new List<RaycastResult>();
     }
 
-    public static class DragUtility
+    public static partial class DragUtility
     {
         public static void ReleaseDrag(DragIconState state)
         {

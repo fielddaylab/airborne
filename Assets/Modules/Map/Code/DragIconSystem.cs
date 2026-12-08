@@ -29,17 +29,23 @@ namespace Airborne
             {
                 // check if interactable icon which can be dragged
                 InteractableIcon hitIcon = null;
-                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current), dragState.RaycastResults);
+                var pointer = new PointerEventData(EventSystem.current);
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
                 for (int i = 0; i < dragState.RaycastResults.Count; i++)
                 {
-                    hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
-                    if (hitIcon == null) { continue; }
-
-                    if ((((1 << hitIcon.gameObject.layer) & dragState.InteractionMask) != 0)
-                        && hitIcon.CanInitiateDrag)
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
                     {
-                        // found interactable
-                        break;
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        if (hitIcon == null) { continue; }
+
+                        if (hitIcon.CanInitiateDrag)
+                        {
+                            // found interactable
+                            break;
+                        }
                     }
                 }
 
@@ -72,9 +78,75 @@ namespace Airborne
                 }
             }
 
-            // TODO: on release, check for a slot under the dragged object bounds
-            // if hit, request insert into slot
-            // regardless of hit, release
+            // on release
+            if (Game.Input.IsMouseUp(MouseButton.Left) && dragState.CurrentDrag != null)
+            {
+                // check for a slot under the dragged object bounds
+                var pointer = new PointerEventData(EventSystem.current);
+                bool foundSlot = false;
+
+                // cast to center first
+                DragReceiver closestReceiver = null;
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+                for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                {
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                    {
+                        var hitReceiver = dragState.RaycastResults[i].gameObject.GetComponent<DragReceiver>();
+                        if (hitReceiver == null) { continue; }
+
+                        // found slot
+                        foundSlot = true;
+                        closestReceiver = hitReceiver;
+                        break;
+                    }
+                }
+
+                // cast to corners if not found yet and pick closest
+                float closestDist = Mathf.Infinity;
+                if (!foundSlot)
+                {
+                    Vector3[] corners = new Vector3[4];
+                    dragState.CurrentDrag.Rect.GetWorldCorners(corners);
+                    for (int c = 0; c < corners.Length + 1; c++)
+                    {
+                        pointer.position = corners[c];
+                        EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
+                        for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                        {
+                            var hitObject = dragState.RaycastResults[i].gameObject;
+                            if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                            {
+                                var hitReceiver = dragState.RaycastResults[i].gameObject.GetComponent<DragReceiver>();
+                                if (hitReceiver == null) { continue; }
+
+                                float distFromCenter = Vector2.Distance(hitReceiver.Rect.position, Input.mousePosition);
+                                if (distFromCenter < closestDist)
+                                {
+                                    // found slot
+                                    foundSlot = true;
+                                    closestReceiver = hitReceiver;
+                                    closestDist = distFromCenter;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // if hit
+                if (closestReceiver != null)
+                {
+                    // request insert into slot
+                    DragUtility.RequestInsertIntoReceiver(closestReceiver, dragState.CurrentDrag);
+                }
+
+                // regardless of hit, release
+                DragUtility.ReleaseDrag(dragState);
+            }
         }
     }
 }
