@@ -22,6 +22,9 @@ namespace Airborne.Scenario {
             InventoryUtility.AllocateBuffers(inv, objectCounts);
         }
 
+        /// <summary>
+        /// Executes scripted schedule generation handlers.
+        /// </summary>
         static public void LoadDefaultSchedules(TimeScheduler timeScheduler, ActorScheduler actorScheduler, Simulator simulator, ScheduleStartupType startupType) {
             Assert.False(timeScheduler.IsInitializing, "Cannot nest RunScheduleStartup calls");
             timeScheduler.IsInitializing = true;
@@ -32,6 +35,7 @@ namespace Airborne.Scenario {
             int ran = ScriptUtility.Invoke("LoadSchedules");
             if (ran <= 0) {
                 DebugDraw.AddLogText("No \"LoadSchedules\" functions invoked - schedules will be empty!", ColorBank.DarkRed, 5);
+                Log.Warn("No \"LoadSchedules\" functions invoked!");
             }
 
             ScheduleUtility.PatchTimelineHoles(actorScheduler, timeScheduler.HourCount);
@@ -42,6 +46,18 @@ namespace Airborne.Scenario {
             }
 
             timeScheduler.IsInitializing = false;
+        }
+
+        /// <summary>
+        /// Loads pollutant adjustments from the building's features into the simulator.
+        /// </summary>
+        static public void LoadFeatureContributions(BuildingScenario scenario, BuildingManifest manifest, Simulator simulator) {
+            int featureCount = manifest.Features.Length;
+            for(int i = 0; i < featureCount; i++) {
+                ref SimulatedFeature feature = ref simulator.FeatureAdjustmentMap[i];
+                feature.RoomIndex = (byte) manifest.Features[i].ParentRoom.Index;
+                feature.Adjustments = ComputePollutantContributions(scenario, manifest.Features[i]);
+            }
         }
 
         #endregion // Initialization
@@ -62,7 +78,7 @@ namespace Airborne.Scenario {
             building.DisruptedResidents.Clear();
         }
 
-        static public void ApplyActorSchedulesToState(int hourIndex, ActorScheduler actorSchedule, BuildingState state) {
+        static public void ApplyActorSchedulesToState(int hourIndex, ActorScheduler actorSchedule, BuildingState state, ActorScheduleApplyMode applyMode) {
             int hourBitCheck = (1 << hourIndex);
 
             // passages
@@ -71,7 +87,9 @@ namespace Airborne.Scenario {
                 bool isEnabled = (actorSchedule.LivePassageTimelines[i].EnabledMask & hourBitCheck) != 0;
                 if (state.EnabledPassages.IsSet(i) != isEnabled) {
                     state.EnabledPassages.Set(i, isEnabled);
-                    BuildingUtility.QueuePassageUpdate(state, i);
+                    if (applyMode != ActorScheduleApplyMode.DataOnly) {
+                        BuildingUtility.QueuePassageUpdate(state, i);
+                    }
                 }
             }
 
@@ -81,7 +99,9 @@ namespace Airborne.Scenario {
                 bool isEnabled = (actorSchedule.LiveFeatureTimelines[i].EnabledMask & hourBitCheck) != 0;
                 if (state.EnabledFeatures.IsSet(i) != isEnabled) {
                     state.EnabledFeatures.Set(i, isEnabled);
-                    BuildingUtility.QueueFeatureUpdate(state, i);
+                    if (applyMode != ActorScheduleApplyMode.DataOnly) {
+                        BuildingUtility.QueueFeatureUpdate(state, i);
+                    }
                 }
             }
 
@@ -96,7 +116,9 @@ namespace Airborne.Scenario {
                     residentState.Flags = block.Flags;
                     residentState.Symptom = block.Symptom;
                     residentState.ScriptNode = block.ScriptNode;
-                    BuildingUtility.QueueResidentUpdate(state, i);
+                    if (applyMode != ActorScheduleApplyMode.DataOnly) {
+                        BuildingUtility.QueueResidentUpdate(state, i);
+                    }
                 }
             }
         }
@@ -187,6 +209,20 @@ namespace Airborne.Scenario {
         #region Pollutants
 
         /// <summary>
+        /// Computes the contributions of a pollutant.
+        /// </summary>
+        static public PollutantAdjustments ComputePollutantContributions(BuildingScenario scenario, FeatureInstance featureInstance) {
+            PollutantAdjustments adjustments = default;
+            for(int i = 0, len = featureInstance.Contributions.Length; i < len; i++) {
+                var namedAdjustment = featureInstance.Contributions[i];
+                if (TryGetPollutantIndex(scenario, namedAdjustment.Pollutant, out int pollutantIndex)) {
+                    adjustments[pollutantIndex] += (sbyte) namedAdjustment.Change;
+                }
+            }
+            return adjustments;
+        }
+
+        /// <summary>
         /// Returns the index of the given pollutant.
         /// </summary>
         static public int GetPollutantIndex(BuildingScenario scenario, StringHash32 pollutantId) {
@@ -217,7 +253,7 @@ namespace Airborne.Scenario {
 
                 Log.Msg("[ScenarioUtility] Generating simulation cache...");
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
-                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.DataOnly);
                 SimulatorUtility.RecordToCache(cache, sim);
                 yield return null;
 
@@ -225,18 +261,23 @@ namespace Airborne.Scenario {
                     Log.Msg("[ScenarioUtility] Simulating for hour {0}...", i);
                     PrepareAndTickSimulation(sim, building);
                     SimulatorUtility.RecordToCache(cache, sim);
-                    ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building);
+                    ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building, ActorScheduleApplyMode.DataOnly);
                     yield return null;
                 }
 
                 Log.Msg("[ScenarioUtility] Simulation cache generated!");
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
-                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
             }
         }
 
         #endregion // Cache Generation
+    }
+
+    public enum ActorScheduleApplyMode : byte {
+        DataOnly,
+        UpdateVisuals
     }
 
     public enum ScheduleStartupType {

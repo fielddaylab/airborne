@@ -1,12 +1,7 @@
 using Airborne.Building;
 using Airborne.Features;
 using Airborne.Schedule;
-using BeauUtil.UI;
 using FieldDay;
-using FieldDay.Scripting;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.UI;
 

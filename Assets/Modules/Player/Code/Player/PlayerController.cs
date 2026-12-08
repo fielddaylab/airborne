@@ -19,5 +19,7 @@ namespace Airborne.Player {
 
         [NonSerialized] public Interactable ClosestInteractable;
         [NonSerialized] public Vector2 LookVector = Vector2.right;
+
+        [NonSerialized] public Vector2 CachedPreviousPoint;
     }
 }

@@ -13,7 +13,7 @@ using Leaf;
 using ScriptableBake;
 using UnityEngine;
 
-namespace Airborne.Schedule {
+namespace Airborne.Scenario {
     /// <summary>
     /// Description of scenario-specific data (i.e. pollutants, meter count)
     /// </summary>

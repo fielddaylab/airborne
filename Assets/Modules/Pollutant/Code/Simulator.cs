@@ -437,7 +437,7 @@ namespace Airborne.Pollutants {
         }
 
         static private unsafe void PerformDiffusion(in SimulationInputGraph graph, ref SimulationBuffers buffers) {
-            using (Profiling.Time("Diffusion simulation", ProfileTimeUnits.Cycles)) {
+            using (Profiling.Time("Diffusion simulation", ProfileTimeUnits.Microseconds)) {
                 // walk the graph in diffusion order (by rank, then room)
                 for (int i = 0; i < graph.DiffusionOrder.Length; i++) {
                     int connectionIndex = graph.DiffusionOrder[i];
@@ -492,23 +492,25 @@ namespace Airborne.Pollutants {
         }
 
         static private unsafe void EmitFromSources(PollutantLevels[] roomLevels, WorkList<QueuedAdjustment> sources) {
-            int sourceCount = sources.Count;
-            fixed (QueuedAdjustment* sourcePtr = sources.InternalArray) {
-                // sorting this by room and pollutant will mean we're hitting our cached room data more frequently
-                Unsafe.Quicksort(sourcePtr, sourceCount, &SortAdjustmentsByRoomAndPollutant);
+            using (Profiling.Time("Emission simulation", ProfileTimeUnits.Microseconds)) {
+                int sourceCount = sources.Count;
+                fixed (QueuedAdjustment* sourcePtr = sources.InternalArray) {
+                    // sorting this by room and pollutant will mean we're hitting our cached room data more frequently
+                    Unsafe.Quicksort(sourcePtr, sourceCount, &SortAdjustmentsByRoomAndPollutant);
 
-                QueuedAdjustment* head = sourcePtr;
+                    QueuedAdjustment* head = sourcePtr;
 
-                // apply changes
-                while (sourceCount-- > 0) {
-                    QueuedAdjustment source = *head++;
-                    ref byte level = ref roomLevels[source.RoomIndex][source.PollutantIndex];
-                    level = (byte) Math.Max(level + source.Adjustment, 0);
-                    Assert.True(level <= SimulationConsts.MaxPollutantLevel);
+                    // apply changes
+                    while (sourceCount-- > 0) {
+                        QueuedAdjustment source = *head++;
+                        ref byte level = ref roomLevels[source.RoomIndex][source.PollutantIndex];
+                        level = (byte)Math.Max(level + source.Adjustment, 0);
+                        Assert.True(level <= SimulationConsts.MaxPollutantLevel);
 
 #if SIM_DIFFUSION_DEBUG
-                    Log.Msg("added {0} units of pollutant {1} to room {2}", source.Adjustment, source.PollutantIndex, source.RoomIndex);
+                        Log.Msg("added {0} units of pollutant {1} to room {2}", source.Adjustment, source.PollutantIndex, source.RoomIndex);
 #endif // SIM_DIFFUSION_DEBUG
+                    }
                 }
             }
         }
@@ -529,7 +531,57 @@ namespace Airborne.Pollutants {
         }
 
         static private unsafe void HandleOverflows(in SimulationInputGraph graph, ref SimulationBuffers buffers) {
-            
+            uint* visitedRoomMask = stackalloc uint[BuildingConsts.MaxPollutants];
+            bool diffused;
+            int cycleCount = 0;
+            using (Profiling.Time("Overflow simulation", ProfileTimeUnits.Microseconds)) {
+                do {
+                    diffused = false;
+                    for (int roomIdx = 0; roomIdx < graph.RoomCount; roomIdx++) {
+                        uint roomBit = 1u << roomIdx;
+                        ref PollutantLevels levels = ref buffers.OutputLevels[roomIdx];
+                        SimulatedRoomNode roomNode = graph.Rooms[roomIdx];
+                        int nextRoomIdx;
+                        if (roomNode.ConnectionsLength > 0) {
+                            nextRoomIdx = graph.Connections[roomNode.ConnectionsOffset].RoomEnd;
+                        } else {
+                            nextRoomIdx = -1;
+                        }
+
+                        for (int pollutantIdx = 0; pollutantIdx < BuildingConsts.MaxPollutants; pollutantIdx++) {
+                            if ((visitedRoomMask[pollutantIdx] & roomBit) != 0) {
+                                continue;
+                            }
+                            int toDiffuse = levels[pollutantIdx] - (int)SimulationConsts.OverflowThreshold;
+                            if (toDiffuse <= 0) {
+                                continue;
+                            }
+
+                            levels[pollutantIdx] = (byte)SimulationConsts.OverflowThreshold;
+                            visitedRoomMask[pollutantIdx] |= roomBit;
+                            diffused = true;
+
+                            bool canDiffuseToNextRoom = nextRoomIdx >= 0 && (visitedRoomMask[pollutantIdx] & (1u << nextRoomIdx)) == 0;
+                            if (canDiffuseToNextRoom) {
+                                buffers.OutputLevels[nextRoomIdx][pollutantIdx] += (byte)toDiffuse;
+                            }
+
+#if SIM_DIFFUSION_DEBUG
+                            if (canDiffuseToNextRoom) {
+                                Log.Msg("diffused {0} overflow units of pollutant {1} from room {2} to {3}", toDiffuse, pollutantIdx, roomIdx, nextRoomIdx);
+                            } else {
+                                Log.Msg("removed {0} overflow units of pollutant {1} from room {2}", toDiffuse, pollutantIdx, roomIdx);
+                            }
+#endif // SIM_DIFFUSION_DEBUG
+                        }
+                    }
+                    cycleCount++;
+                } while (diffused);
+            }
+
+#if SIM_DIFFUSION_DEBUG
+            Log.Msg("evaluated overflow in {0} cycles", cycleCount);
+#endif // SIM_DIFFUSION_DEBUG
         }
 
         #endregion // Simulation
@@ -546,7 +598,7 @@ namespace Airborne.Pollutants {
                 AppendColumnRightPad(psb, "Room Name", 32);
                 for(int p = 0; p < pollutantCount; p++) {
                     psb.Builder.Append(" | ");
-                    AppendColumnRightPad(psb, pollutantNames[0].ToDebugString(), 16);
+                    AppendColumnRightPad(psb, pollutantNames[p].ToDebugString(), 16);
                 }
                 psb.Builder.Append(" |");
                 int fullWidth = psb.Builder.Length;
