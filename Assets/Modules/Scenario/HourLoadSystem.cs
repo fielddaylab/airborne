@@ -43,7 +43,7 @@ namespace Airborne.Scenario {
                 Log.Msg("[HourLoadSystem] Resetting loop...");
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
-                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
 
                 bool rewind = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Rewind);
 
@@ -88,7 +88,7 @@ namespace Airborne.Scenario {
                     }
                 }
 
-                ScenarioUtility.ApplyActorSchedulesToState(timeState.CurrentHourIndex, scheduler, building);
+                ScenarioUtility.ApplyActorSchedulesToState(timeState.CurrentHourIndex, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
 
                 // TODO: play hour swap
 

@@ -14,7 +14,7 @@ using FieldDay.Scripting;
 using UnityEngine;
 
 namespace Airborne.Scenario {
-    [PreloadOrder(1000), LateInitializeOrder(10000)]
+    [PreloadOrder(5000), LateInitializeOrder(10000)]
     public sealed class ScenarioLoader : SceneController {
         protected override IEnumerator<WorkSlicer.Result?> OnScenePreload() {
             Find.State(out BuildingScenario scenario, out InventoryState inv, out SimulationCache cache, out BuildingState buildingState);
@@ -32,12 +32,18 @@ namespace Airborne.Scenario {
             SimulatorUtility.AllocateGraph(sim, manifest);
             yield return null;
 
+            // build feature table
+            Log.Msg("[BuildingLoader] Building feature pollutant table...");
+            ScenarioUtility.LoadFeatureContributions(scenario, manifest, sim);
+            yield return null;
+
             // wait for scripts to finish loading
             while(ScriptDBUtility.IsLoading()) {
                 yield return null;
             }
 
             // run initialization script
+            Log.Msg("[BuildingLoader] Building default actor schedules...");
             ScenarioUtility.LoadDefaultSchedules(time, actors, sim, ScheduleStartupType.Initialization);
         }
 

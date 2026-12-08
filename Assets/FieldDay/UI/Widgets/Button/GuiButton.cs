@@ -70,10 +70,22 @@ namespace FieldDay.UI.Widgets {
             get { return CursorHint.onClick; }
         }
 
+        public PointerListener.PointerEvent OnPress {
+            get { return CursorHint.onPointerDown; }
+        }
+
+        public PointerListener.PointerEvent OnRelease {
+            get { return CursorHint.onPointerUp; }
+        }
+
         public bool ConsumeClick() {
             bool former = m_WasClicked;
             m_WasClicked = false;
             return former;
+        }
+
+        public bool IsPressed() {
+            return CursorHint.IsPointerDown();
         }
 
         protected override void Awake() {

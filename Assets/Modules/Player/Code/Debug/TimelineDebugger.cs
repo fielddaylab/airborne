@@ -21,13 +21,6 @@ namespace Airborne
 
         static private void Update(float dt) {
             Find.State(out TimeScheduler time, out TimeState state);
-            for(int i = 0; i < time.HourCount; i++) {
-                KeyCode key = KeyCode.Alpha1 + i;
-                if (DebugInput.IsPressed(key)) {
-                    DebugJumpToTimeIndex(i);
-                    break;
-                }
-            }
 
             if (DebugInput.IsPressed(KeyCode.O)) {
                 state.Phase = (TimePhase) ((int)(state.Phase + 1) % 4);
@@ -78,15 +71,6 @@ namespace Airborne
 
                 DebugDraw.AddViewportText(new Vector2(1, 1), new Vector2(-16, -16), psb, Color.yellow, 0, TextAnchor.UpperRight, DebugTextStyle.BackgroundDark);
             }
-        }
-
-        static private void DebugJumpToTimeIndex(int index) {
-            Find.State(out BuildingManifest manifest, out BuildingState state, out ActorScheduler scheduler);
-            Find.State(out Simulator simulator, out SimulationCache cache, out TimeState timeState);
-
-            timeState.CurrentHourIndex = index;
-            SimulatorUtility.UnpackFromCache(cache, simulator, index);
-            ScenarioUtility.ApplyActorSchedulesToState(index, scheduler, state);
         }
     }
 }

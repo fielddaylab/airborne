@@ -7,7 +7,6 @@ using UnityEngine;
 namespace Airborne.Building {
     public class RoomRenderElement : BatchedComponent, IBaked {
         [HideInInspector] public StringHash32 Id;
-        [HideInInspector] public int Index;
         
         [NonSerialized] public RenderElementState State;
         
