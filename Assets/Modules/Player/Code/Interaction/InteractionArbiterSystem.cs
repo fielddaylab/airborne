@@ -24,8 +24,24 @@ namespace Airborne.Player {
         static private void ProcessRequests(float dt) {
             Find.State(out InteractionArbiter arbiter);
 
-            while(arbiter.Requests.TryRead(out InteractRequest request)) {
-                InteractionUtility.ProcessInteraction(request);
+            if (arbiter.Active.Target) {
+                if (arbiter.Active.Thread.IsRunning()) {
+                    return;
+                }
+
+                ActiveInteraction active = arbiter.Active;
+                arbiter.Active = default;
+
+                if (!InteractionQuery.ConsumeCancel()) {
+                    active.Target.PostInteract?.Invoke(active.Target, active.Verb, active.Context);
+                }
+            }
+
+            if (arbiter.Request.Target) {
+                InteractRequest request = arbiter.Request;
+                arbiter.Request = default;
+
+                arbiter.Active = InteractionUtility.ProcessInteraction(request);
             }
         }
     }

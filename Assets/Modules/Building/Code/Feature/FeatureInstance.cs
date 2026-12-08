@@ -1,4 +1,6 @@
+using Airborne.Player;
 using Airborne.Pollutants;
+using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.Assets;
@@ -29,8 +31,42 @@ namespace Airborne.Building {
             if (renderElement) {
                 renderElement.OnStateChange.Register(OnStateChange);
             }
+            var interactable = GetComponent<Interactable>();
+            if (interactable) {
+                interactable.ContextComponent = this;
+                interactable.ActionQuery = QueryFeatureInteractions;
+                interactable.PostInteract = CompleteFeatureInteraction;
+            }
             return null;
         }
+
+        #region Interactions
+
+        static private void QueryFeatureInteractions(Interactable interactable, TimePhase phase) {
+            FeatureInstance feature = (FeatureInstance) interactable.ContextComponent;
+            if (phase == TimePhase.Mitigation) {
+                bool isEnabled = Find.State<BuildingState>().EnabledFeatures[feature.Index];
+                if (isEnabled) {
+                    InteractionQuery.SetPrimaryAction(InteractVerb.Close);
+                } else {
+                    InteractionQuery.SetPrimaryAction(InteractVerb.Open);
+                }
+            } else {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Observe);
+            }
+        }
+
+        static private void CompleteFeatureInteraction(Interactable interactable, InteractVerb verb, StringHash32 contextId) {
+            FeatureInstance feature = (FeatureInstance)interactable.ContextComponent;
+            if (verb == InteractVerb.Observe) {
+                // TODO: open observation view
+            } else if (verb == InteractVerb.Open || verb == InteractVerb.Close) {
+                Find.State(out BuildingState building, out ActorScheduler scheduler, out TimeState time);
+                ScheduleScript.OverrideFeatureState(feature.Id, verb == InteractVerb.Open);
+            }
+        }
+
+        #endregion // Interactions
 
 #if UNITY_EDITOR
 
