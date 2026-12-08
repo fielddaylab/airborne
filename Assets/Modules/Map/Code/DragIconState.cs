@@ -17,6 +17,8 @@ namespace Airborne
 
         public Canvas DragCanvas;
 
+        public RectTransform ContainerRect;
+
         [HideInInspector] public InteractableIcon CurrentDrag;
         [HideInInspector] public List<RaycastResult> RaycastResults = new List<RaycastResult>();
     }

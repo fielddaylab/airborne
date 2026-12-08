@@ -68,10 +68,11 @@ namespace Airborne
                 bool cursorOnCanvas = Game.Input.IsPointerOverCanvas();
                 bool cursorValid = CursorUtility.IsCursorWithinVirtualViewport() && !cursorOnCanvas;
 
+                // 4. Convert screen point to local point inside the parent RectTransform
                 if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    dragState.DragCanvas.transform as RectTransform,
+                    dragState.ContainerRect,
                     Input.mousePosition,
-                    Camera.main,
+                    Game.Gui.PrimaryCamera,
                     out Vector2 localPoint))
                 {
                     dragState.CurrentDrag.Rect.anchoredPosition = localPoint;
@@ -110,7 +111,7 @@ namespace Airborne
                 {
                     Vector3[] corners = new Vector3[4];
                     dragState.CurrentDrag.Rect.GetWorldCorners(corners);
-                    for (int c = 0; c < corners.Length + 1; c++)
+                    for (int c = 0; c < corners.Length; c++)
                     {
                         pointer.position = corners[c];
                         EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);

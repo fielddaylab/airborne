@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 2527578298326854289}
   - component: {fileID: 1984437592709119759}
   m_Layer: 14
-  m_Name: Interactable Icon
+  m_Name: DragSource
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
