@@ -1304,6 +1304,18 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  ParentRoom: {fileID: 0}
+  Flags: 4
+  Contributions:
+  - Pollutant:
+      m_HashValue: 2939218315
+    Change: -1
+  - Pollutant:
+      m_HashValue: 96576166
+    Change: -1
+  - Pollutant:
+      m_HashValue: 412579452
+    Change: -1
 --- !u!114 &551403132
 MonoBehaviour:
   m_ObjectHideFlags: 0

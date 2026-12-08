@@ -1,5 +1,7 @@
+using Airborne.Pollutants;
 using BeauUtil;
 using FieldDay;
+using FieldDay.Assets;
 using FieldDay.Components;
 using FieldDay.Scenes;
 using ScriptableBake;
@@ -9,8 +11,18 @@ using UnityEngine;
 
 namespace Airborne.Building {
     public sealed class FeatureInstance : BatchedComponent, IScenePreload, IBaked {
+        [Serializable]
+        public struct Adjustment {
+            [AssetName(typeof(PollutantDefinition))] public StringHash32 Pollutant;
+            [Range(-2, 2)] public int Change;
+        }
+        
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+        [HideInInspector] public RoomInstance ParentRoom;
+
+        public FeatureFlags Flags;
+        public Adjustment[] Contributions;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
@@ -43,6 +55,8 @@ namespace Airborne.Building {
 
     [Flags]
     public enum FeatureFlags : uint {
-        IsSource = 0x01
+        IsSource = 0x01,
+        IsPlayerPlaced = 0x02,
+        IsMitigation = 0x04
     }
 }
