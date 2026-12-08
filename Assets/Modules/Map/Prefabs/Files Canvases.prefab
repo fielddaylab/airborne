@@ -70,6 +70,64 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52dc47cc1ebc2a4fb73957dd4b38950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5603816170658904101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8471634452508689140}
+  - component: {fileID: 1272652859258855365}
+  m_Layer: 0
+  m_Name: States
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8471634452508689140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603816170658904101}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5924105708904411314}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1272652859258855365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603816170658904101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0de5c4a0e6924d42b41ea7b42f979c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IconPool:
+    m_Prefab: {fileID: 0}
+    m_Name: 
+    m_InitialCapacity: 32
+    m_PrewarmOnInitialize: 1
+    m_InitialPrewarm: 16
+    m_DefaultPoolRoot: {fileID: 0}
+    m_DefaultSpawnRoot: {fileID: 0}
+    m_ResetTransformOnAlloc: 1
+  DragCanvas: {fileID: 3917479257680243598}
+  InteractionMask:
+    serializedVersion: 2
+    m_Bits: 16384
+  CurrentDrag: {fileID: 0}
 --- !u!1 &8528555835149572600
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +159,7 @@ Transform:
   m_Children:
   - {fileID: 532546442188602926}
   - {fileID: 3867464243169761553}
+  - {fileID: 8471634452508689140}
   - {fileID: 9053875110983852443}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -204,6 +263,11 @@ PrefabInstance:
 --- !u!224 &3867464243169761553 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3962955029189574332, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+  m_PrefabInstance: {fileID: 240028504657864621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &3917479257680243598 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 3821706731602594851, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
   m_PrefabInstance: {fileID: 240028504657864621}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9034047732887895432

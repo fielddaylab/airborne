@@ -21,7 +21,7 @@ namespace Airborne
         {
             Find.State(out FilesUi filesState);
 
-            if (Input.GetKeyDown(KeyCode.Tab))
+            if (Game.Input.IsKeyPressed(KeyCode.Tab))
             {
                 filesState.IsOpen = !filesState.IsOpen;
                 CaseFilesUtility.SyncVisuals(filesState);

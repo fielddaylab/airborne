@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using FieldDay.SharedState;
 using FieldDay;
+using TMPro;
 
 namespace Airborne
 {
@@ -11,6 +12,9 @@ namespace Airborne
     {
         public GuiButton CloseBtn;
         public CanvasGroup OpenGroup;
+
+        public InteractableIcon GoalIcon;
+        public TMP_Text GoalText;
 
         [HideInInspector] public bool IsOpen;
 
@@ -47,6 +51,13 @@ namespace Airborne
             filesCanvas.OpenGroup.alpha = filesCanvas.IsOpen ? 1 : 0;
             filesCanvas.OpenGroup.blocksRaycasts = filesCanvas.IsOpen;
             filesCanvas.OpenGroup.interactable = filesCanvas.IsOpen;
+        }
+
+        public static void Setup(FilesUi filesCanvas, string goalText, Sprite residentSprite, Sprite secondarySprite)
+        {
+            filesCanvas.GoalIcon.PrimaryImage.sprite = residentSprite;
+            filesCanvas.GoalIcon.SecondaryImage.sprite = secondarySprite;
+            filesCanvas.GoalText.SetText(goalText);
         }
     }
 }
