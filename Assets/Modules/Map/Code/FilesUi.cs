@@ -12,7 +12,7 @@ namespace Airborne
         public GuiButton CloseBtn;
         public CanvasGroup OpenGroup;
 
-        public bool IsOpen;
+        [HideInInspector] public bool IsOpen;
 
         #region IRegistration
         public void OnDeregister()

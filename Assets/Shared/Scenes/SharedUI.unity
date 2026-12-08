@@ -667,10 +667,30 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1114658732}
+    - target: {fileID: 615048770499574223, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 615048770499574223, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558344877187967726, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3917479257680243598, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1114658732}
+    - target: {fileID: 4062642919188195282, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4062642919188195282, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5924105708904411314, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.4387322
@@ -714,6 +734,10 @@ PrefabInstance:
     - target: {fileID: 8528555835149572600, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
       propertyPath: m_Name
       value: Map Canvases
+      objectReference: {fileID: 0}
+    - target: {fileID: 8681530539225334514, guid: 6bb907633b65e3541933e2adc35cea12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
