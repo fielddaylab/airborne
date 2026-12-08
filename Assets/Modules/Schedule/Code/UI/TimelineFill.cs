@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FieldDay;
 using FieldDay.Components;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ namespace Airborne {
             percent = Mathf.Clamp(percent, 0F, 1F);
             
             if (FillRect) {
+                //todo: Positioning.SetAnchorX();
                 var newFill = percent * MaxWidthRect.rect.width;
                 FillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, newFill);
                 FillRect.anchoredPosition = new Vector2(newFill / 2F + 1F, FillRect.anchoredPosition.y);

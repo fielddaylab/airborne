@@ -9,7 +9,7 @@ using ScriptableBake;
 using UnityEngine;
 
 namespace Airborne.Schedule {
-    public sealed class TimelinePanel : SharedPanel, IBaked, IScenePreload {
+    public sealed class TimelinePanel : SharedPanel, IBaked, IScenePreload, ISceneLateInitialize {
         public TimelineFill TimelineFill;
         [HideInInspector] public TimelineChunk[] TimelineChunks;
         
@@ -18,95 +18,88 @@ namespace Airborne.Schedule {
         public GuiButton PlayButton;
         public GuiButton FastForwardButton; // toggle?
         
+        [NonSerialized] public int HourCount;
+        [NonSerialized] public int LastKnownHour = -1;
+        [NonSerialized] public float LastKnownMinute = -1F;
+        
 #if UNITY_EDITOR
         int IBaked.Order { get { return -1001; } }
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             TimelineChunks = GetComponentsInChildren<TimelineChunk>(true);
-            Array.Sort(TimelineChunks, (a, b) => a.Id.CompareTo(b.Id));
-            for(int i = 0; i < TimelineChunks.Length; i++) {
-                TimelineChunks[i].Index = i;
-            }
             
             return true;
         }
-
-        // quick and easy debugging to delete
-        [ContextMenu("Test 20%")]
-        public void TestLine20() {
-            TimelineUtility.SetTimelineByPercentage(this, 0.2F);
-        }
-        
-        [ContextMenu("Test 60%")]
-        public void TestLine60() {
-            TimelineUtility.SetTimelineByPercentage(this, 0.6F);
-        }
-        
-        [ContextMenu("Test Block 1")]
-        public void TestLineBlock1() {
-            TimelineUtility.SetTimelineByBlock(this, 1);
-        }
-        
-        [ContextMenu("Test Block 4")]
-        public void TestLineBlock4() {
-            TimelineUtility.SetTimelineByBlock(this, 4);
-        }
-        // ^
         
 #endif // UNITY_EDITOR
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             // debug for now
-            yield return null;
             PlayTime();
-            TimelineUtility.SetTimelineByBlock(this, 0);
+            TimelineUtility.UpdateHighlightedHour(this, 0);
             
             PauseButton.OnClick.AddListener(PauseTime);
             PlayButton.OnClick.AddListener(PlayTime);
-            FastForwardButton.OnClick.AddListener(ToggleFastForward);
+            FastForwardButton.OnToggleChanged.Register(ToggleFastForward);
+            return null;
         }
         
         public void PauseTime() {
-            // todo: setup actual time stopping & restraints (only updating button states for now)
+            Find.State(out TimeState state);
+            state.PauseFlags |= TimePauseFlags.Player;
+            
             PauseButton.gameObject.SetActive(false);
             PlayButton.gameObject.SetActive(true);
         }
         
         public void PlayTime() {
-            // todo: setup actual time stopping & restraints (only updating button states for now)
+            Find.State(out TimeState state);
+            state.PauseFlags &= ~TimePauseFlags.Player;
+            
             PauseButton.gameObject.SetActive(true);
             PlayButton.gameObject.SetActive(false);
         }
         
-        public void ToggleFastForward() {
-            // todo: setup actual time stopping & restraints (only updating button states for now)
-            FastForwardButton.SetToggleState(!FastForwardButton.GetToggleState());
+        public void ToggleFastForward(GuiButton.ToggleEvent evt) {
+            Find.State(out TimeState state);
+            
+            if (evt.State) {
+                state.FastForwardMode = TimeFFMode.Toggle;
+            } else {
+                state.FastForwardMode = TimeFFMode.None;
+            }
+        }
+
+        public void LateInitialize() {
+            Find.State(out TimeScheduler time);
+            HourCount = time.HourCount;
         }
     }
     
     public static partial class TimelineUtility {
-        public static void SetTimelineByPercentage(TimelinePanel timelinePanel, float percentage) {
+        public static void SetTimelineMinutes(TimelinePanel timelinePanel, float minutes) {
+            float percentage = (timelinePanel.LastKnownHour + minutes / 60F) / timelinePanel.HourCount;
+            timelinePanel.LastKnownMinute = minutes;
+            
+            OverrideTimelinePercentage(timelinePanel, percentage);
+        }
+        
+        public static void OverrideTimelinePercentage(TimelinePanel timelinePanel, float percentage) {
             // assumes block is correct (so we don't update them every frame)
             timelinePanel.TimelineFill.SetFill(percentage);
         }
         
-        public static void SetTimelineByBlock(TimelinePanel timelinePanel, int hourIndex) {
-            Find.State(out TimeScheduler time);
-            
-            for (int i = 0; i < timelinePanel.TimelineChunks.Length; i++) {
-                if (i ==  hourIndex) {
-                    timelinePanel.TimelineChunks[i].EnableBlockHighlight();
-                }
-                else {
-                    timelinePanel.TimelineChunks[i].DisableBlockHighlight();
-                }
+        public static void UpdateHighlightedHour(TimelinePanel timelinePanel, int hourIndex) {
+            if (timelinePanel.LastKnownHour >= 0 && timelinePanel.LastKnownHour < timelinePanel.HourCount) {
+                timelinePanel.TimelineChunks[timelinePanel.LastKnownHour].DisableHourHighlight();
+            }
+            if (hourIndex >= 0 && hourIndex < timelinePanel.HourCount) {
+                timelinePanel.TimelineChunks[hourIndex].EnableHourHighlight();
             }
             
-            var percent = (float)hourIndex / time.HourCount;
-            if (float.IsNaN(percent)) percent = 0F;
-            // mostly for debug; if time.HourCount is grabbed too early we have 0/0 (which 0 is desired anyways)
-            
-            SetTimelineByPercentage(timelinePanel, percent);
+            timelinePanel.LastKnownHour = hourIndex;
         }
+        
+        
     }
 }

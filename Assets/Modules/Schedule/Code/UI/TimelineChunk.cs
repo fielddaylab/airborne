@@ -6,9 +6,7 @@ using UnityEngine;
 using TMPro;
 
 namespace Airborne {
-    public class TimelineChunk : BatchedComponent, IBaked {
-        [HideInInspector] public StringHash32 Id;
-        [HideInInspector] public int Index;
+    public class TimelineChunk : BatchedComponent {
         
         public TextMeshProUGUI Text;
         public RectGraphic Outline;
@@ -16,19 +14,8 @@ namespace Airborne {
         public Color32 DefaultOutlineColor;
         public Color32 HighlightOutlineColor;
         
-#if UNITY_EDITOR
-
-        int IBaked.Order { get { return -1001; } }
-
-        bool IBaked.Bake(BakeFlags flags, BakeContext context) {
-            Id = name;
-            return true;
-        }
-
-#endif // UNITY_EDITOR
         
-        
-        public void EnableBlockHighlight() {
+        public void EnableHourHighlight() {
             if (Text) {
                 Text.fontStyle |= FontStyles.Bold;
             }
@@ -37,7 +24,7 @@ namespace Airborne {
             }
         }
         
-        public void DisableBlockHighlight() {
+        public void DisableHourHighlight() {
             if (Text) {
                 Text.fontStyle &= ~FontStyles.Bold;
             }
