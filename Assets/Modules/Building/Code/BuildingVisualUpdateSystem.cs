@@ -8,7 +8,7 @@ namespace Airborne.Building {
     public sealed class BuildingVisualUpdateSystem : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
             ecs.Register(&Execute,
-                new SysUpdate(GameLoopPhase.LateUpdate, -900),
+                new SysUpdate(GameLoopPhase.LateUpdate, -900).AllowDuringLoad(),
                 new SysPermissions()
                     .ReadWriteShared<BuildingState>()
                     .ReadShared<BuildingManifest>()

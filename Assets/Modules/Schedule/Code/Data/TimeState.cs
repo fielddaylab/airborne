@@ -31,10 +31,11 @@ namespace Airborne.Schedule {
         [NonSerialized] public float CurrentMinuteAccumulator; // [0,60)
 
         [NonSerialized] public TimeFlowMode FlowMode;
-        [NonSerialized] public TimePauseFlags PauseFlags;
         [NonSerialized] public TimeFFMode FastForwardMode;
+        [NonSerialized] public TimePauseFlags PauseFlags;
 
         [NonSerialized] public TimeActionFlags QueuedActions;
+        [NonSerialized] public TimeLoopType LoopType;
 
         [NonSerialized] public VariantTable LoopScriptVariables;
         [NonSerialized] public Routine LoadRoutine;
@@ -52,14 +53,18 @@ namespace Airborne.Schedule {
         }
     }
 
-    public enum TimePhase {
+    public enum TimePhase : byte {
         Ready,
-        Investigation,
-        Mitigation,
+        InLoop,
         Ended
     }
 
-    public enum TimeFlowMode {
+    public enum TimeLoopType : byte {
+        Investigation,
+        Mitigation
+    }
+
+    public enum TimeFlowMode : byte {
         Stopped,
         Paused,
         Playing,
@@ -67,14 +72,14 @@ namespace Airborne.Schedule {
         Rewinding
     }
     
-    public enum TimeFFMode {
+    public enum TimeFFMode : byte {
         None,
         Toggle,
         Hold
     }
 
     [Flags]
-    public enum TimePauseFlags {
+    public enum TimePauseFlags : ushort {
         Player = 0x01,
         CaseFiles = 0x02,
         Popup = 0x04,
@@ -84,30 +89,47 @@ namespace Airborne.Schedule {
     }
 
     [Flags]
-    public enum TimeActionFlags {
+    public enum TimeActionFlags : ushort {
         LoadHour = 0x01,
         FinishLoop = 0x02,
-        EvaluateInvestigation = 0x04,
-        EvaluateMitigation = 0x08,
-        ResetLoop = 0x10,
-        Rewind = 0x20,
+        ResetLoop = 0x04,
+        Option_Rewind = 0x08,
+        Option_ForceCache = 0x10,
+        Option_RewindPlayer = 0x20,
+        StartLoop = 0x40
+    }
+
+    public enum TimeRewindMode : byte {
+        Default,
+        RewindPlayerPosition
+    }
+
+    public enum TimeLoadMode : byte {
+        Forward,
+        Backward,
+        Refresh
     }
 
     static public partial class TimeUtility {
         /// <summary>
         /// Queues a loop reset.
         /// </summary>
-        static public void QueueLoopReset(TimeState state) {
+        static public void QueueLoopReset(TimeState state, TimeLoopType loopType) {
             Assert.NotNullOrDestroyed(state);
             Assert.True(state.QueuedActions == 0);
 
             state.QueuedActions = 0;
             if (state.Phase != TimePhase.Ready) {
                 state.LoopCount++;
-                state.QueuedActions |= TimeActionFlags.Rewind;
+                state.QueuedActions |= TimeActionFlags.Option_Rewind;
+
+                if (loopType == TimeLoopType.Mitigation) {
+                    state.QueuedActions |= TimeActionFlags.Option_RewindPlayer;
+                }
             }
 
             state.Phase = TimePhase.Ready;
+            state.LoopType = loopType;
             state.CurrentHourIndex = 0;
             state.CurrentMinuteAccumulator = 0;
             state.FlowMode = TimeFlowMode.Stopped;
@@ -128,12 +150,12 @@ namespace Airborne.Schedule {
                 return;
             }
 
-            Assert.True(state.Phase < TimePhase.Mitigation, "Cannot safely load arbitrary hours in mitigation or end phase");
+            Assert.True(state.LoopType != TimeLoopType.Mitigation, "Cannot safely load arbitrary hours in mitigation or end phase");
 
             if (state.CurrentHourIndex != hourToLoad) {
                 state.CurrentHourIndex = hourToLoad;
                 state.CurrentMinuteAccumulator = 0;
-                state.QueuedActions = TimeActionFlags.LoadHour;
+                state.QueuedActions = TimeActionFlags.LoadHour | TimeActionFlags.Option_ForceCache;
             }
         }
 
@@ -146,15 +168,22 @@ namespace Airborne.Schedule {
             Assert.True(state.QueuedActions == 0);
 
             state.QueuedActions = TimeActionFlags.FinishLoop;
-            if (state.Phase == TimePhase.Investigation) {
-                state.QueuedActions |= TimeActionFlags.EvaluateInvestigation;
-            } else {
-                state.QueuedActions |= TimeActionFlags.EvaluateMitigation;
-            }
             state.CurrentHourIndex = time.HourCount;
             state.CurrentMinuteAccumulator = 0;
             state.FlowMode = TimeFlowMode.Stopped;
             state.Phase = TimePhase.Ended;
+        }
+
+        /// <summary>
+        /// Queues the start of a loop.
+        /// </summary>
+        static public void QueueLoopStart(TimeState state) {
+            Assert.NotNullOrDestroyed(state);
+            Assert.True(state.QueuedActions == 0);
+
+            state.QueuedActions = TimeActionFlags.StartLoop;
+            state.FlowMode = TimeFlowMode.Paused;
+            state.Phase = TimePhase.InLoop;
         }
 
         /// <summary>
@@ -165,6 +194,24 @@ namespace Airborne.Schedule {
 
             Assert.True((state.PauseFlags & flag) != flag, "Pause flag '{0}' applied multiple times", flag);
             state.PauseFlags |= flag;
+        }
+
+        /// <summary>
+        /// Returns if time progression is paused.
+        /// </summary>
+        static public bool IsPaused(TimeState state) {
+            Assert.NotNullOrDestroyed(state);
+
+            return (state.PauseFlags != 0);
+        }
+
+        /// <summary>
+        /// Returns if time progression is paused.
+        /// </summary>
+        static public bool IsPaused(TimeState state, TimePauseFlags flag) {
+            Assert.NotNullOrDestroyed(state);
+
+            return ((state.PauseFlags & flag) == flag);
         }
 
         /// <summary>

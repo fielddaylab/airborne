@@ -2,6 +2,7 @@
 #define SIM_VALIDATE_DETERMINISM
 #endif // UNITY_EDITOR || DEVELOPMENT || DEVELOPMENT_BUILD
 
+using System.Collections;
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
@@ -9,6 +10,7 @@ using Airborne.Schedule;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Collections;
+using FieldDay.Scripting;
 using FieldDay.Systems;
 
 namespace Airborne.Scenario {
@@ -45,14 +47,15 @@ namespace Airborne.Scenario {
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
 
-                bool rewind = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Rewind);
+                bool rewind = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_Rewind);
+                bool rewindPlayer = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_RewindPlayer);
 
                 Assert.True(timeState.QueuedActions == 0, "ResetLoop cannot coincide with other queued time actions");
 
                 if (rewind) {
-                    // TODO: Play rewind effect
-                } else {
-                    // TODO: Regular initialization effect
+                    TimeRewindMode mode = rewindPlayer ? TimeRewindMode.RewindPlayerPosition : TimeRewindMode.Default;
+                    timeState.LoadRoutine.Replace(timeState, TimeChangeRoutines.ExecuteRewindEffect(mode));
+                    timeState.LoadRoutine.TryManuallyUpdate(0);
                 }
             }
 
@@ -60,50 +63,76 @@ namespace Airborne.Scenario {
                 Log.Msg("[HourLoadSystem] Loading hour {0}...", timeState.CurrentHourIndex);
                 int advanceCount = timeState.CurrentHourIndex - sim.TickCount;
 
-                Assert.True(advanceCount == 0 || advanceCount == 1, "Hour difference must be either 0 or 1 for LoadHour to work properly!");
+                bool forceCache = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_ForceCache); // use force cache flag
+                forceCache |= advanceCount < 0; // skip simulation if rewinding
+                forceCache &= timeState.LoopType != TimeLoopType.Mitigation; // can't skip simulation during mitigation
 
-                if (advanceCount == 1) {
+                if (forceCache) {
+                    SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
+                } else {
+                    Assert.True(advanceCount == 0 || advanceCount == 1, "Hour difference must be either 0 or 1 for LoadHour to work properly!");
+
+                    if (advanceCount == 1) {
 #if SIM_VALIDATE_DETERMINISM
-                    ScenarioUtility.CheckForResidentDisruptions(scheduler, building, sim.TickCount);
-                    ScenarioUtility.CheckForSimulationDisruptions(scheduler, building, sim.TickCount);
+                        ScenarioUtility.CheckForResidentDisruptions(scheduler, building, sim.TickCount);
+                        ScenarioUtility.CheckForSimulationDisruptions(scheduler, building, sim.TickCount);
 #endif // SIM_VALIDATE_DETERMINISM
 
-                    if (timeState.Phase == TimePhase.Investigation) {
+                        if (timeState.LoopType == TimeLoopType.Investigation) {
 #if SIM_VALIDATE_DETERMINISM
-                        Assert.False(ScenarioUtility.AreResidentsOrItemsDisrupted(building), "Residents or items have been disrupted in Investigation Phase");    
-                        Assert.False(ScenarioUtility.AreSimulationElementsDisrupted(building), "Passages or features have been disrupted in Investigation Phase");
+                            Assert.False(ScenarioUtility.AreResidentsOrItemsDisrupted(building), "Residents or items have been disrupted in Investigation Phase");
+                            Assert.False(ScenarioUtility.AreSimulationElementsDisrupted(building), "Passages or features have been disrupted in Investigation Phase");
 
-                        ScenarioUtility.PrepareAndTickSimulation(sim, building);
-                        SimulatorUtility.ValidateWithCache(cache, sim);
-#else
-                        SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
-#endif // SIM_VALIDATE_DETERMINISM
-                    } else if (timeState.Phase == TimePhase.Mitigation) {
-                        ScenarioUtility.PrepareAndTickSimulation(sim, building);
-#if SIM_VALIDATE_DETERMINISM
-                        if (!ScenarioUtility.AreSimulationElementsDisrupted(building)) {
+                            ScenarioUtility.PrepareAndTickSimulation(sim, building);
                             SimulatorUtility.ValidateWithCache(cache, sim);
-                        }
+#else
+                            SimulatorUtility.UnpackFromCache(cache, sim, timeState.CurrentHourIndex);
 #endif // SIM_VALIDATE_DETERMINISM
+                        } else if (timeState.LoopType == TimeLoopType.Mitigation) {
+                            ScenarioUtility.PrepareAndTickSimulation(sim, building);
+#if SIM_VALIDATE_DETERMINISM
+                            if (!ScenarioUtility.AreSimulationElementsDisrupted(building)) {
+                                SimulatorUtility.ValidateWithCache(cache, sim);
+                            }
+#endif // SIM_VALIDATE_DETERMINISM
+                        }
                     }
                 }
 
                 ScenarioUtility.ApplyActorSchedulesToState(timeState.CurrentHourIndex, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
 
-                // TODO: play hour swap
-
                 Assert.True(timeState.QueuedActions == 0, "ResetLoop cannot coincide with other queued time actions");
+
+                TimeLoadMode loadMode = TimeLoadMode.Refresh;
+                if (advanceCount < 0) {
+                    loadMode = TimeLoadMode.Backward;
+                } else if (advanceCount > 0) {
+                    loadMode = TimeLoadMode.Forward;
+                }
+
+                timeState.LoadRoutine.Replace(timeState, TimeChangeRoutines.ExecuteHourLoadEffect(loadMode));
+                timeState.LoadRoutine.TryManuallyUpdate(0);
             }
 
             if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.FinishLoop)) {
                 Log.Msg("[HourLoadSystem] Finishing loop...");
-                bool investigation = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.EvaluateInvestigation);
-                bool mitigation = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.EvaluateMitigation);
-
-                // TODO: play loop end animation
 
                 Assert.True(timeState.QueuedActions == 0, "FinishLoop cannot coincide with other queued time actions");
+
+                timeState.LoadRoutine.Replace(timeState, TimeChangeRoutines.ExecuteLoopEndffect(timeState.LoopType));
+                timeState.LoadRoutine.TryManuallyUpdate(0);
             }
+
+            if (FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.StartLoop)) {
+                Log.Msg("[HourLoadSystem] Starting loop...");
+
+                Assert.True(timeState.QueuedActions == 0, "StartLoop cannot coincide with other queued time actions");
+
+                timeState.LoadRoutine.Replace(timeState, TimeChangeRoutines.ExecuteLoopStartEffect(timeState.LoopType));
+                timeState.LoadRoutine.TryManuallyUpdate(0);
+            }
+
+            Assert.True(timeState.QueuedActions == 0, "Actions set but not consumed: {0}", timeState.QueuedActions);
         }
     }
 }

@@ -15,7 +15,13 @@ $call ScheduleResidentLocation(8, "Grandma", "TestRoom", "Post0")
 $call CopyResidentScheduleRange(8, 14, "Grandma")
 $call ScheduleResidentLocation(12, "Grandma", "WeirdRoom", "Post0")
 
-:: LampInteract
-@trigger	OnInteract
+:: LampActions
+@function ListActions
 @who	Dresser
-{@Player}	Empty...
+$call SetPrimaryAction("Look")
+
+:: LampInteract
+@trigger	OnLook
+@who	Dresser
+{@Player}	Hmmmm, empty...
+			Why would it be empty?

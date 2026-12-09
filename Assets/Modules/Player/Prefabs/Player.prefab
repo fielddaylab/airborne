@@ -254,12 +254,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7206412357305392238}
   - component: {fileID: 6865597912489614243}
-  - component: {fileID: 9106665348108301164}
-  - component: {fileID: 7600116988314981101}
   - component: {fileID: 5694736020383850338}
+  - component: {fileID: 9106665348108301164}
+  - component: {fileID: 8867046976455533626}
+  - component: {fileID: 7600116988314981101}
   - component: {fileID: 3571617602972805612}
   - component: {fileID: 1436348848045965434}
-  - component: {fileID: 8867046976455533626}
   m_Layer: 11
   m_Name: Player
   m_TagString: Untagged
@@ -303,6 +303,19 @@ MonoBehaviour:
   m_ClassName:
     m_Source: 
     m_HashValue: 0
+--- !u!114 &5694736020383850338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783532501621584893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcf9dcd9574fbe4494fe01c2e90942e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Collider: {fileID: 7669592285500505245}
 --- !u!114 &9106665348108301164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,6 +334,22 @@ MonoBehaviour:
   SolidMask:
     serializedVersion: 2
     m_Bits: 1152
+--- !u!114 &8867046976455533626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783532501621584893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c63183852890aa4099eaeb4498e4b33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InteractionVolume: {fileID: 4831320293114120959}
+  InteractionMask:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!114 &7600116988314981101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,19 +366,6 @@ MonoBehaviour:
     m_HashValue: 0
   m_SortingLayerId: 0
   m_SortingOrder: 0
---- !u!114 &5694736020383850338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5783532501621584893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abcf9dcd9574fbe4494fe01c2e90942e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Collider: {fileID: 7669592285500505245}
 --- !u!210 &3571617602972805612
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -376,22 +392,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Root: {fileID: 7206412357305392238}
   IsStatic: 0
---- !u!114 &8867046976455533626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5783532501621584893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c63183852890aa4099eaeb4498e4b33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  InteractionVolume: {fileID: 4831320293114120959}
-  InteractionMask:
-    serializedVersion: 2
-    m_Bits: 4096
 --- !u!1001 &4783257467459535379
 PrefabInstance:
   m_ObjectHideFlags: 0
