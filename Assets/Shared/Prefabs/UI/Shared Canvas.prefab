@@ -132,6 +132,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6967840699149769327}
     - target: {fileID: 5513885026849663625, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+      propertyPath: m_SortingOrder
+      value: -100
+      objectReference: {fileID: 0}
+    - target: {fileID: 5513885026849663625, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}

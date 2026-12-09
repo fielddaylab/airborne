@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Airborne.Building;
 using Airborne.Pollutants;
 using BeauUtil;
@@ -59,5 +60,37 @@ namespace Airborne.Schedule {
         }
 
         #endregion // Hours
+
+        #region Formatting
+
+        /// <summary>
+        /// Maps a 24-hour clock time into a 12-hour clock time along with its AM or PM designation.
+        /// </summary>
+        static public int GetHour12(int hourClock, out bool isPM) {
+            isPM = hourClock >= 12;
+            return 1 + ((hourClock - 1 + 12) % 12);
+        }
+
+        /// <summary>
+        /// Formats a 24-hour clock time into 12-hour time, and writes to a StringBuilder.
+        /// </summary>
+        static public void FormatTime12(StringBuilder stringBuilder, int hourClock, int minutesClock) {
+            int wrappedHour = GetHour12(hourClock, out bool pm);
+            stringBuilder.AppendNoAlloc(wrappedHour, 2)
+                .Append(':')
+                .AppendNoAlloc(minutesClock % 60, 2)
+                .Append(pm ? " PM" : " AM");
+        }
+
+        /// <summary>
+        /// Formats a 24-hour clock time into 12-hour time, and writes to a StringBuilder.
+        /// </summary>
+        static public void FormatTime12(StringBuilder stringBuilder, int hourClock) {
+            int wrappedHour = GetHour12(hourClock, out bool pm);
+            stringBuilder.AppendNoAlloc(wrappedHour, 2)
+                .Append(pm ? " PM" : " AM");
+        }
+
+        #endregion // Formatting
     }
 }

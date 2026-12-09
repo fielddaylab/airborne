@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay.Mathematics;
 using FieldDay.SharedState;
 using ScriptableBake;
+using TinyIL;
+using Unity.IL2CPP.CompilerServices;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,7 +15,10 @@ namespace Airborne.Building {
     /// <summary>
     /// Manifest of all rooms, residents, features, and passages.
     /// </summary>
+    [SharedReadOnly]
     public sealed class BuildingManifest : SharedStateComponent, IBaked {
+        [HideInInspector] public RectExtents[] RoomBounds;
+
         [HideInInspector] public StringHash32[] RoomNames;
         [HideInInspector] public StringHash32[] ResidentNames;
         [HideInInspector] public StringHash32[] FeatureNames;
@@ -42,6 +49,28 @@ namespace Airborne.Building {
             BuildNameTable(context.Scene, BuildingConsts.MaxItems, out ItemNames, out Items, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxClues, out ClueNames, out Clues, (a) => a.Id, (a, i) => a.Index = i);
 
+            RoomBounds = new RectExtents[Rooms.Length];
+            for(int i = 0; i < Rooms.Length; i++) {
+                RoomInstance room = Rooms[i];
+                Rect boundsRect = default;
+
+                if (room.WorldBounds != null) {
+                    boundsRect = Geom.BoundsToRect(room.WorldBounds.bounds);
+                } else {
+                    boundsRect = Geom.BoundsToRect(CalculateRecursiveBounds(gameObject, 1));
+                }
+
+                RectExtents asExtents;
+                asExtents.MinX = boundsRect.xMin;
+                asExtents.MinY = boundsRect.yMin;
+                asExtents.MaxX = boundsRect.xMax;
+                asExtents.MaxY = boundsRect.yMax;
+
+                RoomBounds[i] = asExtents;
+
+                Log.Msg("[RoomInstance] Room '{0}' has world bounds {1}", name, boundsRect);
+            }
+
             foreach (var passage in Passages) {
                 if (passage.Source) {
                     passage.Source.PassageMask.Set(passage.Index);
@@ -52,8 +81,14 @@ namespace Airborne.Building {
             }
 
             foreach (var feature in Features) {
-                // TODO: locate room that feature resides in
-                RoomInstance room = null;
+                RoomInstance room = feature.GetComponentInParent<RoomInstance>();
+                if (!room) {
+                    Vector2 point = feature.transform.position;
+                    int roomIndex = AABB.ComputeClosestIndex(RoomBounds, point.x, point.y);
+                    room = Rooms[roomIndex];
+                }
+
+                feature.ParentRoom = room;
                 if (room != null) {
                     room.FeatureMask.Set(feature.Index);
                 }
@@ -98,6 +133,26 @@ namespace Airborne.Building {
             for(int i = 0; i < names.Length; i++) {
                 names[i] = idFunc(references[i]);
             }
+        }
+
+        static private Bounds CalculateRecursiveBounds(GameObject go, float padding) {
+            Bounds b = CalculateRecursiveBounds(go);
+            b.Expand(padding);
+            return b;
+        }
+
+        static private Bounds CalculateRecursiveBounds(GameObject go) {
+            Bounds b = ComputeGameObjectBounds(go);
+            foreach (Transform child in go.transform) {
+                b.Encapsulate(CalculateRecursiveBounds(child.gameObject));
+            }
+            return b;
+        }
+
+        [IntrinsicIL("ldarg.0; call [arg go]::CalculateBounds(); ret")]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static private Bounds ComputeGameObjectBounds(GameObject go) {
+            throw new NotImplementedException();
         }
 
 #endif // UNITY_EDITOR
@@ -265,5 +320,25 @@ namespace Airborne.Building {
         }
 
         #endregion // Clue Name Resolution
+
+        #region Room Boundaries
+
+        /// <summary>
+        /// Returns the index of the room containing the given point.
+        /// </summary>
+        static public int GetRoomIndexContainingPoint(BuildingManifest manifest, Vector2 point) {
+            Assert.NotNullOrDestroyed(manifest);
+            return AABB.ComputeContainingIndex(manifest.RoomBounds, point.x, point.y);
+        }
+
+        /// <summary>
+        /// Returns the index of the room closest to the given point.
+        /// </summary>
+        static public int GetRoomIndexClosestToPoint(BuildingManifest manifest, Vector2 point) {
+            Assert.NotNullOrDestroyed(manifest);
+            return AABB.ComputeClosestIndex(manifest.RoomBounds, point.x, point.y);
+        }
+
+        #endregion // Room Boundaries
     }
 }

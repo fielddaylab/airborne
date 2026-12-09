@@ -57,6 +57,8 @@ namespace Airborne.Inventory {
 
     public unsafe struct RoomInventory {
         public RecordedRoomLevels RoomLevels;
+        public byte ScanaryUsedMask;
+        public byte ScanaryStateMask;
     }
 
     [Flags]

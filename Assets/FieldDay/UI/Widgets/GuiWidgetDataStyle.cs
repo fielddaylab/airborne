@@ -38,6 +38,7 @@ namespace FieldDay.UI.Widgets {
         IsDecrease = 0x08,
         PreviewStart = 0x10,
         PreviewEnd = 0x20,
+        SkipCallbacks = 0x40,
 
         Initialization = Force | NoAnimation
     }

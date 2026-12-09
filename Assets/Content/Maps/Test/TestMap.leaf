@@ -1,0 +1,21 @@
+#basePath	TestBuilding
+
+:: InitializeSchedules
+@function   LoadSchedules
+
+$call DefineHourRange(8, 16) // 8am-4pm
+
+$call SetInitialPollutant("TestRoom", "VOCs", 2)
+$call SetInitialPollutant("FlippedRoom", "NitrogenOxide", 1)
+$call SetInitialPollutant("WeirdRoom", "CarbonMonoxide", 4)
+
+$call ScheduleFeatureChange(8, "EmittingFeature", true)
+
+$call ScheduleResidentLocation(8, "Grandma", "TestRoom", "Post0")
+$call CopyResidentScheduleRange(8, 14, "Grandma")
+$call ScheduleResidentLocation(12, "Grandma", "WeirdRoom", "Post0")
+
+:: LampInteract
+@trigger	OnInteract
+@who	Dresser
+{@Player}	Empty...

@@ -1,4 +1,5 @@
 using Airborne.Building;
+using Airborne.Schedule;
 using FieldDay;
 using FieldDay.Collections;
 using FieldDay.Physics;
@@ -14,6 +15,7 @@ namespace Airborne.Player {
                     .ReadWrite<PlayerController>()
                     .Read<CharacterBody>()
                     .ReadShared<InputState>()
+                    .ReadShared<TimeState>()
                 );
 
             ecs.Register(&ResolvePlayerOverlaps,
@@ -32,7 +34,9 @@ namespace Airborne.Player {
                 return;
             }
 
-            if (player.Input.IsInputEnabled()) {
+            Find.State(out TimeState timeState);
+
+            if (PlayerUtility.CanPlayerMove(player, timeState)) {
                 Vector2 move = input.NavAnalogNormalized;
 
                 if (move.sqrMagnitude > 0) {

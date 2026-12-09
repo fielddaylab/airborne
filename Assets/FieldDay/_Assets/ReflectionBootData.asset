@@ -64,9 +64,21 @@ MonoBehaviour:
     AttributeTypeName: FieldDay.Data.ConfigVar
     LookupFlags: 58
     LookupInherit: 0
-    Assemblies: []
-    Types: []
-    Members: []
+    Assemblies:
+    - AssemblyName: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      TypeCount: 1
+    Types:
+    - TypeName: Airborne.Schedule.TimeState+Config
+      Self: 0
+      MemberCount: 3
+      OverloadCount: 0
+    Members:
+    - MemberName: FastForwardTimeScale
+      Type: 4
+    - MemberName: InvestigationSecondsPerHour
+      Type: 4
+    - MemberName: MitigationSecondsPerHour
+      Type: 4
     OverloadedMethods: []
     TypeReferences: []
   DebugMenu:

@@ -4,6 +4,7 @@ using BeauUtil.Debugger;
 using FieldDay.Components;
 using FieldDay.Scripting;
 using ScriptableBake;
+using TinyIL;
 using UnityEngine;
 
 namespace Airborne.Building {
@@ -39,9 +40,6 @@ namespace Airborne.Building {
 
             RenderElements = GetComponentsInChildren<RoomRenderElement>(true);
             Array.Sort(RenderElements, (a, b) => a.Id.CompareTo(b.Id));
-            for(int i = 0; i < RenderElements.Length; i++) {
-                RenderElements[i].Index = i;
-            }
 
             PassageMask = default;
             FeatureMask = default;

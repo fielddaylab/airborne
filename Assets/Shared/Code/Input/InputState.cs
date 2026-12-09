@@ -11,6 +11,10 @@ namespace Airborne {
         [NonSerialized] public Vector2 NavAnalogNormalized;
         [NonSerialized] public DigitalControlStates<NavigationKeys> NavKeys;
         [NonSerialized] public DigitalControlStates<ActionKeys> ActionKeys;
+
+        [NonSerialized] public bool FastForwardHolding;
+        [NonSerialized] public float FastForwardHoldTime = 0F;
+        [NonSerialized] public FastForwardHoldSource FastForwardHoldSource;
     }
 
     [Flags]
@@ -29,6 +33,17 @@ namespace Airborne {
 
         Menu = 0x1,
         Interact = 0x2,
-        Back = 0x4
+        SecondaryInteract = 0x4,
+        Select = 0x8,
+        Back = 0x10,
+        PauseTime = 0x20,
+        FastForwardTime = 0x40,
+    }
+    
+    [Flags]
+    public enum FastForwardHoldSource : byte {
+        None = 0x0,
+        Key = 0x1,
+        Mouse = 0x2,
     }
 }

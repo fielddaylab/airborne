@@ -1,0 +1,112 @@
+using Airborne.Building;
+using Airborne.Features;
+using Airborne.Schedule;
+using FieldDay;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Airborne
+{
+    public class TimelineSlot : MonoBehaviour
+    {
+        public Image DataBG;
+        public Graphic IconBG;
+        public Image RightIcon; // Room Icon
+        public VTSDataContainer DataContainer;
+    }
+
+    public static class TimelineSlotUtility
+    {
+        public static void SetLocationIconGroupVisible(TimelineSlot slot, bool visible)
+        {
+            slot.IconBG.enabled = slot.RightIcon.enabled = visible;
+        }
+
+        public static void PopulateDataCommon(TimelineSlot slot, VTSDataDisplayBase displayBase)
+        {
+            displayBase.transform.parent = slot.DataContainer.Root;
+        }
+
+        public static void SetDisplayVisibleCommon(TimelineSlot slot, VTSDataDisplayBase displayBase, bool isVisible)
+        {
+            var slotVisualsConfig = Find.GlobalAsset<VTSVisualsConfig>();
+            slot.DataBG.sprite = isVisible ? slotVisualsConfig.SlotFilled : slotVisualsConfig.SlotEmpty;
+
+            if (isVisible) 
+            {
+                VTSDataDisplayUtility.HideDisplay(displayBase);
+            }
+            else 
+            { 
+                VTSDataDisplayUtility.ShowDisplay(displayBase); 
+            }
+        }
+
+        public static void PopulateResidentData(TimelineSlot slot, VTSDataDisplayBase displayBase, ResidentTimeBlock data)
+        {
+            PopulateDataCommon(slot, displayBase);
+            VTSResidentDataDisplay residentDisplay = displayBase as VTSResidentDataDisplay;
+
+            // check for symptom
+            if (data.Symptom.Type != Pollutants.SymptomType.None)
+            {
+                var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+                var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
+                residentDisplay.Icon.sprite = symptomVisualsEntry.Icon;
+                residentDisplay.Text.SetText(symptomVisualsEntry.Text);
+            }
+            // check for quote
+            else if (!data.ScriptNode.IsEmpty)
+            {
+                var iconsConfig = Find.GlobalAsset<SharedIconsConfig>();
+                residentDisplay.Icon.sprite = iconsConfig.DialogueBubble;
+                // TODO: set text
+                // residentDisplay.Text.SetText(ScriptUtility.? using data.ScriptNode);
+            }
+
+            // hide by default, only show if player has recorded data / been at location at that time
+            bool isVisible = (data.Flags & ResidentTimeBlockFlags.Hidden) != 0 
+                                || (data.Flags & ResidentTimeBlockFlags.IsDefined) == 0;
+            SetDisplayVisibleCommon(slot, displayBase, isVisible);
+
+            // TODO: set room icon (wait for RoomInstance to be fully defined)
+            RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
+            slot.RightIcon.sprite = null;
+        }
+
+        public static void PopulateFeatureData(TimelineSlot slot, VTSDataDisplayBase displayBase, VTSFeatureData data)
+        {
+            PopulateDataCommon(slot, displayBase);
+            VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
+
+            var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+            featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
+
+            // hide by default, only show if player has recorded data / been at location at that time
+            SetDisplayVisibleCommon(slot, displayBase, !data.IsHiddenOrNotDefined);
+
+            // TODO: set room icon (wait for RoomInstance to be fully defined)
+            RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
+            slot.RightIcon.sprite = null;
+        }
+
+        public static void PopulateMeterData(TimelineSlot slot, VTSDataDisplayBase displayBase, VTSMeterData data)
+        {
+            PopulateDataCommon(slot, displayBase);
+            VTSMeterDataDisplay meterDisplay = displayBase as VTSMeterDataDisplay;
+
+            for (int i = 0; i < meterDisplay.Meter.Blocks.Length; i++)
+            {
+                MeterUtility.SetMeterBlock(meterDisplay.Meter.Blocks[i], i < data.Measurement);
+            }
+
+            // hide by default, only show if player has recorded data / been at location at that time
+            SetDisplayVisibleCommon(slot, displayBase, !data.IsHiddenOrNotDefined);
+
+            // TODO: set room icon (wait for RoomInstance to be fully defined)
+            RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
+            slot.RightIcon.sprite = null;
+        }
+    }
+}

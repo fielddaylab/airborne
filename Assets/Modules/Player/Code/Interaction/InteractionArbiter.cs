@@ -1,3 +1,4 @@
+using BeauRoutine;
 using BeauUtil;
 using FieldDay.Analytics;
 using FieldDay.Collections;
@@ -10,6 +11,15 @@ namespace Airborne.Player {
     /// Maintains a queue of interaction requests.
     /// </summary>
     public sealed class InteractionArbiter : SharedStateComponent {
-        public Pipe<InteractRequest> Requests = new Pipe<InteractRequest>(4, false);
+        public InteractRequest Request = default;
+        public ActiveInteraction Active = default;
+    }
+
+    public struct ActiveInteraction {
+        public Interactable Target;
+        public InteractVerb Verb;
+        public StringHash32 Context;
+        
+        public LeafThreadHandle Thread;
     }
 }

@@ -15,6 +15,9 @@ namespace Airborne.Schedule {
 
         static public class Config {
             [ConfigVar("FastForward Timescale", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardTimeScale = 3;
+            [ConfigVar("FastForward Timescale (Fastest)", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardTimeScaleFastest = 3;
+            [ConfigVar("FastForward Hold Duration", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardHoldDuration = 3;
+            [ConfigVar("FastForward Start Hold Threshold", 0.01f, 0.5f, Category = "Timeline")] static public float FastForwardStartHoldThreshold = 0.5F;
             [ConfigVar("Seconds Per Hour (Investigation)", 3, 60, Category = "Timeline")] static public float InvestigationSecondsPerHour = 10;
             [ConfigVar("Seconds Per Hour (Mitigation)", 3, 60, Category = "Timeline")] static public float MitigationSecondsPerHour = 10;
         }
@@ -30,6 +33,7 @@ namespace Airborne.Schedule {
 
         [NonSerialized] public TimeFlowMode FlowMode;
         [NonSerialized] public TimePauseFlags PauseFlags;
+        [NonSerialized] public TimeFFMode FastForwardMode;
 
         [NonSerialized] public TimeActionFlags QueuedActions;
 
@@ -62,6 +66,12 @@ namespace Airborne.Schedule {
         Playing,
         FastForward,
         Rewinding
+    }
+    
+    public enum TimeFFMode {
+        None,
+        Toggle,
+        Hold
     }
 
     [Flags]

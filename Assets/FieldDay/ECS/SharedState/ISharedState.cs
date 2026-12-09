@@ -15,4 +15,10 @@ namespace FieldDay.SharedState {
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
     [Preserve]
     public sealed class SharedStateReferenceAttribute : PreserveAttribute { }
+
+    /// <summary>
+    /// Attribute marking a SharedState class as externally ReadOnly.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = false, Inherited = false)]
+    public sealed class SharedReadOnly : PreserveAttribute { }
 }
