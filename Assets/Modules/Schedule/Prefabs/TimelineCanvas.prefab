@@ -1619,6 +1619,12 @@ MonoBehaviour:
   PauseButton: {fileID: 7712841090475161578}
   PlayButton: {fileID: 3652180765115585467}
   FastForwardButton: {fileID: 3382028125743036331}
+  FastForwardOffColor:
+    serializedVersion: 2
+    rgba: 4288664630
+  FastForwardOnColor:
+    serializedVersion: 2
+    rgba: 4283000867
 --- !u!1 &6978220548137054221
 GameObject:
   m_ObjectHideFlags: 0
