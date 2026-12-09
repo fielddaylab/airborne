@@ -1,4 +1,5 @@
 using System;
+using Airborne.Player;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Scripting;
@@ -17,6 +18,11 @@ namespace Airborne.Schedule {
                 new SysUpdate(GameLoopPhase.Update, 199),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
+            );
+            ecs.Register(&UpdatePlayerTimeControls,
+                new SysUpdate(GameLoopPhase.Update, 16),
+                new SysPermissions()
+                    .ReadShared<InputState>()
             );
         }
 
@@ -96,6 +102,23 @@ namespace Airborne.Schedule {
             }
             
             state.FlowMode = mode;
+        }
+
+        static private void UpdatePlayerTimeControls(float dt) {
+            Find.State(out InputState input);
+
+            var panel = Find.Panel<TimelinePanel>();
+            if (!panel) {
+                return;
+            }
+
+            // todo: we probably want some sort of PlayerUtility.CanPlayerPause() at a later point
+            if (input.ActionKeys.ConsumePress(ActionKeys.PauseTime)) {
+                TimelineUtility.TogglePausePlay(panel);
+            }
+            if (input.ActionKeys.ConsumePress(ActionKeys.FastForwardTime)) {
+                TimelineUtility.ToggleFastForward(panel);
+            }
         }
     }
 }

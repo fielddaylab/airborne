@@ -34,45 +34,27 @@ namespace Airborne.Schedule {
 #endif // UNITY_EDITOR
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
-            // debug for now
-            PlayTime();
-            TimelineUtility.UpdateHighlightedHour(this, 0);
-            
-            PauseButton.OnClick.AddListener(PauseTime);
-            PlayButton.OnClick.AddListener(PlayTime);
-            FastForwardButton.OnToggleChanged.Register(ToggleFastForward);
+            PauseButton.OnClick.AddListener(PauseTimeListener);
+            PlayButton.OnClick.AddListener(PlayTimeListener);
+            FastForwardButton.OnToggleChanged.Register(FastForwardTimeListener);
             return null;
         }
         
-        public void PauseTime() {
-            Find.State(out TimeState state);
-            state.PauseFlags |= TimePauseFlags.Player;
-            
-            PauseButton.gameObject.SetActive(false);
-            PlayButton.gameObject.SetActive(true);
-        }
-        
-        public void PlayTime() {
-            Find.State(out TimeState state);
-            state.PauseFlags &= ~TimePauseFlags.Player;
-            
-            PauseButton.gameObject.SetActive(true);
-            PlayButton.gameObject.SetActive(false);
-        }
-        
-        public void ToggleFastForward(GuiButton.ToggleEvent evt) {
-            Find.State(out TimeState state);
-            
-            if (evt.State) {
-                state.FastForwardMode = TimeFFMode.Toggle;
-            } else {
-                state.FastForwardMode = TimeFFMode.None;
-            }
-        }
-
         public void LateInitialize() {
             Find.State(out TimeScheduler time);
             HourCount = time.HourCount;
+        }
+
+        private void PauseTimeListener() {
+            TimelineUtility.PauseTime(this);
+        }
+
+        private void PlayTimeListener() {
+            TimelineUtility.PlayTime(this);
+        }
+
+        private void FastForwardTimeListener(GuiButton.ToggleEvent evt) {
+            TimelineUtility.ToggleFastForward(evt);
         }
     }
     
@@ -99,7 +81,46 @@ namespace Airborne.Schedule {
             
             timelinePanel.LastKnownHour = hourIndex;
         }
+
+        public static void TogglePausePlay(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
+                PlayTime(timelinePanel);
+            }
+            else {
+                PauseTime(timelinePanel);
+            }
+        }
         
+        public static void PauseTime(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            state.PauseFlags |= TimePauseFlags.Player;
+            
+            timelinePanel.PauseButton.gameObject.SetActive(false);
+            timelinePanel.PlayButton.gameObject.SetActive(true);
+        }
         
+        public static void PlayTime(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            state.PauseFlags &= ~TimePauseFlags.Player;
+            
+            timelinePanel.PauseButton.gameObject.SetActive(true);
+            timelinePanel.PlayButton.gameObject.SetActive(false);
+        }
+        
+        public static void ToggleFastForward(GuiButton.ToggleEvent evt) {
+            Find.State(out TimeState state);
+            
+            if (evt.State) {
+                state.FastForwardMode = TimeFFMode.Toggle;
+            } else {
+                state.FastForwardMode = TimeFFMode.None;
+            }
+        }
+        
+        public static void ToggleFastForward(TimelinePanel timelinePanel) {
+            timelinePanel.FastForwardButton.SetToggleState(
+                !timelinePanel.FastForwardButton.GetToggleState());
+        }
     }
 }
