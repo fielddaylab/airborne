@@ -23,10 +23,20 @@ namespace Airborne
             Find.State(out TimeScheduler time, out TimeState state);
 
             if (DebugInput.IsPressed(KeyCode.O)) {
-                state.Phase = (TimePhase) ((int)(state.Phase + 1) % 4);
-            }
-            if (DebugInput.IsPressed(KeyCode.I)) {
-                state.FlowMode = state.FlowMode == TimeFlowMode.Stopped ? TimeFlowMode.Playing : TimeFlowMode.Stopped;
+                switch (state.Phase) {
+                    case TimePhase.Ready: {
+                        TimeUtility.QueueLoopStart(state);
+                        break;
+                    }
+                    case TimePhase.Ended: {
+                        TimeUtility.QueueLoopReset(state, TimeLoopType.Mitigation);
+                        break;
+                    }
+                    case TimePhase.InLoop: {
+                        TimeUtility.QueueLoopReset(state, TimeLoopType.Investigation);
+                        break;
+                    }
+                }
             }
 
             Find.State(out Simulator simulator, out BuildingState building, out BuildingManifest manifest, out BuildingScenario scenario);
@@ -38,11 +48,8 @@ namespace Airborne
                     case TimePhase.Ready:
                         psb.Builder.Append("READY");
                         break;
-                    case TimePhase.Investigation:
-                        psb.Builder.Append("INVESTIGATION");
-                        break;
-                    case TimePhase.Mitigation:
-                        psb.Builder.Append("MITIGATION");
+                    case TimePhase.InLoop:
+                        psb.Builder.Append(state.LoopType == TimeLoopType.Investigation ? "INVESTIGATION" : "MITIGATION");
                         break;
                     case TimePhase.Ended:
                         psb.Builder.Append("ENDED");

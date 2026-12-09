@@ -23,15 +23,12 @@ namespace Airborne.Player {
         static private PotentialInteraction s_PotentialSecondaryInteraction;
         static private bool s_QueueCancel;
 
-        static public void ListPotentialInteractions(PlayerInteractor interactor, Interactable interactable, TimePhase phase) {
-            s_PotentialPrimaryInteraction = default;
-            s_PotentialSecondaryInteraction = default;
-            
+        static public void ListPotentialInteractions(PlayerInteractor interactor, Interactable interactable, TimeLoopType loopType) {
+            s_PotentialPrimaryInteraction.Verb = interactable.PrimaryAction;
+            s_PotentialSecondaryInteraction.Verb = interactable.SecondaryAction;
+
             if (interactable.ActionQuery != null) {
-                interactable.ActionQuery(interactable, phase);
-            } else {
-                s_PotentialPrimaryInteraction.Verb = interactable.PrimaryAction;
-                s_PotentialSecondaryInteraction.Verb = interactable.SecondaryAction;
+                interactable.ActionQuery(interactable, loopType);
             }
 
             ScriptUtility.Invoke("ListActions", ScriptUtility.Actor(interactable));
@@ -40,20 +37,32 @@ namespace Airborne.Player {
             interactor.SecondaryAction = s_PotentialSecondaryInteraction;
         }
 
+        /// <summary>
+        /// Sets the primary action type, and an optional context id.
+        /// </summary>
         static public void SetPrimaryAction(InteractVerb verb, StringHash32 contextName = default) {
             s_PotentialPrimaryInteraction.Verb = verb;
             s_PotentialPrimaryInteraction.Context = contextName;
         }
 
+        /// <summary>
+        /// Sets the secondary action type, and an optional context id.
+        /// </summary>
         static public void SetSecondaryAction(InteractVerb verb, StringHash32 contextName = default) {
             s_PotentialSecondaryInteraction.Verb = verb;
             s_PotentialSecondaryInteraction.Context = contextName;
         }
 
+        /// <summary>
+        /// Queues a cancellation of the current interaction.
+        /// </summary>
         static public void CancelInteraction() {
             s_QueueCancel = true;
         }
 
+        /// <summary>
+        /// Returns if a cancellation was queued.
+        /// </summary>
         static public bool ConsumeCancel() {
             bool wasActive = s_QueueCancel;
             s_QueueCancel = false;

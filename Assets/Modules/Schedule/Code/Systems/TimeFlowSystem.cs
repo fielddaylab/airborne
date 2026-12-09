@@ -9,28 +9,36 @@ using UnityEngine;
 namespace Airborne.Schedule {
     public sealed class TimeFlowSystem : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
-            ecs.Register(&Execute,
-                new SysUpdate(GameLoopPhase.Update, 200),
+            ecs.Register(&UpdateCutscenePause,
+                new SysUpdate(GameLoopPhase.Update, 198),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
-                    .ReadShared<TimeScheduler>()
-                );
+            );
+
             ecs.Register(&UpdateFlowState,
                 new SysUpdate(GameLoopPhase.Update, 199),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
             );
-            ecs.Register(&UpdatePlayerTimeControls,
+            
+            ecs.Register(&AdvanceTime,
+                new SysUpdate(GameLoopPhase.Update, 200),
+                new SysPermissions()
+                    .ReadWriteShared<TimeState>()
+                    .ReadShared<TimeScheduler>()
+            );
+
+			ecs.Register(&UpdatePlayerTimeControls,
                 new SysUpdate(GameLoopPhase.Update, 16),
                 new SysPermissions()
                     .ReadShared<InputState>()
             );
         }
 
-        static private void Execute(float dt) {
+        static private void AdvanceTime(float dt) {
             Find.State(out TimeState state, out TimeScheduler time);
 
-            if (state.Phase < TimePhase.Investigation || state.Phase > TimePhase.Mitigation) {
+            if (state.Phase != TimePhase.InLoop) {
                 return;
             }
 
@@ -38,7 +46,7 @@ namespace Airborne.Schedule {
             dt = Math.Min(dt, 1);
 
             float secondsPerHour;
-            if (state.Phase == TimePhase.Mitigation) {
+            if (state.LoopType == TimeLoopType.Mitigation) {
                 secondsPerHour = TimeState.Config.MitigationSecondsPerHour;
             } else {
                 secondsPerHour = TimeState.Config.InvestigationSecondsPerHour;
@@ -84,19 +92,26 @@ namespace Airborne.Schedule {
                 }
             }
         }
+
+        static private void UpdateCutscenePause(float dt) {
+            Find.State(out TimeState state);
+
+            if (ScriptUtility.CurrentCutscene.IsRunning()) {
+                state.PauseFlags |= TimePauseFlags.Cutscene;
+            } else {
+                state.PauseFlags &= ~TimePauseFlags.Cutscene;
+            }
+        }
         
         static private void UpdateFlowState(float dt) {
             Find.State(out TimeState state);
             
-            if (state.FlowMode == TimeFlowMode.Stopped || state.FlowMode == TimeFlowMode.Rewinding) {
+            if (state.Phase != TimePhase.InLoop || state.FlowMode == TimeFlowMode.Stopped || state.FlowMode == TimeFlowMode.Rewinding) {
                 return;
             }
-            if (state.Phase == TimePhase.Ended || state.Phase == TimePhase.Ready) {
-                return;
-            }
-            
+
             TimeFlowMode mode = TimeFlowMode.Playing;
-            if (state.PauseFlags != 0) {
+            if (state.PauseFlags != 0 || state.LoadRoutine) {
                 mode = TimeFlowMode.Paused;
             } else if (state.FastForwardMode != 0) {
                 mode = TimeFlowMode.FastForward;

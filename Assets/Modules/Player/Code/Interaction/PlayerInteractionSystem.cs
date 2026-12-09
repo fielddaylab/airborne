@@ -93,7 +93,7 @@ namespace Airborne.Player {
                 playerInteractor.ClosestInteractable = closestInteractable;
                 if (closestInteractable) {
                     // TODO: start highlighting new closest
-                    InteractionQuery.ListPotentialInteractions(playerInteractor, closestInteractable, time.Phase);
+                    InteractionQuery.ListPotentialInteractions(playerInteractor, closestInteractable, time.LoopType);
                 }
             }
             playerInteractor.ClosestInteractable = closestInteractable;
