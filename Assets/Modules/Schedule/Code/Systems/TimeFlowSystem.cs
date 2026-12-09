@@ -13,6 +13,11 @@ namespace Airborne.Schedule {
                     .ReadWriteShared<TimeState>()
                     .ReadShared<TimeScheduler>()
                 );
+            ecs.Register(&UpdateFlowState,
+                new SysUpdate(GameLoopPhase.Update, 199),
+                new SysPermissions()
+                    .ReadWriteShared<TimeState>()
+            );
         }
 
         static private void Execute(float dt) {
@@ -53,7 +58,7 @@ namespace Airborne.Schedule {
             float currentMinutes = state.CurrentMinuteAccumulator;
 
             if (timeScale > 0) {
-                currentMinutes += advanceMinutes;
+                currentMinutes += advanceMinutes * timeScale;
 
                 Assert.True(currentMinutes < 120); // if this advances too far at once we're in trouble
 
@@ -71,6 +76,26 @@ namespace Airborne.Schedule {
                     }
                 }
             }
+        }
+        
+        static private void UpdateFlowState(float dt) {
+            Find.State(out TimeState state);
+            
+            if (state.FlowMode == TimeFlowMode.Stopped || state.FlowMode == TimeFlowMode.Rewinding) {
+                return;
+            }
+            if (state.Phase == TimePhase.Ended || state.Phase == TimePhase.Ready) {
+                return;
+            }
+            
+            TimeFlowMode mode = TimeFlowMode.Playing;
+            if (state.PauseFlags != 0) {
+                mode = TimeFlowMode.Paused;
+            } else if (state.FastForwardMode != 0) {
+                mode = TimeFlowMode.FastForward;
+            }
+            
+            state.FlowMode = mode;
         }
     }
 }

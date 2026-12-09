@@ -32,6 +32,7 @@ namespace Airborne.Schedule {
 
         [NonSerialized] public TimeFlowMode FlowMode;
         [NonSerialized] public TimePauseFlags PauseFlags;
+        [NonSerialized] public TimeFFMode FastForwardMode;
 
         [NonSerialized] public TimeActionFlags QueuedActions;
 
@@ -64,6 +65,12 @@ namespace Airborne.Schedule {
         Playing,
         FastForward,
         Rewinding
+    }
+    
+    public enum TimeFFMode {
+        None,
+        Toggle,
+        Hold
     }
 
     [Flags]
