@@ -98,6 +98,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8928960412866767726}
+    - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2204929383258623417}
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3560364479516232536}
@@ -359,6 +362,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb31bf0f0e8427b9abc692fcf0360d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2204929383258623417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252322103503389170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b07313d8e0468e930434f613d68497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4660783730879248140 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4104035958165599519, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
@@ -376,6 +391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184f4e0c44c158f4991517d9f54f6670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RoomBounds: []
   RoomNames: []
   ResidentNames: []
   FeatureNames: []

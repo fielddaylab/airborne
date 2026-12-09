@@ -17,6 +17,9 @@ namespace Airborne.Schedule {
         [Space]
         public GuiButton PauseButton;
         public GuiButton PlayButton;
+        public GameObject ScrubbingUI;
+        
+        [Space]
         public GuiButton FastForwardButton; // only ref'ed for visual updates
         public Color32 FastForwardOffColor;
         public Color32 FastForwardOnColor;
@@ -81,26 +84,49 @@ namespace Airborne.Schedule {
         }
 
         public static void TogglePausePlay(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
-                PlayTime(timelinePanel);
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                if (scrubState.PauseFlags.HasFlag(ScrubTimePauseFlags.Player)) {
+                    PlayTime(timelinePanel);
+                }
+                else {
+                    PauseTime(timelinePanel);
+                }
             }
             else {
-                PauseTime(timelinePanel);
+                Find.State(out TimeState state);
+                if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
+                    PlayTime(timelinePanel);
+                }
+                else {
+                    PauseTime(timelinePanel);
+                }
             }
         }
         
         public static void PauseTime(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            state.PauseFlags |= TimePauseFlags.Player;
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                scrubState.PauseFlags |= ScrubTimePauseFlags.Player;
+            }
+            else {
+                Find.State(out TimeState state);
+                state.PauseFlags |= TimePauseFlags.Player;
+            }
             
             timelinePanel.PauseButton.gameObject.SetActive(false);
             timelinePanel.PlayButton.gameObject.SetActive(true);
         }
         
         public static void PlayTime(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            state.PauseFlags &= ~TimePauseFlags.Player;
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                scrubState.PauseFlags &= ~ScrubTimePauseFlags.Player;
+            }
+            else {
+                Find.State(out TimeState state);
+                state.PauseFlags &= ~TimePauseFlags.Player;
+            }
             
             timelinePanel.PauseButton.gameObject.SetActive(true);
             timelinePanel.PlayButton.gameObject.SetActive(false);
