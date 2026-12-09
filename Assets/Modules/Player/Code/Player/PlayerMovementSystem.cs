@@ -36,7 +36,7 @@ namespace Airborne.Player {
 
             Find.State(out TimeState timeState);
 
-            if (player.Input.IsInputEnabled() && timeState.FlowMode == TimeFlowMode.Playing) {
+            if (PlayerUtility.CanPlayerMove(player, timeState)) {
                 Vector2 move = input.NavAnalogNormalized;
 
                 if (move.sqrMagnitude > 0) {

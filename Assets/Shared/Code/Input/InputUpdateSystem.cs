@@ -61,7 +61,7 @@ namespace Airborne {
                 actionKeys |= ActionKeys.Interact;
             }
             if (Game.Input.IsKeyDown(KeyCode.Z)) {
-                actionKeys |= ActionKeys.AlternateInteract;
+                actionKeys |= ActionKeys.SecondaryInteract;
             }
             if (Game.Input.IsKeyDown(KeyCode.Space)) {
                 actionKeys |= ActionKeys.PauseTime;

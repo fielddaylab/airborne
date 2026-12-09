@@ -1,15 +1,28 @@
 using System;
+using System.Collections;
+using Airborne.Schedule;
 using BeauUtil;
 using FieldDay.Scripting;
+using Leaf.Runtime;
+using UnityEngine;
 
 namespace Airborne.Player {
     public sealed class Interactable : ScriptActorComponent {
-        public InteractableCallback CustomCallback;
-        public InteractablePredicate CustomPredicate;
+        public InteractVerb PrimaryAction;
+        public InteractVerb SecondaryAction;
 
-        public bool HasInteractions = true;
+        public InteractableActionQuery ActionQuery;
+        public InteractableInteractDelegate PreInteract;
+        public InteractableInteractDelegate PostInteract;
+
+        [NonSerialized] public Component ContextComponent;
     }
 
-    public delegate void InteractableCallback(Interactable interactable, InteractRequest request);
-    public delegate bool InteractablePredicate(Interactable interactable, ScriptActor source);
+    public struct PotentialInteraction {
+        public InteractVerb Verb;
+        public StringHash32 Context;
+    }
+
+    public delegate void InteractableInteractDelegate(Interactable interactable, InteractVerb verb, StringHash32 context);
+    public delegate void InteractableActionQuery(Interactable interactable, TimePhase phase);
 }

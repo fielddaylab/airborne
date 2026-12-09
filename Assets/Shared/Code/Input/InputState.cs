@@ -29,7 +29,7 @@ namespace Airborne {
 
         Menu = 0x1,
         Interact = 0x2,
-        AlternateInteract = 0x4,
+        SecondaryInteract = 0x4,
         Select = 0x8,
         Back = 0x10,
         PauseTime = 0x20,
