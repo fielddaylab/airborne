@@ -1,8 +1,10 @@
 using System;
+using Airborne.Player;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.Systems;
+using UnityEngine;
 
 namespace Airborne.Schedule {
     public sealed class TimeFlowSystem : SystemComponent {
@@ -12,18 +14,25 @@ namespace Airborne.Schedule {
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
             );
+
             ecs.Register(&UpdateFlowState,
                 new SysUpdate(GameLoopPhase.Update, 199),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
             );
-
+            
             ecs.Register(&AdvanceTime,
                 new SysUpdate(GameLoopPhase.Update, 200),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
                     .ReadShared<TimeScheduler>()
-                );
+            );
+
+			ecs.Register(&UpdatePlayerTimeControls,
+                new SysUpdate(GameLoopPhase.Update, 16),
+                new SysPermissions()
+                    .ReadShared<InputState>()
+            );
         }
 
         static private void AdvanceTime(float dt) {
@@ -109,6 +118,57 @@ namespace Airborne.Schedule {
             }
             
             state.FlowMode = mode;
+        }
+
+        static private void UpdatePlayerTimeControls(float dt) {
+            Find.State(out InputState input);
+
+            var panel = Find.Panel<TimelinePanel>();
+            if (!panel) {
+                return;
+            } 
+
+            // pause/play:
+            // todo: we probably want some sort of PlayerUtility.CanPlayerPause() at a later point
+            if (input.ActionKeys.ConsumePress(ActionKeys.PauseTime)) {
+                TimelineUtility.TogglePausePlay(panel);
+            }
+
+            // fast forward:
+            FastForwardHoldSource currentSources = FastForwardHoldSource.None;
+            if (input.ActionKeys.IsDown(ActionKeys.FastForwardTime)) {
+                currentSources |= FastForwardHoldSource.Key;
+            }
+            if (panel.FastForwardButton.IsPressed()) {
+                currentSources |= FastForwardHoldSource.Mouse;
+            }
+
+            if (input.FastForwardHoldSource != FastForwardHoldSource.None) {
+                if (!input.FastForwardHolding) {
+                    if (currentSources != input.FastForwardHoldSource) {
+                        // toggle here
+                        TimelineUtility.ToggleFastForward(panel, TimeFFMode.Toggle);
+                    }
+                    else {
+                        // test holding
+                        input.FastForwardHoldTime += dt;
+                        if (input.FastForwardHoldTime >= TimeState.Config.FastForwardStartHoldThreshold) {
+                            input.FastForwardHolding = true;
+                            TimelineUtility.ToggleFastForward(panel, TimeFFMode.Hold);
+                        }
+                    }
+                }
+                else {  // try to end hold
+                    if (currentSources == FastForwardHoldSource.None) {
+                        input.FastForwardHolding = false;
+                        input.FastForwardHoldTime = 0F;
+                        TimelineUtility.ToggleFastForward(panel, TimeFFMode.Hold);
+                    }
+                }
+            }
+            // else wait for next frame
+            
+            input.FastForwardHoldSource = currentSources;
         }
     }
 }
