@@ -39,45 +39,45 @@ namespace Airborne
                 }
             }
 
-            Find.State(out Simulator simulator, out BuildingState building, out BuildingManifest manifest, out BuildingScenario scenario);
-            using(PooledStringBuilder psb = PooledStringBuilder.Create()) {
-                int clockHour = TimeUtility.GetClockHour(time, state.CurrentHourIndex);
-                psb.Builder.Append("Current Time: ").AppendNoAlloc(clockHour, 2).Append(":").AppendNoAlloc((int) state.CurrentMinuteAccumulator, 2)
-                    .Append("\n\tPhase: ");
-                switch (state.Phase) {
-                    case TimePhase.Ready:
-                        psb.Builder.Append("READY");
-                        break;
-                    case TimePhase.InLoop:
-                        psb.Builder.Append(state.LoopType == TimeLoopType.Investigation ? "INVESTIGATION" : "MITIGATION");
-                        break;
-                    case TimePhase.Ended:
-                        psb.Builder.Append("ENDED");
-                        break;
-                }
-                if (state.PauseFlags != 0) {
-                    psb.Builder.Append(" (PAUSED)");
-                }
-                psb.Builder.Append("\n\n");
+            //Find.State(out Simulator simulator, out BuildingState building, out BuildingManifest manifest, out BuildingScenario scenario);
+            //using(PooledStringBuilder psb = PooledStringBuilder.Create()) {
+            //    int clockHour = TimeUtility.GetClockHour(time, state.CurrentHourIndex);
+            //    psb.Builder.Append("Current Time: ").AppendNoAlloc(clockHour, 2).Append(":").AppendNoAlloc((int) state.CurrentMinuteAccumulator, 2)
+            //        .Append("\n\tPhase: ");
+            //    switch (state.Phase) {
+            //        case TimePhase.Ready:
+            //            psb.Builder.Append("READY");
+            //            break;
+            //        case TimePhase.InLoop:
+            //            psb.Builder.Append(state.LoopType == TimeLoopType.Investigation ? "INVESTIGATION" : "MITIGATION");
+            //            break;
+            //        case TimePhase.Ended:
+            //            psb.Builder.Append("ENDED");
+            //            break;
+            //    }
+            //    if (state.PauseFlags != 0) {
+            //        psb.Builder.Append(" (PAUSED)");
+            //    }
+            //    psb.Builder.Append("\n\n");
 
-                int roomCount = building.Rooms.Length;
-                int pollutantCount = simulator.PollutantTypeCount;
-                for(int i = 0; i < roomCount; i++) {
-                    psb.Builder.Append("Room ").Append(manifest.RoomNames[i].ToDebugString());
-                    PollutantLevels levels = simulator.RoomConditions.Current[i];
-                    for (int p = 0; p < pollutantCount; p++) {
-                        byte amount = levels[p];
-                        if (amount > 0) {
-                            psb.Builder.Append("\n\t").AppendNoAlloc(amount).Append(" ").Append(scenario.Pollutants[p].ToDebugString());
-                        }
-                    }
-                    psb.Builder.Append("\n");
-                }
+            //    int roomCount = building.Rooms.Length;
+            //    int pollutantCount = simulator.PollutantTypeCount;
+            //    for(int i = 0; i < roomCount; i++) {
+            //        psb.Builder.Append("Room ").Append(manifest.RoomNames[i].ToDebugString());
+            //        PollutantLevels levels = simulator.RoomConditions.Current[i];
+            //        for (int p = 0; p < pollutantCount; p++) {
+            //            byte amount = levels[p];
+            //            if (amount > 0) {
+            //                psb.Builder.Append("\n\t").AppendNoAlloc(amount).Append(" ").Append(scenario.Pollutants[p].ToDebugString());
+            //            }
+            //        }
+            //        psb.Builder.Append("\n");
+            //    }
 
-                psb.Builder.TrimEnd(StringUtils.DefaultNewLineChars);
+            //    psb.Builder.TrimEnd(StringUtils.DefaultNewLineChars);
 
-                DebugDraw.AddViewportText(new Vector2(1, 1), new Vector2(-16, -16), psb, Color.yellow, 0, TextAnchor.UpperRight, DebugTextStyle.BackgroundDark);
-            }
+            //    DebugDraw.AddViewportText(new Vector2(1, 1), new Vector2(-16, -16), psb, Color.yellow, 0, TextAnchor.UpperRight, DebugTextStyle.BackgroundDark);
+            //}
         }
     }
 }

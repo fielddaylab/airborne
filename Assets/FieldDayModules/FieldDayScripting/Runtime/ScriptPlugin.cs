@@ -116,6 +116,10 @@ namespace FieldDay.Scripting {
             if ((inNode.Flags & ScriptNodeFlags.Cutscene) != 0) {
                 thread.PushCutscene();
             }
+
+            if ((inNode.Flags & ScriptNodeFlags.Instant) != 0) {
+                thread.StartSkipping();
+            }
         }
 
         public void OnNodeExit(ScriptNode inNode, LeafThreadState<ScriptNode> inThreadState) {

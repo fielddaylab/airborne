@@ -30,6 +30,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 103164519937464504}
+  - {fileID: 6706220100827630787}
   m_Father: {fileID: 7352358614574632827}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2935996695621928581
@@ -260,6 +261,7 @@ GameObject:
   - component: {fileID: 7600116988314981101}
   - component: {fileID: 3571617602972805612}
   - component: {fileID: 1436348848045965434}
+  - component: {fileID: 4804885516216542454}
   m_Layer: 11
   m_Name: Player
   m_TagString: Untagged
@@ -392,6 +394,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Root: {fileID: 7206412357305392238}
   IsStatic: 0
+--- !u!114 &4804885516216542454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783532501621584893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77497b83507018f43b785e572aa99a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Anchor: {fileID: 6706220100827630787}
+--- !u!1 &5806689658155303742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6706220100827630787}
+  m_Layer: 11
+  m_Name: SpeechRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6706220100827630787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5806689658155303742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.36, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5000853275301360619}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4783257467459535379
 PrefabInstance:
   m_ObjectHideFlags: 0
