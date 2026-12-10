@@ -17,9 +17,16 @@ namespace Airborne.Schedule {
         [Space]
         public GuiButton PauseButton;
         public GuiButton PlayButton;
+        
+        [Space]
         public GuiButton FastForwardButton; // only ref'ed for visual updates
         public Color32 FastForwardOffColor;
         public Color32 FastForwardOnColor;
+        
+        [Space]
+        public GameObject ScrubbingUI;
+        public GuiButton ScrubHandle;
+        [NonSerialized] public bool ScrubGrabbed = false;
         
         [NonSerialized] public int HourCount;
         [NonSerialized] public int LastKnownHour = -1;
@@ -39,6 +46,9 @@ namespace Airborne.Schedule {
         public IEnumerator<WorkSlicer.Result?> Preload() {
             PauseButton.OnClick.AddListener(PauseTimeListener);
             PlayButton.OnClick.AddListener(PlayTimeListener);
+            
+            ScrubHandle.OnPress.AddListener(OnScrubHandleDown);
+            ScrubHandle.OnRelease.AddListener(OnScrubHandleUp);
             return null;
         }
         
@@ -53,6 +63,14 @@ namespace Airborne.Schedule {
 
         private void PlayTimeListener() {
             TimelineUtility.PlayTime(this);
+        }
+        
+        private void OnScrubHandleDown() {
+            ScrubGrabbed = true;
+        }
+        
+        private void OnScrubHandleUp() {
+            ScrubGrabbed = false;
         }
     }
     
@@ -79,28 +97,66 @@ namespace Airborne.Schedule {
             
             timelinePanel.LastKnownHour = hourIndex;
         }
+        
+        public static void GetTimeFromPercentage(TimelinePanel timelinePanel, float percentage, out int hour, out float minutes) {
+            var percentPerChunk = 1F / (float)timelinePanel.TimelineChunks.Length;
+            hour = 0;
+            for (int _ = 0; _ < timelinePanel.TimelineChunks.Length; _++) {
+                if (percentage > percentPerChunk) {
+                    percentage -= percentPerChunk;
+                    hour++;
+                }
+                else {
+                    break;
+                }
+            }
+            minutes = percentage / percentPerChunk * 60F;
+        }
 
         public static void TogglePausePlay(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
-                PlayTime(timelinePanel);
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                if (scrubState.PauseFlags.HasFlag(ScrubTimePauseFlags.Player)) {
+                    PlayTime(timelinePanel);
+                }
+                else {
+                    PauseTime(timelinePanel);
+                }
             }
             else {
-                PauseTime(timelinePanel);
+                Find.State(out TimeState state);
+                if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
+                    PlayTime(timelinePanel);
+                }
+                else {
+                    PauseTime(timelinePanel);
+                }
             }
         }
         
         public static void PauseTime(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            state.PauseFlags |= TimePauseFlags.Player;
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                scrubState.PauseFlags |= ScrubTimePauseFlags.Player;
+            }
+            else {
+                Find.State(out TimeState state);
+                state.PauseFlags |= TimePauseFlags.Player;
+            }
             
             timelinePanel.PauseButton.gameObject.SetActive(false);
             timelinePanel.PlayButton.gameObject.SetActive(true);
         }
         
         public static void PlayTime(TimelinePanel timelinePanel) {
-            Find.State(out TimeState state);
-            state.PauseFlags &= ~TimePauseFlags.Player;
+            Find.State(out ScrubbableTimeState scrubState);
+            if (scrubState.Scrubbing) {
+                scrubState.PauseFlags &= ~ScrubTimePauseFlags.Player;
+            }
+            else {
+                Find.State(out TimeState state);
+                state.PauseFlags &= ~TimePauseFlags.Player;
+            }
             
             timelinePanel.PauseButton.gameObject.SetActive(true);
             timelinePanel.PlayButton.gameObject.SetActive(false);
