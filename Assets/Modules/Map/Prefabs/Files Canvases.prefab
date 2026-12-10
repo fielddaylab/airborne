@@ -169,6 +169,8 @@ MonoBehaviour:
   StairsUpClosed: {fileID: 21300000, guid: c5d49b04451c168489b454ab059a635b, type: 3}
   VentOpen: {fileID: 21300000, guid: 4e9b86b086a535043ad60ddaae113a13, type: 3}
   VentClosed: {fileID: 21300000, guid: 604045756e536bf49b3ef936c35cc079, type: 3}
+  PassageBGOpen: {fileID: 21300000, guid: 4bf491a986120db4ea6b6cb26015c3ec, type: 3}
+  PassageBGClosed: {fileID: 21300000, guid: acaacf918e2c8be44b35817f67e25e14, type: 3}
   RoomUnknown: {fileID: 21300000, guid: b8b65ed5a8fecd04abd1b0c1fce83542, type: 3}
   COColor: {r: 0.9803922, g: 0.39607847, b: 0.39607847, a: 1}
   O3Color: {r: 0.4666667, g: 0.7254902, b: 0.26666668, a: 1}

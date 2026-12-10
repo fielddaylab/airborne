@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Pollutants;
+using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.SharedState;
@@ -25,6 +26,7 @@ namespace Airborne
 
             // TODO: populate objects from pools using building manifest and construct a lookup to map ids to visual instances
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
+            // also include keys to the baked interactables like passageways
         }
     }
 
@@ -33,9 +35,10 @@ namespace Airborne
         public static void RefreshRoomVisuals(MapVisualsState visualsState, int roomIndex)
         {
             // TODO: 
+            // show hidden overlay if not discovered yet
         }
 
-        public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId)
+        public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
         {
             // TODO: 
             var interactable = visualsState.ObjectLookup[residentId];
@@ -44,7 +47,7 @@ namespace Airborne
             // update resident symptoms
         }
 
-        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId)
+        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled)
         {
             // TODO: 
             var interactable = visualsState.ObjectLookup[featureId];
@@ -52,15 +55,46 @@ namespace Airborne
             // update features on/off
         }
 
-        public static void RefreshPassageVisuals(MapVisualsState visualsState, StringHash32 passageId)
+        public static void RefreshPassageVisuals(MapVisualsState visualsState, StringHash32 passageId, bool isOpen)
         {
-            // TODO: 
             var interactable = visualsState.ObjectLookup[passageId];
 
             // update passage open/closed
+            var passage = interactable.GetComponent<MapPassage>();
+            if (passage == null) {
+                Debug.LogError("[MapVisualsUtility] Expected MapPassage component on a passage interactable, but none exists!");
+                return;
+            }
+
+            var visualsLookup = Find.State<MapVisualsLookup>();
+
+            Sprite sprite = null;
+            switch (passage.PassageType)
+            {
+                case PassageType.Window:
+                    sprite = isOpen ? visualsLookup.WindowOpen : visualsLookup.WindowClosed;
+                    break;
+                case PassageType.Door:
+                    sprite = isOpen ? visualsLookup.DoorOpen : visualsLookup.DoorClosed;
+                    break;
+                case PassageType.StairsDown:
+                    sprite = isOpen ? visualsLookup.StairsDownOpen : visualsLookup.StairsDownClosed;
+                    break;
+                case PassageType.StairsUp:
+                    sprite = isOpen ? visualsLookup.StairsUpOpen : visualsLookup.StairsUpClosed;
+                    break;
+                case PassageType.Vent:
+                    sprite = isOpen ? visualsLookup.VentOpen : visualsLookup.VentClosed;
+                    break;
+                default:
+                    break;
+            }
+
+            interactable.PrimaryImage.sprite = sprite;
+            passage.BG.sprite = isOpen ? visualsLookup.PassageBGOpen : visualsLookup.PassageBGClosed;
         }
 
-        public static void RefreshMeterVisuals(MapVisualsState visualsState, StringHash32 meterId)
+        public static void RefreshMeterVisuals(MapVisualsState visualsState, StringHash32 meterId, int pollutantIndex, int pollutantLevel)
         {
             // TODO: 
             var interactable = visualsState.ObjectLookup[meterId];
@@ -72,7 +106,7 @@ namespace Airborne
         }
 
 
-        public static void RefreshPollutantVisuals(MapVisualsState visualsState, int pollutantIndex)
+        public static void RefreshPollutantVisuals(MapVisualsState visualsState, int pollutantIndex, int pollutantLevel)
         {
             // TODO: 
             // update pollutant dispersion

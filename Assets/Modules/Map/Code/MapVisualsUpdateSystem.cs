@@ -6,6 +6,7 @@ using BeauUtil;
 using FieldDay;
 using FieldDay.Debugging;
 using FieldDay.Systems;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,6 +27,7 @@ namespace Airborne
                     .ReadShared<BuildingManifest>()
                     .ReadShared<ActorScheduler>()
                     .ReadShared<InventoryState>()
+                    .ReadShared<TimeState>()
             );
         }
 
@@ -36,6 +38,7 @@ namespace Airborne
             Find.State(out BuildingManifest buildingManifest);
             Find.State(out ActorScheduler scheduler);
             Find.State(out InventoryState inventory);
+            Find.State(out TimeState timeState);
 
             if (visualsState.VisualsNeedUpdate)
             {
@@ -52,7 +55,7 @@ namespace Airborne
                 {
                     StringHash32 residentId = BuildingLookup.GetResidentId(buildingManifest, i);
                     ResidentTimeline residentTimeline = scheduler.DefaultResidentTimelines[i]; // TODO: ensure timelines are indexed the same (residents in the same order) as building manifest and buildingState
-                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId);
+                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[timeState.CurrentHourIndex]);
                 }
 
                 // update features
@@ -60,7 +63,10 @@ namespace Airborne
                 {
                     StringHash32 featureId = BuildingLookup.GetFeatureId(buildingManifest, i);
                     FeatureTimeline featureTimeline = scheduler.DefaultFeatureTimelines[i];
-                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId);
+                    bool isEnabled = ((featureTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
+                    FeatureInstance featureInstance = buildingManifest.Features[i];
+                    // TODO: get data to look up icon set
+                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled);
                 }
 
                 // update passages
@@ -68,23 +74,35 @@ namespace Airborne
                 {
                     StringHash32 passageId = BuildingLookup.GetPassageId(buildingManifest, i);
                     PassageTimeline passageTimeline = scheduler.DefaultPassageTimelines[i];
+                    PassageInstance passageInstance = buildingManifest.Passages[i];
+                    bool isOpen = ((passageTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
 
-                    // TODO: split into source and target for vents
-                    MapVisualsUtility.RefreshPassageVisuals(visualsState, passageId);
+                    if (passageInstance.IsBidirectional)
+                    {
+                        MapVisualsUtility.RefreshPassageVisuals(visualsState, passageId, isOpen);
+                    }
+                    else
+                    {
+                        // split into source and target (each uses a separate visual)
+                        StringHash32 srcId, targetId;
+                        MapPassageUtility.SplitPassageIntoUniqueIds(buildingManifest, i, out srcId, out targetId);
+                        MapVisualsUtility.RefreshPassageVisuals(visualsState, srcId, isOpen);
+                        MapVisualsUtility.RefreshPassageVisuals(visualsState, targetId, isOpen);
+                    }
                 }
 
                 // update meters and pollutants
                 for (int i = 0; i < inventory.Rooms.Length; i++)
                 {
                     RecordedRoomLevels roomLevels = inventory.Rooms[i].RoomLevels;
+                    var currRoomLevel = roomLevels[timeState.CurrentHourIndex];
 
                     StringHash32 meterId;
                     for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
                     {
                         meterId = "R" + i + "-P" + p; // R = room, P = pollutant
-                        MapVisualsUtility.RefreshMeterVisuals(visualsState, meterId);
-                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, p);
-
+                        MapVisualsUtility.RefreshMeterVisuals(visualsState, meterId, p, currRoomLevel[p]);
+                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, p, currRoomLevel[p]);
                     }
                 }
 

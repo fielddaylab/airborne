@@ -161,6 +161,9 @@ GameObject:
   - component: {fileID: 4653557713713770292}
   - component: {fileID: 5151149235736037122}
   - component: {fileID: 1603857004679034675}
+  - component: {fileID: 6357634342892532301}
+  - component: {fileID: 5976660532564218099}
+  - component: {fileID: 8133652910761686193}
   m_Layer: 5
   m_Name: Passage Group
   m_TagString: Untagged
@@ -212,3 +215,65 @@ MonoBehaviour:
   PassageIndex: 0
   BG: {fileID: 8741945089213843863}
   Icon: {fileID: 4961400734768157672}
+--- !u!114 &6357634342892532301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8208751931560915444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19142c90d8b4d5a4eb0e3b6d12bcc78d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rect: {fileID: 4653557713713770292}
+  PrimaryImage: {fileID: 4961400734768157672}
+  SecondaryImage: {fileID: 0}
+  CanInitiateDrag: 1
+--- !u!114 &5976660532564218099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8208751931560915444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906fb8621338e4a4aad55f85580e6292, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Id:
+    m_Source: 
+    m_HashValue: 0
+  m_Class:
+    m_Source: 
+    m_HashValue: 0
+  m_Group:
+    m_Source: 
+    m_HashValue: 0
+  m_Cursor: {fileID: 8133652910761686193}
+  m_PrimaryGraphic: {fileID: 8741945089213843863}
+  m_Style: {fileID: 0}
+  m_Behavior: 0
+  m_DefaultToggleValue: 0
+--- !u!114 &8133652910761686193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8208751931560915444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a59a59fc4e9a014c8fbb22f00e5eeff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AlwaysFireClickEvents: 0
+  AcceptedMouseButtons: 1
+  CursorType:
+    m_HashValue: 0
+  Flags: 0
+  TooltipHeader: 
+  Tooltip: 
+  TooltipFooter: 

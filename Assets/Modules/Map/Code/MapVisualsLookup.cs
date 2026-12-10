@@ -20,6 +20,9 @@ namespace Airborne
         public Sprite VentOpen;
         public Sprite VentClosed;
 
+        public Sprite PassageBGOpen;
+        public Sprite PassageBGClosed;
+
         public Sprite RoomUnknown;
 
         public Color COColor;
