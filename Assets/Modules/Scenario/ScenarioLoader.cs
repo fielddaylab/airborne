@@ -20,12 +20,13 @@ namespace Airborne.Scenario {
         protected override IEnumerator<WorkSlicer.Result?> OnScenePreload() {
             Find.State(out BuildingScenario scenario, out InventoryState inv, out SimulationCache cache, out BuildingState buildingState);
             Find.State(out TimeScheduler time, out ActorScheduler actors, out BuildingManifest manifest, out Simulator sim);
+            Find.State(out ResidentDialogueCache dialogueCache);
 
             BuildingManifestCounts counts = BuildingLookup.CountObjects(manifest);
 
             // initialize buffers
             Log.Msg("[BuildingLoader] Allocating buffers...");
-            ScenarioUtility.AllocateBuffers(scenario, time, actors, sim, cache, inv, buildingState, counts);
+            ScenarioUtility.AllocateBuffers(scenario, time, actors, sim, cache, inv, buildingState, dialogueCache, counts);
             yield return null;
 
             // build static graph

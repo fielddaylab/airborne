@@ -57,11 +57,11 @@ namespace FieldDay.Scripting {
 
         public LeafThreadState<ScriptNode> Fork(LeafThreadState<ScriptNode> inParentThreadState, ScriptNode inForkNode) {
             ScriptThread thread = (ScriptThread) inParentThreadState;
-            var handle = Run(inForkNode, thread.Target(), thread.Actor, thread.Locals, null, true);
+            var handle = Run(inForkNode, thread.Target(), thread.Actor, thread.Locals, null, default);
             return handle.GetThread<ScriptThread>();
         }
 
-        public LeafThreadHandle Run(ScriptNode node, StringHash32 targetId, ILeafActor actor, VariantTable localVars, string name, bool tickImmediately) {
+        public LeafThreadHandle Run(ScriptNode node, StringHash32 targetId, ILeafActor actor, VariantTable localVars, string name, ScriptThreadRunOptions runOptions) {
             if (node == null) {
                 return default(LeafThreadHandle);
             }
@@ -95,7 +95,7 @@ namespace FieldDay.Scripting {
 
             Log.Msg("[ScriptPlugin] Thread '{0}' spawned", node.FullName);
 
-            if (tickImmediately) {
+            if ((runOptions & ScriptThreadRunOptions.SuppressImmediateTick) == 0) {
                 threadState.ForceTick();
             }
 
@@ -118,6 +118,7 @@ namespace FieldDay.Scripting {
             }
 
             if ((inNode.Flags & ScriptNodeFlags.Instant) != 0) {
+                thread.StopPrintingText();
                 thread.StartSkipping();
             }
         }
@@ -211,6 +212,13 @@ namespace FieldDay.Scripting {
             }
 
             ScriptThread thread = (ScriptThread) inThreadState;
+            if (!thread.ShouldPrintText()) {
+                if (thread.ShouldForwardText()) {
+                    ForwardLine(thread, inLine);
+                }
+                return null;
+            }
+
             if (thread.IsSkipping()) {
                 if (LeafRuntime.PredictChoice(thread)) {
                     StopSkippingCutscene(thread.GetHandle());
@@ -223,10 +231,17 @@ namespace FieldDay.Scripting {
             return ExecuteLine(thread, inLine);
         }
 
+        private void ForwardLine(ScriptThread thread, LeafLineInfo line) {
+            TagString str = thread.TagString;
+            ScriptUtility.ParseTag(ref str, line.Text, thread);
+            thread.ExecuteForwardText(str, line);
+        }
+
         private void SkipLine(ScriptThread thread, LeafLineInfo line) {
             TagString str = thread.TagString;
             ScriptUtility.ParseTag(ref str, line.Text, thread);
             m_RuntimeState.OnTaggedLineProcessed.Invoke(thread, str);
+            thread.ExecuteForwardText(str, line);
 
             TagStringEventHandler evtHandler = m_RuntimeState.TagEventHandler;
             for(int i = 0; i < str.NodeCount; i++) {
@@ -247,6 +262,7 @@ namespace FieldDay.Scripting {
             TagString tagStr = thread.TagString;
             ScriptUtility.ParseTag(ref tagStr, line.Text, thread);
             m_RuntimeState.OnTaggedLineProcessed.Invoke(thread, tagStr);
+            thread.ExecuteForwardText(tagStr, line);
 
             DialogueCharacterState charState = thread.GetCharacterState();
 
@@ -475,6 +491,8 @@ namespace FieldDay.Scripting {
         }
 
         private IEnumerator ExecuteChoice(ScriptThread thread, LeafChoice choice) {
+            Assert.True(thread.ShouldPrintText(), "Choices are incompatible with non-printing threads");
+
             IDialogueChoicePresenter choicePresenter = thread.GetChoicePresenter();
             if (choicePresenter == null) {
                 thread.TakeOwnership(ScriptUtility.GetDialogueChoicePresenter(StringHash32.Null));

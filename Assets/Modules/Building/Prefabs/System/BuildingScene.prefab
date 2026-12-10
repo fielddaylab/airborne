@@ -98,6 +98,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8928960412866767726}
+    - targetCorrespondingSourceObject: {fileID: 7429747425856537569, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7582478746960775282}
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3560364479516232536}
@@ -110,9 +113,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1894239415098919486}
-    - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5181965763800626192}
     - targetCorrespondingSourceObject: {fileID: 7676349671097977976, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8445511762617711784}
@@ -183,18 +183,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: edf5f8b03462408479d07060b16ff787, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &5181965763800626192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1359462241117834859}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0a45f2b07a443b9a0c9d4e3f9553d14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &8445511762617711784
@@ -334,7 +322,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e5222b4e7a34a1e972ccec84ea2ad50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ActiveRoomIndex: 0
 --- !u!114 &3075589678403869104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,6 +346,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb31bf0f0e8427b9abc692fcf0360d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7582478746960775282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252322103503389170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41b3e3b23171b6947a556bc95034e9c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4660783730879248140 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4104035958165599519, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
@@ -376,6 +375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184f4e0c44c158f4991517d9f54f6670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RoomBounds: []
   RoomNames: []
   ResidentNames: []
   FeatureNames: []

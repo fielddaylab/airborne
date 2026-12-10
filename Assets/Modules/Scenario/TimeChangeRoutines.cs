@@ -2,17 +2,18 @@
 #define SIM_VALIDATE_DETERMINISM
 #endif // UNITY_EDITOR || DEVELOPMENT || DEVELOPMENT_BUILD
 
-using System.Collections;
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
 using Airborne.Schedule;
+using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Collections;
 using FieldDay.Scripting;
 using FieldDay.Systems;
 using Leaf.Runtime;
+using System.Collections;
 
 namespace Airborne.Scenario {
     static public class TimeChangeRoutines {
@@ -29,7 +30,7 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return null;
 
-            yield return PreloadHour(timeState);
+            yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
@@ -48,7 +49,7 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return 0.5f;
 
-            yield return PreloadHour(timeState);
+            yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
             yield return null;
 
@@ -75,6 +76,8 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return null;
 
+            TriggerLoopStart(timeState);
+
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
@@ -83,7 +86,7 @@ namespace Airborne.Scenario {
 
         #region Small Operations
 
-        static private IEnumerator PreloadHour(TimeState timeState) {
+        static private IEnumerator PreloadHour(TimeState timeState, BuildingState building) {
             using (var t = TempVarTable.Alloc()) {
                 t.Set("hourIndex", timeState.CurrentHourIndex);
                 t.Set("loopType", timeState.LoopType == TimeLoopType.Investigation ? "Investigation" : "Mitigation");
@@ -97,6 +100,8 @@ namespace Airborne.Scenario {
             while (Game.Files.AnyHighPriorityRequestsLoading()) {
                 yield return null;
             }
+
+            ScenarioUtility.ExecuteResidentScripts(building);
         }
 
         static private void TriggerHourStart(TimeState timeState) {

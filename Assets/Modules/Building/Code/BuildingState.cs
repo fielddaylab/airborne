@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
@@ -15,6 +16,7 @@ namespace Airborne.Building {
 
         [NonSerialized] public RuntimeRoomState[] Rooms;
         [NonSerialized] public RuntimeResidentState[] Residents;
+        [NonSerialized] public RuntimeResidentDialogState[] ResidentDialogues;
         [NonSerialized] public RuntimeItemState[] Items;
         [NonSerialized] public RuntimeMeterState[] Meters;
 
@@ -53,6 +55,11 @@ namespace Airborne.Building {
         public StringHash32 ScriptNode;
     }
 
+    public struct RuntimeResidentDialogState {
+        public StringBuilder AmbientText;
+        public byte PollutantMask;
+    }
+
     public struct RuntimeItemState {
         public byte RoomIndex;
         public byte PostIndex;
@@ -73,8 +80,13 @@ namespace Airborne.Building {
 
             buildingState.Rooms = new RuntimeRoomState[objectCounts.RoomCount];
             buildingState.Residents = new RuntimeResidentState[objectCounts.ResidentCount];
+            buildingState.ResidentDialogues = new RuntimeResidentDialogState[objectCounts.ResidentCount];
             buildingState.Items = new RuntimeItemState[objectCounts.ItemCount];
             buildingState.Meters = new RuntimeMeterState[meterCount];
+
+            for(int i = 0; i < objectCounts.ResidentCount; i++) {
+                buildingState.ResidentDialogues[i].AmbientText = new StringBuilder(ResidentDialogueUtility.MaxDialogueTextLength);
+            }
         }
 
         #endregion // Initialization

@@ -1,23 +1,28 @@
 #basePath	TestBuilding
 
+#macro  AmbientNode() \
+@exposed \
+@instant
+
+#macro  ActionList(actorName) \
+:: ListActions.$actorName \
+@function   ListActions \
+@who    $actorName \
+@instant
+
 :: InitializeSchedules
 @function   LoadSchedules
 
-$call DefineHourRange(8, 16) // 8am-4pm
+$call DefineHourRange(10, 18) // 10am-6pm
 
-$call SetInitialPollutant("TestRoom", "VOCs", 2)
-$call SetInitialPollutant("FlippedRoom", "NitrogenOxide", 1)
-$call SetInitialPollutant("WeirdRoom", "CarbonMonoxide", 4)
+$call ScheduleFeatureChange(10, "EmittingFeature", true)
 
-$call ScheduleFeatureChange(8, "EmittingFeature", true)
+$call ScheduleResidentLocation(10, "Grandma", "TestRoom", "Post0")
+$call CopyResidentScheduleRange(10, 14, "Grandma")
+$call ScheduleResidentScript(11, "Grandma", TestBuilding.Ambient.Grandma.Hour11)
+$call ScheduleResidentLocation(10, "Grandma", "WeirdRoom", "Post0")
 
-$call ScheduleResidentLocation(8, "Grandma", "TestRoom", "Post0")
-$call CopyResidentScheduleRange(8, 14, "Grandma")
-$call ScheduleResidentLocation(12, "Grandma", "WeirdRoom", "Post0")
-
-:: LampActions
-@function ListActions
-@who	Dresser
+#ActionList(Lamp)
 $call SetPrimaryAction("Look")
 
 :: LampInteract
@@ -26,17 +31,23 @@ $call SetPrimaryAction("Look")
 {@Player}	Hmmmm, empty...
 			Why would it be empty?
 
-:: GrandmaActions
-@function	ListActions
-@who	Grandma
+// region Grandma
+
+#ActionList(Grandma)
 $call SetPrimaryAction("Talk")
 
 :: GrandmaTalk
 @trigger	OnTalk
 @who	Grandma
 {@Player}	Hiya grandma...
-{@Grandma}	Oh hi there NoName!
+{@Grandma}	Oh hi there Airin!
 			It's a nice cold day out isn't it?
 {@Player}	...it sure is...
 {@Grandma}	Are you okay?
 {@Player}	Yes I'm fine.
+
+:: Ambient.Grandma.Hour11
+#AmbientNode()
+Time to make my famous roast!
+
+// endregion Grandma

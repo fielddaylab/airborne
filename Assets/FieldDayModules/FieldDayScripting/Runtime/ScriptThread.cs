@@ -7,6 +7,7 @@ using FieldDay.Vox;
 using BeauUtil.Debugger;
 using FieldDay.Audio;
 using BeauRoutine;
+using BeauUtil.Tags;
 
 namespace FieldDay.Scripting {
     /// <summary>
@@ -32,6 +33,8 @@ namespace FieldDay.Scripting {
         private readonly RingBuffer<IScriptThreadOwned> m_OwnedResources;
 
         private DialogueCharacterState m_LastKnownCharacter;
+
+        private ScriptForwardTextDelegate m_TextForward;
 
         public ScriptThread(IPool<ScriptThread> pool, ScriptPlugin inPlugin) : base(inPlugin) {
             m_Pool = pool;
@@ -379,6 +382,39 @@ namespace FieldDay.Scripting {
 
         #endregion // Resources
 
+        #region Forwarding
+
+        internal bool ShouldForwardText() {
+            return m_TextForward != null;
+        }
+
+        internal void StopPrintingText() {
+            m_Flags |= ScriptThreadFlags.DoNotPrint;
+        }
+
+        internal bool ShouldPrintText() {
+            return (m_Flags & ScriptThreadFlags.DoNotPrint) == 0;
+        }
+
+        internal void ExecuteForwardText(TagString text, LeafLineInfo lineInfo) {
+            if (m_TextForward != null) {
+                m_TextForward(this, text, lineInfo);
+            }
+        }
+
+        /// <summary>
+        /// Forwards text to the given delegate. If set to exclusive, no other text events will be processed.
+        /// </summary>
+        public void ForwardTextTo(ScriptForwardTextDelegate forwardDelegate, bool isExclusive) {
+            Assert.NotNull(forwardDelegate);
+            m_TextForward = forwardDelegate;
+            if (isExclusive) {
+                m_Flags |= ScriptThreadFlags.DoNotPrint;
+            }
+        }
+
+        #endregion // Forwarding
+
         protected override void Reset() {
             ScriptThreadOwnershipClearReason releaseReason = !HasNodes() ? ScriptThreadOwnershipClearReason.Completed : ScriptThreadOwnershipClearReason.Cancelled;
 
@@ -402,6 +438,8 @@ namespace FieldDay.Scripting {
             m_CurrentPrinter = null;
             m_CurrentChoicePresenter = null;
 
+            m_TextForward = default;
+
             Log.Msg("[ScriptThread] Thread '{0}' killed", m_OriginalNodeId.ToDebugString());
 
             base.Reset();
@@ -418,6 +456,8 @@ namespace FieldDay.Scripting {
         }
     }
 
+    public delegate void ScriptForwardTextDelegate(ScriptThread thread, TagString text, LeafLineInfo lineInfo);
+
     [Flags]
     internal enum ScriptThreadFlags {
         None = 0,
@@ -427,6 +467,7 @@ namespace FieldDay.Scripting {
         IsFunction = 0x04,
         IsTrigger = 0x08,
         SkipSingle = 0x10,
-        Choosing = 0x20
+        Choosing = 0x20,
+        DoNotPrint = 0x40
     }
 }

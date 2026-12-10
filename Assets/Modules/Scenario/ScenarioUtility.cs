@@ -14,12 +14,13 @@ namespace Airborne.Scenario {
     static public partial class ScenarioUtility {
         #region Initialization
 
-        static public void AllocateBuffers(BuildingScenario scenario, TimeScheduler timeScheduler, ActorScheduler actorScheduler, Simulator simulator, SimulationCache cache, InventoryState inv, BuildingState buildingState, BuildingManifestCounts objectCounts) {
+        static public void AllocateBuffers(BuildingScenario scenario, TimeScheduler timeScheduler, ActorScheduler actorScheduler, Simulator simulator, SimulationCache cache, InventoryState inv, BuildingState buildingState, ResidentDialogueCache dialogueCache, BuildingManifestCounts objectCounts) {
             BuildingUtility.AllocateStateBuffers(buildingState, objectCounts, scenario.MaxMeters);
             ScheduleUtility.AllocateTimelineBuffers(actorScheduler, objectCounts.ResidentCount, objectCounts.FeatureCount, objectCounts.PassageCount);
             SimulatorUtility.AllocatePollutantBuffers(simulator, objectCounts.RoomCount, objectCounts.FeatureCount, scenario.Pollutants.Length);
             SimulatorUtility.AllocateCache(cache, objectCounts.RoomCount);
             InventoryUtility.AllocateBuffers(inv, objectCounts);
+            ResidentDialogueUtility.AllocateBuffers(dialogueCache, objectCounts.ResidentCount);
         }
 
         /// <summary>
@@ -120,6 +121,14 @@ namespace Airborne.Scenario {
                         BuildingUtility.QueueResidentUpdate(state, i);
                     }
                 }
+            }
+        }
+
+        static public void ExecuteResidentScripts(BuildingState building) {
+            Assert.NotNullOrDestroyed(building);
+
+            for (int i = 0, len = building.Residents.Length; i < len; i++) {
+                ResidentDialogueUtility.PopulateAmbientDialogue(building.Residents[i], ref building.ResidentDialogues[i]);
             }
         }
 
@@ -249,12 +258,14 @@ namespace Airborne.Scenario {
             using (Profiling.Time("generating simulation cache")) {
                 Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
                 Find.State(out ActorScheduler scheduler, out TimeScheduler time, out BuildingScenario scenario, out InventoryState inv);
-                Find.State(out TimeState timeState);
+                Find.State(out TimeState timeState, out ResidentDialogueCache dialogueCache);
 
                 Log.Msg("[ScenarioUtility] Generating simulation cache...");
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.DataOnly);
+                ScenarioUtility.ExecuteResidentScripts(building);
                 SimulatorUtility.RecordToCache(cache, sim);
+                ResidentDialogueUtility.RecordToCache(dialogueCache, building, 0);
                 yield return null;
 
                 for (int i = 1; i < time.HourCount; i++) {
@@ -262,6 +273,8 @@ namespace Airborne.Scenario {
                     PrepareAndTickSimulation(sim, building);
                     SimulatorUtility.RecordToCache(cache, sim);
                     ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building, ActorScheduleApplyMode.DataOnly);
+                    ScenarioUtility.ExecuteResidentScripts(building);
+                    ResidentDialogueUtility.RecordToCache(dialogueCache, building, i);
                     yield return null;
                 }
 
@@ -269,6 +282,7 @@ namespace Airborne.Scenario {
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ResidentDialogueUtility.UnpackFromCache(dialogueCache, building, 0);
             }
         }
 
