@@ -1,0 +1,206 @@
+using BeauUtil;
+using FieldDay;
+using FieldDay.HID;
+using FieldDay.Systems;
+
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Airborne
+{
+    public class DragIconSystem : SystemComponent
+    {
+        public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs)
+        {
+            ecs.Register(&ProcessWork,
+                new SysUpdate(GameLoopPhase.Update, 0),
+                new SysPermissions()
+                    .ReadWriteShared<DragIconState>()
+                    .ReadShared<Notebook>()
+            );
+        }
+
+        static private void ProcessWork(float deltaTime)
+        {
+            Find.State(out DragIconState dragState);
+            Find.State(out Notebook notebookState);
+
+            if (notebookState.CurrCategoryId == PageCategoryId.Theory)
+            {
+                ProcessTheoryMode(dragState);
+            }
+            else
+            {
+                ProcessDefaultMode(notebookState, dragState);
+            }
+        }
+
+        static private void ProcessDefaultMode(Notebook notebookState, DragIconState dragState)
+        {
+            // click opens relevant page with vertical timeline
+            // on click button
+            if (Game.Input.IsMousePressed(MouseButton.Left))
+            {
+                // check if interactable icon which can be dragged
+                InteractableIcon hitIcon = null;
+                var pointer = new PointerEventData(EventSystem.current);
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
+                for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                {
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                    {
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        if (hitIcon == null) { continue; }
+
+                        // found interactable (does not require draggable)
+                        break;
+                    }
+                }
+
+                if (hitIcon != null)
+                {
+                    // TODO: get info from clicked icon
+                    // -- TEMP -- 
+                    PageCategoryId id = PageCategoryId.None;
+                    StringHash32 specifier = StringHash32.Null;
+                    // -- /TEMP -- 
+
+                    NotebookUtility.OpenPage(notebookState, id, specifier);
+                }
+            }
+        }
+
+        static private void ProcessTheoryMode(DragIconState dragState)
+        {
+            // on click button
+            if (Game.Input.IsMousePressed(MouseButton.Left))
+            {
+                // check if interactable icon which can be dragged
+                InteractableIcon hitIcon = null;
+                var pointer = new PointerEventData(EventSystem.current);
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
+                for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                {
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                    {
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        if (hitIcon == null) { continue; }
+
+                        if (hitIcon.CanInitiateDrag)
+                        {
+                            // found interactable
+                            break;
+                        }
+                    }
+                }
+
+                if (hitIcon != null)
+                {
+                    // release current drag
+                    DragUtility.ReleaseDrag(dragState);
+
+                    // generate a pooled icon
+                    DragUtility.GeneratePooledIcon(dragState, out var newIcon);
+
+                    // start a new drag
+                    DragUtility.RegisterDrag(dragState, newIcon);
+                }
+            }
+
+            // if dragging, move the current icon to mouse position
+            if (dragState.CurrentDrag != null)
+            {
+                bool cursorOnCanvas = Game.Input.IsPointerOverCanvas();
+                bool cursorValid = CursorUtility.IsCursorWithinVirtualViewport() && !cursorOnCanvas;
+
+                // 4. Convert screen point to local point inside the parent RectTransform
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    dragState.ContainerRect,
+                    Input.mousePosition,
+                    Game.Gui.PrimaryCamera,
+                    out Vector2 localPoint))
+                {
+                    dragState.CurrentDrag.Rect.anchoredPosition = localPoint;
+                }
+            }
+
+            // on release
+            if (Game.Input.IsMouseUp(MouseButton.Left) && dragState.CurrentDrag != null)
+            {
+                // check for a slot under the dragged object bounds
+                var pointer = new PointerEventData(EventSystem.current);
+                bool foundSlot = false;
+
+                // cast to center first
+                DragReceiver closestReceiver = null;
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+                for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                {
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                    {
+                        var hitReceiver = dragState.RaycastResults[i].gameObject.GetComponent<DragReceiver>();
+                        if (hitReceiver == null) { continue; }
+
+                        // found slot
+                        foundSlot = true;
+                        closestReceiver = hitReceiver;
+                        break;
+                    }
+                }
+
+                // cast to corners if not found yet and pick closest
+                float closestDist = Mathf.Infinity;
+                if (!foundSlot)
+                {
+                    Vector3[] corners = new Vector3[4];
+                    dragState.CurrentDrag.Rect.GetWorldCorners(corners);
+                    for (int c = 0; c < corners.Length; c++)
+                    {
+                        pointer.position = corners[c];
+                        EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
+                        for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                        {
+                            var hitObject = dragState.RaycastResults[i].gameObject;
+                            if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                            {
+                                var hitReceiver = dragState.RaycastResults[i].gameObject.GetComponent<DragReceiver>();
+                                if (hitReceiver == null) { continue; }
+
+                                float distFromCenter = Vector2.Distance(hitReceiver.Rect.position, Input.mousePosition);
+                                if (distFromCenter < closestDist)
+                                {
+                                    // found slot
+                                    foundSlot = true;
+                                    closestReceiver = hitReceiver;
+                                    closestDist = distFromCenter;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // if hit
+                if (closestReceiver != null)
+                {
+                    // request insert into slot
+                    DragUtility.RequestInsertIntoReceiver(closestReceiver, dragState.CurrentDrag);
+                }
+
+                // regardless of hit, release
+                DragUtility.ReleaseDrag(dragState);
+            }
+        }
+    }
+}

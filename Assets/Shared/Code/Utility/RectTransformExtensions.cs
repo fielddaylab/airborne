@@ -44,5 +44,34 @@ namespace Airborne
             // 3. Reset anchoredPosition so the left edge sits flush with the parent's left edge
             rectTransform.anchoredPosition = new Vector2(xOffset, 0);
         }
+
+        public static bool IsOverlapping(this RectTransform rectA, RectTransform rectB)
+        {
+            if (rectA == null || rectB == null) return false;
+
+            Vector3[] cornersA = new Vector3[4];
+            Vector3[] cornersB = new Vector3[4];
+
+            // Get world-space corners
+            rectA.GetWorldCorners(cornersA);
+            rectB.GetWorldCorners(cornersB);
+
+            // Create 2D Rects from bottom-left (index 0) and top-right (index 2)
+            Rect worldRectA = new Rect(
+                cornersA[0].x,
+                cornersA[0].y,
+                cornersA[2].x - cornersA[0].x,
+                cornersA[2].y - cornersA[0].y
+            );
+
+            Rect worldRectB = new Rect(
+                cornersB[0].x,
+                cornersB[0].y,
+                cornersB[2].x - cornersB[0].x,
+                cornersB[2].y - cornersB[0].y
+            );
+
+            return worldRectA.Overlaps(worldRectB);
+        }
     }
 }
