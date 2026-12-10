@@ -2597,7 +2597,6 @@ MonoBehaviour:
   TimelineChunks: []
   PauseButton: {fileID: 7712841090475161578}
   PlayButton: {fileID: 3652180765115585467}
-  ScrubbingUI: {fileID: 7675724895366924417}
   FastForwardButton: {fileID: 3382028125743036331}
   FastForwardOffColor:
     serializedVersion: 2
@@ -2605,6 +2604,8 @@ MonoBehaviour:
   FastForwardOnColor:
     serializedVersion: 2
     rgba: 4283000867
+  ScrubbingUI: {fileID: 7675724895366924417}
+  ScrubHandle: {fileID: 9174375278675170093}
 --- !u!1 &6869982255045396801
 GameObject:
   m_ObjectHideFlags: 0

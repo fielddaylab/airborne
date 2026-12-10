@@ -39,7 +39,23 @@ namespace Airborne.Schedule {
             }
 
             if ((scrubState.ScrubInputFlags & ScrubInputFlags.GrabScrubbing) != 0) {
-                // todo: manually set time to grab pos
+                // update grab pos
+                var panel = Find.Panel<TimelinePanel>();
+                
+                var mouseScaled = (Input.mousePosition.x - Screen.width / 2F) * (Screen.width / panel.TimelineFill.Width);
+                var scaledMinOffset = Mathf.Abs(panel.TimelineFill.WidthMin) * (panel.TimelineFill.Width / Screen.width);
+                var mouseClamped = Mathf.Clamp(mouseScaled + scaledMinOffset, 0F, panel.TimelineFill.Width);
+                TimelineUtility.GetTimeFromPercentage(panel, mouseClamped / panel.TimelineFill.Width, 
+                    out var hour, 
+                    out var minute);
+                
+                
+                if (hour != scrubState.CurrentHourIndex) {
+                    // todo: broadcast hour change
+                    scrubState.CurrentHourIndex = hour;
+                }
+                scrubState.CurrentMinuteAccumulator = minute;
+                
                 return;
             }
 
@@ -125,9 +141,11 @@ namespace Airborne.Schedule {
             var panel = Find.Panel<TimelinePanel>();
 
             // update mouse state
-            if (panel.ScrubGrabbed) {
-                // don't update time here; instead set paused with reason = scrubbing
-                // todo: update time to point at scrub ui
+            if (panel.ScrubGrabbed && (scrubState.ScrubInputFlags & ScrubInputFlags.GrabScrubbing) == 0) {
+                scrubState.ScrubInputFlags |= ScrubInputFlags.GrabScrubbing;
+            }
+            else if (!panel.ScrubGrabbed && (scrubState.ScrubInputFlags & ScrubInputFlags.GrabScrubbing) != 0) {
+                scrubState.ScrubInputFlags &= ~ScrubInputFlags.GrabScrubbing;
             }
             
             // update key state

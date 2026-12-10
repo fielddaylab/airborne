@@ -25,6 +25,7 @@ namespace Airborne.Schedule {
         
         [Space]
         public GameObject ScrubbingUI;
+        public GuiButton ScrubHandle;
         [NonSerialized] public bool ScrubGrabbed = false;
         
         [NonSerialized] public int HourCount;
@@ -45,6 +46,9 @@ namespace Airborne.Schedule {
         public IEnumerator<WorkSlicer.Result?> Preload() {
             PauseButton.OnClick.AddListener(PauseTimeListener);
             PlayButton.OnClick.AddListener(PlayTimeListener);
+            
+            ScrubHandle.OnPress.AddListener(OnScrubHandleDown);
+            ScrubHandle.OnRelease.AddListener(OnScrubHandleUp);
             return null;
         }
         
@@ -59,6 +63,14 @@ namespace Airborne.Schedule {
 
         private void PlayTimeListener() {
             TimelineUtility.PlayTime(this);
+        }
+        
+        private void OnScrubHandleDown() {
+            ScrubGrabbed = true;
+        }
+        
+        private void OnScrubHandleUp() {
+            ScrubGrabbed = false;
         }
     }
     
@@ -84,6 +96,21 @@ namespace Airborne.Schedule {
             }
             
             timelinePanel.LastKnownHour = hourIndex;
+        }
+        
+        public static void GetTimeFromPercentage(TimelinePanel timelinePanel, float percentage, out int hour, out float minutes) {
+            var percentPerChunk = 1F / (float)timelinePanel.TimelineChunks.Length;
+            hour = 0;
+            for (int _ = 0; _ < timelinePanel.TimelineChunks.Length; _++) {
+                if (percentage > percentPerChunk) {
+                    percentage -= percentPerChunk;
+                    hour++;
+                }
+                else {
+                    break;
+                }
+            }
+            minutes = percentage / percentPerChunk * 60F;
         }
 
         public static void TogglePausePlay(TimelinePanel timelinePanel) {
