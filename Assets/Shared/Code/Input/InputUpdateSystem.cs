@@ -78,6 +78,9 @@ namespace Airborne {
             if (Game.Input.IsKeyDown(KeyCode.Tab) || Game.Input.IsKeyDown(KeyCode.Q)) {
                 actionKeys |= ActionKeys.Menu;
             }
+            if (Game.Input.IsKeyDown(KeyCode.LeftShift) || Game.Input.IsKeyDown(KeyCode.RightShift)) {
+                actionKeys |= ActionKeys.FastForwardTime;
+            }
 
             state.ActionKeys.Update(actionKeys);
         }

@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Airborne.Player {
     public sealed class Interactable : ScriptActorComponent {
-        public InteractVerb PrimaryAction;
+        public InteractVerb PrimaryAction = InteractVerb.Look;
         public InteractVerb SecondaryAction;
 
         public InteractableActionQuery ActionQuery;
@@ -24,5 +24,5 @@ namespace Airborne.Player {
     }
 
     public delegate void InteractableInteractDelegate(Interactable interactable, InteractVerb verb, StringHash32 context);
-    public delegate void InteractableActionQuery(Interactable interactable, TimePhase phase);
+    public delegate void InteractableActionQuery(Interactable interactable, TimeLoopType loopType);
 }

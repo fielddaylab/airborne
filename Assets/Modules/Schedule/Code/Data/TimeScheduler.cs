@@ -1,11 +1,8 @@
 using System;
 using System.Text;
 using Airborne.Building;
-using Airborne.Pollutants;
 using BeauUtil;
 using BeauUtil.Debugger;
-using FieldDay.Debugging;
-using FieldDay.Scripting;
 using FieldDay.SharedState;
 
 namespace Airborne.Schedule {
@@ -68,7 +65,7 @@ namespace Airborne.Schedule {
         /// </summary>
         static public int GetHour12(int hourClock, out bool isPM) {
             isPM = hourClock >= 12;
-            return 1 + ((hourClock - 1 + 12) % 12);
+            return 1 + ((hourClock - (1 + 12)) % 12);
         }
 
         /// <summary>

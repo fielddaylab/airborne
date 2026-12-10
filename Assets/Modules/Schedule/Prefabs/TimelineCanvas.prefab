@@ -1595,10 +1595,10 @@ RectTransform:
   - {fileID: 7080913434404567471}
   m_Father: {fileID: 8456916831022939988}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -343}
-  m_SizeDelta: {x: -278.80005, y: -718}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 41}
+  m_SizeDelta: {x: 950, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2498433767134753085
 MonoBehaviour:
@@ -1619,6 +1619,12 @@ MonoBehaviour:
   PauseButton: {fileID: 7712841090475161578}
   PlayButton: {fileID: 3652180765115585467}
   FastForwardButton: {fileID: 3382028125743036331}
+  FastForwardOffColor:
+    serializedVersion: 2
+    rgba: 4288664630
+  FastForwardOnColor:
+    serializedVersion: 2
+    rgba: 4283000867
 --- !u!1 &6978220548137054221
 GameObject:
   m_ObjectHideFlags: 0

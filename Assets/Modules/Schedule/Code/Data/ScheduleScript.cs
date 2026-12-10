@@ -86,7 +86,7 @@ namespace Airborne.Schedule {
                 ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
             } else {
-                Assert.True(state.Phase == TimePhase.Mitigation, "Schedule changes can only happen during initialization or mitigation");
+                Assert.True(state.LoopType == TimeLoopType.Mitigation, "Schedule changes can only happen during initialization or mitigation");
                 ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
             }
@@ -107,7 +107,7 @@ namespace Airborne.Schedule {
                 ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
             } else {
-                Assert.True(state.Phase == TimePhase.Mitigation, "Schedule changes can only happen during initialization or mitigation");
+                Assert.True(state.LoopType == TimeLoopType.Mitigation, "Schedule changes can only happen during initialization or mitigation");
                 ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
             }
@@ -119,7 +119,7 @@ namespace Airborne.Schedule {
         [LeafMember("OverrideResidentLocation")]
         static public void OverrideResidentLocation(int clockHour, StringHash32 residentName, StringHash32 roomName, StringHash32 postName) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
@@ -136,7 +136,7 @@ namespace Airborne.Schedule {
         [LeafMember("OverrideResidentSymptom")]
         static public void OverrideResidentSymptom(int clockHour, StringHash32 residentName, StringSlice symptomName) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
@@ -153,7 +153,7 @@ namespace Airborne.Schedule {
         [LeafMember("OverrideResidentScript")]
         static public void OverrideResidentScript(int clockHour, StringHash32 residentName, StringHash32 nodeId) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
             int residentIndex = BuildingLookup.GetResidentIndex(manifest, residentName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
 
@@ -188,7 +188,7 @@ namespace Airborne.Schedule {
         [LeafMember("OverrideFeatureChange")]
         static public void OverrideFeatureEnabled(int clockHour, StringHash32 featureName, bool enabled) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
 
             int featureIndex = BuildingLookup.GetFeatureIndex(manifest, featureName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
@@ -212,7 +212,7 @@ namespace Airborne.Schedule {
         [LeafMember("ClearFeatureChange")]
         static public void ClearFeatureChange(int clockHour, StringHash32 featureName) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
 
             int featureIndex = BuildingLookup.GetFeatureIndex(manifest, featureName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
@@ -263,7 +263,7 @@ namespace Airborne.Schedule {
         [LeafMember("OverridePassageChange")]
         static public void OverridePassageEnabled(int clockHour, StringHash32 passageName, bool enabled) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
 
             int passageIndex = BuildingLookup.GetPassageIndex(manifest, passageName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
@@ -287,7 +287,7 @@ namespace Airborne.Schedule {
         [LeafMember("ClearPassageChange")]
         static public void ClearPassageChange(int clockHour, StringHash32 passageName) {
             Find.State(out TimeScheduler time, out ActorScheduler scheduler, out BuildingManifest manifest, out TimeState state);
-            Assert.True(!time.IsInitializing && state.Phase == TimePhase.Mitigation, "Schedule overrides can only happen during mitigation");
+            Assert.True(!time.IsInitializing && state.LoopType == TimeLoopType.Mitigation, "Schedule overrides can only happen during mitigation");
 
             int passageIndex = BuildingLookup.GetPassageIndex(manifest, passageName);
             int hourIndex = TimeUtility.GetHourIndex(time, clockHour);
@@ -342,7 +342,16 @@ namespace Airborne.Schedule {
         [LeafMember("IsMitigationPhase")]
         static public bool IsMitigationPhase() {
             Find.State(out TimeState state);
-            return state.Phase == TimePhase.Mitigation;
+            return state.LoopType == TimeLoopType.Mitigation;
+        }
+
+        /// <summary>
+        /// Returns if the current phase is the mitigation phase.
+        /// </summary>
+        [LeafMember("IsInvestigationPhase")]
+        static public bool IsInvestigationPhase() {
+            Find.State(out TimeState state);
+            return state.LoopType == TimeLoopType.Investigation;
         }
 
         #endregion // State Queries

@@ -24,13 +24,11 @@ namespace Airborne.Building {
 
         #region Interactions
 
-        static private void QueryItemInteractions(Interactable interactable, TimePhase phase) {
+        static private void QueryItemInteractions(Interactable interactable, TimeLoopType loopType) {
             ItemInstance item = (ItemInstance)interactable.ContextComponent;
-            if (phase == TimePhase.Mitigation) {
+            if (loopType == TimeLoopType.Mitigation) {
                 InteractionQuery.SetPrimaryAction(InteractVerb.PickUp);
-            } else {
-                InteractionQuery.SetPrimaryAction(interactable.PrimaryAction);
-                InteractionQuery.SetSecondaryAction(interactable.SecondaryAction);
+                InteractionQuery.SetSecondaryAction(InteractVerb.None);
             }
         }
 

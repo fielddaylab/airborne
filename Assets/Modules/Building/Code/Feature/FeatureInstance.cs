@@ -42,9 +42,9 @@ namespace Airborne.Building {
 
         #region Interactions
 
-        static private void QueryFeatureInteractions(Interactable interactable, TimePhase phase) {
+        static private void QueryFeatureInteractions(Interactable interactable, TimeLoopType loopType) {
             FeatureInstance feature = (FeatureInstance) interactable.ContextComponent;
-            if (phase == TimePhase.Mitigation) {
+            if (loopType == TimeLoopType.Mitigation) {
                 bool isEnabled = Find.State<BuildingState>().EnabledFeatures[feature.Index];
                 if (isEnabled) {
                     InteractionQuery.SetPrimaryAction(InteractVerb.Close);

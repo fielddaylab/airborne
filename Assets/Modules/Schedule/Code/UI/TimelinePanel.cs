@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BeauUtil;
+using BeauUtil.UI;
 using FieldDay;
 using FieldDay.Scenes;
 using FieldDay.UI;
@@ -16,7 +17,9 @@ namespace Airborne.Schedule {
         [Space]
         public GuiButton PauseButton;
         public GuiButton PlayButton;
-        public GuiButton FastForwardButton; // toggle?
+        public GuiButton FastForwardButton; // only ref'ed for visual updates
+        public Color32 FastForwardOffColor;
+        public Color32 FastForwardOnColor;
         
         [NonSerialized] public int HourCount;
         [NonSerialized] public int LastKnownHour = -1;
@@ -34,45 +37,22 @@ namespace Airborne.Schedule {
 #endif // UNITY_EDITOR
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
-            // debug for now
-            PlayTime();
-            TimelineUtility.UpdateHighlightedHour(this, 0);
-            
-            PauseButton.OnClick.AddListener(PauseTime);
-            PlayButton.OnClick.AddListener(PlayTime);
-            FastForwardButton.OnToggleChanged.Register(ToggleFastForward);
+            PauseButton.OnClick.AddListener(PauseTimeListener);
+            PlayButton.OnClick.AddListener(PlayTimeListener);
             return null;
         }
         
-        public void PauseTime() {
-            Find.State(out TimeState state);
-            state.PauseFlags |= TimePauseFlags.Player;
-            
-            PauseButton.gameObject.SetActive(false);
-            PlayButton.gameObject.SetActive(true);
-        }
-        
-        public void PlayTime() {
-            Find.State(out TimeState state);
-            state.PauseFlags &= ~TimePauseFlags.Player;
-            
-            PauseButton.gameObject.SetActive(true);
-            PlayButton.gameObject.SetActive(false);
-        }
-        
-        public void ToggleFastForward(GuiButton.ToggleEvent evt) {
-            Find.State(out TimeState state);
-            
-            if (evt.State) {
-                state.FastForwardMode = TimeFFMode.Toggle;
-            } else {
-                state.FastForwardMode = TimeFFMode.None;
-            }
-        }
-
         public void LateInitialize() {
             Find.State(out TimeScheduler time);
             HourCount = time.HourCount;
+        }
+
+        private void PauseTimeListener() {
+            TimelineUtility.PauseTime(this);
+        }
+
+        private void PlayTimeListener() {
+            TimelineUtility.PlayTime(this);
         }
     }
     
@@ -99,7 +79,63 @@ namespace Airborne.Schedule {
             
             timelinePanel.LastKnownHour = hourIndex;
         }
+
+        public static void TogglePausePlay(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            if (state.PauseFlags.HasFlag(TimePauseFlags.Player)) {
+                PlayTime(timelinePanel);
+            }
+            else {
+                PauseTime(timelinePanel);
+            }
+        }
         
+        public static void PauseTime(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            state.PauseFlags |= TimePauseFlags.Player;
+            
+            timelinePanel.PauseButton.gameObject.SetActive(false);
+            timelinePanel.PlayButton.gameObject.SetActive(true);
+        }
         
+        public static void PlayTime(TimelinePanel timelinePanel) {
+            Find.State(out TimeState state);
+            state.PauseFlags &= ~TimePauseFlags.Player;
+            
+            timelinePanel.PauseButton.gameObject.SetActive(true);
+            timelinePanel.PlayButton.gameObject.SetActive(false);
+        }
+        
+        public static void ToggleFastForward(TimelinePanel timelinePanel, TimeFFMode newMode) {
+            Find.State(out TimeState state);
+            RoundedRectGraphic graphic = timelinePanel.FastForwardButton.GetComponent<RoundedRectGraphic>();
+
+            // update state
+            if (state.FastForwardMode == TimeFFMode.None) {
+                state.FastForwardMode = newMode;
+            }
+            else if (state.FastForwardMode == newMode) {
+                // hold -> hold => turn off
+                // toggle -> toggle => invert
+                state.FastForwardMode = TimeFFMode.None;
+            }
+            else if (state.FastForwardMode == TimeFFMode.Toggle && newMode == TimeFFMode.Hold) {
+                // toggle can be converted to hold while toggle is active, but don't trigger a logic update
+                state.FastForwardMode = TimeFFMode.Hold;
+                return;
+            }
+            else return;    // don't allow hold -> toggle
+            
+            // update logic/visuals
+            if (state.FastForwardMode != TimeFFMode.None) {
+                if (graphic) {
+                    graphic.color = timelinePanel.FastForwardOnColor;
+                }
+            } else {
+                if (graphic) {
+                    graphic.color = timelinePanel.FastForwardOffColor;
+                }
+            }
+        }
     }
 }
