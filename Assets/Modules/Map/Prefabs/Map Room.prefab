@@ -132,6 +132,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   RoomIndex: 0
   RoomNameText: {fileID: 8217778647916116571}
+  ResidentPositions: {fileID: 0}
+  FeaturePositions: {fileID: 0}
+  MeterPositions: {fileID: 0}
 --- !u!1 &1473784165403272359
 GameObject:
   m_ObjectHideFlags: 0
@@ -281,6 +284,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8758160884187444131}
+  - component: {fileID: 5111662134659426829}
   m_Layer: 5
   m_Name: Meter Slots
   m_TagString: Untagged
@@ -311,6 +315,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -40}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5111662134659426829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896771775430910809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2065365d18c2750408d205dfc7115934, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Positions:
+  - {fileID: 4990153715772886781}
+  - {fileID: 143582733462771888}
+  - {fileID: 474984593517733803}
+  - {fileID: 3131060809758033515}
+  FilledState: 0
 --- !u!1 &2705438824876297627
 GameObject:
   m_ObjectHideFlags: 0
@@ -501,6 +523,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 97778385369206411}
+  - component: {fileID: 6235378293353500538}
   m_Layer: 5
   m_Name: Feature Slots
   m_TagString: Untagged
@@ -530,6 +553,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6235378293353500538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5045809670066072407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2065365d18c2750408d205dfc7115934, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Positions:
+  - {fileID: 1376006067878041162}
+  - {fileID: 1829496570683969750}
+  - {fileID: 5381304007086191992}
+  FilledState: 0
 --- !u!1 &6859132776150787275
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,6 +902,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8686802286254450777}
+  - component: {fileID: 2629464374057227561}
   m_Layer: 5
   m_Name: Resident Slots
   m_TagString: Untagged
@@ -891,6 +932,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 32}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2629464374057227561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8120490661427902317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2065365d18c2750408d205dfc7115934, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Positions:
+  - {fileID: 3029095726296745338}
+  - {fileID: 1142309035940984822}
+  - {fileID: 9003314737848016221}
+  FilledState: 0
 --- !u!1001 &775914883903526470
 PrefabInstance:
   m_ObjectHideFlags: 0
