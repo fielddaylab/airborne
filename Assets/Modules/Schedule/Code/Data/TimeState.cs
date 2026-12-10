@@ -87,6 +87,7 @@ namespace Airborne.Schedule {
         SystemPopup = 0x08,
         Cutscene = 0x10,
         Transitioning = 0x20,
+        MovingBetweenRooms = 0x40,
     }
 
     [Flags]

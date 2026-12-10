@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
@@ -45,6 +46,11 @@ namespace Airborne.Scenario {
             // run initialization script
             Log.Msg("[BuildingLoader] Building default actor schedules...");
             ScenarioUtility.LoadDefaultSchedules(time, actors, sim, ScheduleStartupType.Initialization);
+
+            Game.Scenes.GetLoadContext(out SceneRequestContext context);
+            if (context.Contains("ResumingFromSave")) {
+                // TODO: load save data if we're resuming from save data
+            }
         }
 
         protected override void OnSceneEnable() {
@@ -53,6 +59,12 @@ namespace Airborne.Scenario {
                 ScenarioUtility.GenerateSimulationCacheTask(),
                 AsyncFlags.MainThreadOnly | AsyncFlags.HighPriority
                 );
+
+            Find.State(out CameraFocusState cameraState);
+            PlayerController player = Find.FirstComponent<PlayerController>();
+            if (player != null) {
+                CameraFocusUtility.SetFocus(cameraState, player.transform);
+            }
         }
     }
 }

@@ -106,7 +106,12 @@ namespace Airborne.Schedule {
         static private void UpdateFlowState(float dt) {
             Find.State(out TimeState state);
             
-            if (state.Phase != TimePhase.InLoop || state.FlowMode == TimeFlowMode.Stopped || state.FlowMode == TimeFlowMode.Rewinding) {
+            if (state.Phase != TimePhase.InLoop) {
+                state.FlowMode = TimeFlowMode.Stopped;
+                return;
+            }
+
+            if (state.FlowMode == TimeFlowMode.Stopped || state.FlowMode == TimeFlowMode.Rewinding) {
                 return;
             }
 
