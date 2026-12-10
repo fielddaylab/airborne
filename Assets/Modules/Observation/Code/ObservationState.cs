@@ -14,13 +14,19 @@ namespace Airborne.Observation {
         public static void SetAndEnableObservation(ObservationState obState, ObservationView view, int featureIndex) {
             obState.ActiveView = view;
 
-            Find.State(out ScrubbableTimeState scrubTime);
-            SetObservationEnabledState(view, featureIndex, scrubTime.CurrentHourIndex);
-            // todo: enable scrubbable timeline UI
-            // todo: enable vertical timeline UI relevant to observed object
-            // todo: how does this view update with time? (register to an event?)
+            Find.State(out ScrubbableTimeState scrubState, out TimeState state);
+            var panel = Find.Panel<TimelinePanel>();
+            
+            SetObservationEnabledState(view, featureIndex, scrubState.CurrentHourIndex);
+            state.PauseFlags |= TimePauseFlags.Observation;
+            TimeUtility.StartScrubbing(state, scrubState, panel);
+            
+            // todo: register to ScrubbableTimeState.OnHourChange for updating view
+            
             obState.ActiveView.OpenView();
         }
+        
+        // todo: add close observation method -> rework open/close to be more uniform (not dependent on button)
         
         public static void SetObservationEnabledState(ObservationView view, int featureIndex, int timeBlock) {
             Find.State(out ActorScheduler scheduler);

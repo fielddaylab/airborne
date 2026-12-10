@@ -18,7 +18,6 @@ namespace Airborne.Observation {
         
         // todo: on interact, enable this view
         public void OnInteract() {
-            // todo: I don't think this should be in a state...
             Find.State(out ObservationState state);
             ObservationUtility.SetAndEnableObservation(state, View, FeatureIndex);
         }
