@@ -5,6 +5,7 @@ using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.Systems;
 using UnityEngine;
+using FieldDay.Collections;
 
 namespace Airborne.Schedule {
     public sealed class TimeScrubSystem : SystemComponent {
@@ -29,6 +30,12 @@ namespace Airborne.Schedule {
                     .ReadWriteShared<ScrubbableTimeState>()
                     .ReadShared<InputState>()
             );
+            
+            ecs.Register(&HandleScrubbableCallbacks,
+                new SysUpdate(GameLoopPhase.Update, 501),
+                new SysPermissions()
+                    .ReadWriteShared<ScrubbableTimeState>()
+            );
         }
         
         static private void AdvanceScrubTime(float dt) {
@@ -51,7 +58,7 @@ namespace Airborne.Schedule {
                 
                 
                 if (hour != scrubState.CurrentHourIndex) {
-                    // todo: broadcast hour change
+                    scrubState.QueuedActions |= ScrubActionFlags.LoadHour;
                     scrubState.CurrentHourIndex = hour;
                 }
                 scrubState.CurrentMinuteAccumulator = minute;
@@ -81,7 +88,7 @@ namespace Airborne.Schedule {
             }
 
             if (timeScale > 0 && scrubState.CurrentHourIndex >= time.HourCount) {
-                // todo: what does scrub do at loop end?
+                // loop finished, does anything happen?
                 return;
             }
 
@@ -100,9 +107,9 @@ namespace Airborne.Schedule {
                 if (hoursToAdvance > 0) {
                     scrubState.CurrentHourIndex += hoursToAdvance;
                     if (scrubState.CurrentHourIndex >= time.HourCount) {
-                        // todo: what does scrub do at loop end?
+                        // loop finished, does anything happen?
                     } else {
-                        // todo: broadcast hour change here
+                        scrubState.QueuedActions |= ScrubActionFlags.LoadHour;
                     }
                 }
                 else if (scrubState.CurrentMinuteAccumulator == 0F 
@@ -110,7 +117,7 @@ namespace Airborne.Schedule {
                          && scrubState.CurrentHourIndex > 0) {
                     scrubState.CurrentHourIndex--;
                     scrubState.CurrentMinuteAccumulator = 60F;
-                    // todo: broadcast hour change here
+                    scrubState.QueuedActions |= ScrubActionFlags.LoadHour;
                 }
             }
         }
@@ -160,6 +167,19 @@ namespace Airborne.Schedule {
             }
             
             scrubState.KeyScrubDirection = input.NavAnalogRaw.x;
+        }
+        
+        static private void HandleScrubbableCallbacks(float dt) {
+            Find.State(out ScrubbableTimeState scrubState);
+            
+            if (scrubState.QueuedActions == 0) {
+                return;
+            }
+            
+            if (FlagSet.Consume(ref scrubState.QueuedActions, ScrubActionFlags.LoadHour)) {
+                Log.Msg("[HourLoadSystem] Loading hour {0}...", scrubState.CurrentHourIndex);
+                scrubState.OnHourChange.Invoke(scrubState.CurrentHourIndex);
+            }
         }
     }
 }

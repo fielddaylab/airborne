@@ -1,4 +1,6 @@
 ﻿using System;
+using Airborne.Building;
+using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.SharedState;
@@ -6,6 +8,8 @@ using UnityEngine;
 
 namespace Airborne.Schedule {
     public class ScrubbableTimeState : SharedStateComponent {
+        public readonly CastableEvent<int> OnHourChange = new CastableEvent<int>();
+        
         [NonSerialized] public bool Scrubbing = false;
         
         [NonSerialized] public int CurrentHourIndex;
@@ -14,6 +18,7 @@ namespace Airborne.Schedule {
         [NonSerialized] public TimeFlowMode FlowMode;
         [NonSerialized] public ScrubInputFlags ScrubInputFlags;
         [NonSerialized] public ScrubTimePauseFlags PauseFlags;
+        [NonSerialized] public ScrubActionFlags QueuedActions;
         
         [NonSerialized] public float KeyScrubDirection = 1; // 1 or -1
 
@@ -47,6 +52,11 @@ namespace Airborne.Schedule {
     public enum ScrubInputFlags {
         KeyScrubbing = 0x01,
         GrabScrubbing = 0x02
+    }
+    
+    [Flags]
+    public enum ScrubActionFlags : ushort {
+        LoadHour = 0x01
     }
     
     static public partial class TimeUtility {
