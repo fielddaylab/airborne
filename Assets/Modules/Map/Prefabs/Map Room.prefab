@@ -132,9 +132,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   RoomIndex: 0
   RoomNameText: {fileID: 8217778647916116571}
-  ResidentPositions: {fileID: 0}
-  FeaturePositions: {fileID: 0}
-  MeterPositions: {fileID: 0}
+  ResidentPositions: {fileID: 2629464374057227561}
+  FeaturePositions: {fileID: 6235378293353500538}
+  MeterPositions: {fileID: 5111662134659426829}
 --- !u!1 &1473784165403272359
 GameObject:
   m_ObjectHideFlags: 0

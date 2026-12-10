@@ -4,13 +4,7 @@ using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
-using FieldDay.Debugging;
 using FieldDay.Systems;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using static BeauUtil.Batch;
 
 
 namespace Airborne
@@ -20,7 +14,7 @@ namespace Airborne
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs)
         {
             ecs.Register(&ProcessWork,
-                new SysUpdate(GameLoopPhase.Update, 0),
+                new SysUpdate(GameLoopPhase.Update, 100),
                 new SysPermissions()
                     .ReadWriteShared<MapVisualsState>()
                     .ReadShared<BuildingState>()
@@ -28,6 +22,7 @@ namespace Airborne
                     .ReadShared<ActorScheduler>()
                     .ReadShared<InventoryState>()
                     .ReadShared<TimeState>()
+                    .ReadShared<FilesUi>()
             );
         }
 
@@ -39,22 +34,25 @@ namespace Airborne
             Find.State(out ActorScheduler scheduler);
             Find.State(out InventoryState inventory);
             Find.State(out TimeState timeState);
+            Find.State(out FilesUi filesUi);
 
-            if (visualsState.VisualsNeedUpdate)
+            if (visualsState.VisualsNeedUpdate && filesUi.IsOpen)
             {
                 // update visuals (pull from BuildingState, InventoryState, and ActorScheduler)
 
-                // update rooms
+                // clear transient visuals
                 for (int i = 0; i < buildingManifest.Rooms.Length; i++)
                 {
-                    MapVisualsUtility.RefreshRoomVisuals(visualsState, i);
+                    MapVisualsUtility.ClearTransientRoomVisuals(visualsState, i);
                 }
 
                 // update residents
                 for (int i = 0; i < buildingManifest.Residents.Length; i++)
                 {
                     StringHash32 residentId = BuildingLookup.GetResidentId(buildingManifest, i);
+                    Resident residentInstance = buildingManifest.Residents[i];
                     ResidentTimeline residentTimeline = scheduler.DefaultResidentTimelines[i]; // TODO: ensure timelines are indexed the same (residents in the same order) as building manifest and buildingState
+                    // TODO: get data for resident's icon
                     MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[timeState.CurrentHourIndex]);
                 }
 
@@ -104,6 +102,12 @@ namespace Airborne
                         MapVisualsUtility.RefreshMeterVisuals(visualsState, meterId, p, currRoomLevel[p]);
                         MapVisualsUtility.RefreshPollutantVisuals(visualsState, p, currRoomLevel[p]);
                     }
+                }
+
+                // update rooms
+                for (int i = 0; i < buildingManifest.Rooms.Length; i++)
+                {
+                    MapVisualsUtility.RefreshRoomVisuals(visualsState, i);
                 }
 
                 visualsState.VisualsNeedUpdate = false;

@@ -1140,7 +1140,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: c5d49b04451c168489b454ab059a635b, type: 3}
     - target: {fileID: 8208751931560915444, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Name
-      value: Passage Group (living-to-basement) (1)
+      value: Passage Group (basement to living)
       objectReference: {fileID: 0}
     - target: {fileID: 8741945089213843863, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Sprite

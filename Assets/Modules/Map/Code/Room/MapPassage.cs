@@ -1,7 +1,5 @@
 using Airborne.Building;
 using BeauUtil;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,10 +1,9 @@
 using Airborne.Building;
-using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.SharedState;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +14,9 @@ namespace Airborne
         [HideInInspector] public bool VisualsNeedUpdate;
 
         public Dictionary<StringHash32, InteractableIcon> ObjectLookup;
+        public Transform MapGroup;
+
+        [HideInInspector] public MapRoom[] AllMapRooms;
 
         public void OnDeregister()
         {
@@ -27,24 +29,58 @@ namespace Airborne
             // TODO: populate objects from pools using building manifest and construct a lookup to map ids to visual instances
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
             // also include keys to the baked interactables like passageways
+
+            // store rooms by index
+            AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
+            Array.Sort(AllMapRooms, (a, b) => a.RoomIndex.CompareTo(b.RoomIndex));
+
+            var buildingManifest = Find.State<BuildingManifest>();
+
+            // Init rooms with correct names
+            for (int i = 0; i < AllMapRooms.Length; i++)
+            {
+                if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
+
+                AllMapRooms[i].RoomNameText.SetText(buildingManifest.Rooms[AllMapRooms[i].RoomIndex].name); // TODO: is "name" of obj enough? Or do we need to encode the name in the instance?
+            }
         }
     }
 
     public static class MapVisualsUtility
     {
+        public static void ClearTransientRoomVisuals(MapVisualsState visualsState, int roomIndex)
+        {
+            // clears data that needs to be re-imprinted each refresh
+            visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate.Clear();
+        }
+
         public static void RefreshRoomVisuals(MapVisualsState visualsState, int roomIndex)
         {
             // TODO: 
             // show hidden overlay if not discovered yet
+
+            // lay out residents this room needs to accommodate
+            // mapRoom.ResidentsToAccommodate
         }
 
         public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
         {
-            // TODO: 
             var interactable = visualsState.ObjectLookup[residentId];
 
             // update resident location
+            visualsState.AllMapRooms[timeBlock.RoomIndex].ResidentsToAccommodate.Add(residentId);
+
             // update resident symptoms
+            if (timeBlock.Symptom.Type != Pollutants.SymptomType.None)
+            {
+                var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+                var symptomVisualsEntry = symptomVisualsConfig.GetEntry(timeBlock.Symptom.Type);
+                interactable.SecondaryImage.sprite = symptomVisualsEntry.Icon;
+            }
+            else
+            {
+                interactable.SecondaryImage = null;
+            }
         }
 
         public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled)
