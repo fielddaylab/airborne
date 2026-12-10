@@ -22,6 +22,13 @@ namespace Airborne.Schedule {
                     .ReadWriteShared<ScrubbableTimeState>()
                     .ReadShared<TimeScheduler>()
             );
+            
+            ecs.Register(&UpdatePlayerTimeControls,
+                new SysUpdate(GameLoopPhase.FixedUpdate, 12),
+                new SysPermissions()
+                    .ReadWriteShared<ScrubbableTimeState>()
+                    .ReadShared<InputState>()
+            );
         }
         
         static private void AdvanceScrubTime(float dt) {
@@ -31,7 +38,8 @@ namespace Airborne.Schedule {
                 return;
             }
 
-            if ((scrubState.PauseFlags & ScrubTimePauseFlags.Scrubbing) != 0) {
+            if ((scrubState.ScrubInputFlags & ScrubInputFlags.GrabScrubbing) != 0) {
+                // todo: manually set time to grab pos
                 return;
             }
 
@@ -51,15 +59,19 @@ namespace Airborne.Schedule {
                     timeScale = TimeState.Config.FastForwardTimeScale;
                     break;
             }
+            
+            if ((scrubState.ScrubInputFlags & ScrubInputFlags.KeyScrubbing) != 0) {
+                timeScale = TimeState.Config.ScrubMultiplier * scrubState.KeyScrubDirection;
+            }
 
             if (timeScale > 0 && scrubState.CurrentHourIndex >= time.HourCount) {
                 // todo: what does scrub do at loop end?
                 return;
             }
 
-            float currentMinutes = scrubState.CurrentMinuteAccumulator;
+            float currentMinutes = scrubState.CurrentMinuteAccumulator; 
 
-            if (timeScale > 0) {
+            if (timeScale != 0) {
                 currentMinutes += advanceMinutes * timeScale;
 
                 Assert.True(currentMinutes < 120); // if this advances too far at once we're in trouble
@@ -67,15 +79,22 @@ namespace Airborne.Schedule {
                 int hoursToAdvance = (int) (currentMinutes / 60f);
                 currentMinutes -= hoursToAdvance * 60;
 
-                scrubState.CurrentMinuteAccumulator = currentMinutes;
+                scrubState.CurrentMinuteAccumulator = Mathf.Clamp(currentMinutes, 0F, 60F);
 
                 if (hoursToAdvance > 0) {
                     scrubState.CurrentHourIndex += hoursToAdvance;
                     if (scrubState.CurrentHourIndex >= time.HourCount) {
                         // todo: what does scrub do at loop end?
                     } else {
-                        // todo: tell current UI using scrubbing to update hour
+                        // todo: broadcast hour change here
                     }
+                }
+                else if (scrubState.CurrentMinuteAccumulator == 0F 
+                         && timeScale < 0F 
+                         && scrubState.CurrentHourIndex > 0) {
+                    scrubState.CurrentHourIndex--;
+                    scrubState.CurrentMinuteAccumulator = 60F;
+                    // todo: broadcast hour change here
                 }
             }
         }
@@ -94,6 +113,35 @@ namespace Airborne.Schedule {
                 
                 scrubState.FlowMode = mode;
             }
+        }
+        
+        static private void UpdatePlayerTimeControls(float dt) {
+            Find.State(out InputState input, out ScrubbableTimeState scrubState);
+            
+            if (!scrubState.Scrubbing) {
+                return;
+            }
+
+            var panel = Find.Panel<TimelinePanel>();
+
+            // update mouse state
+            if (panel.ScrubGrabbed) {
+                // don't update time here; instead set paused with reason = scrubbing
+                // todo: update time to point at scrub ui
+            }
+            
+            // update key state
+            if ((input.NavKeys.IsDown(NavigationKeys.Left) || input.NavKeys.IsDown(NavigationKeys.Right))
+                     && (scrubState.ScrubInputFlags & ScrubInputFlags.KeyScrubbing) == 0) {
+                scrubState.ScrubInputFlags |= ScrubInputFlags.KeyScrubbing;
+            }
+            else if (!input.NavKeys.IsDown(NavigationKeys.Left) 
+                     && !input.NavKeys.IsDown(NavigationKeys.Right)
+                     && (scrubState.ScrubInputFlags & ScrubInputFlags.KeyScrubbing) != 0) {
+                scrubState.ScrubInputFlags &= ~ScrubInputFlags.KeyScrubbing;
+            }
+            
+            scrubState.KeyScrubDirection = input.NavAnalogRaw.x;
         }
     }
 }

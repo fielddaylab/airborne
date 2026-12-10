@@ -17,12 +17,15 @@ namespace Airborne.Schedule {
         [Space]
         public GuiButton PauseButton;
         public GuiButton PlayButton;
-        public GameObject ScrubbingUI;
         
         [Space]
         public GuiButton FastForwardButton; // only ref'ed for visual updates
         public Color32 FastForwardOffColor;
         public Color32 FastForwardOnColor;
+        
+        [Space]
+        public GameObject ScrubbingUI;
+        [NonSerialized] public bool ScrubGrabbed = false;
         
         [NonSerialized] public int HourCount;
         [NonSerialized] public int LastKnownHour = -1;

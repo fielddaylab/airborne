@@ -29,7 +29,7 @@ namespace Airborne.Schedule {
             );
 
 			ecs.Register(&UpdatePlayerTimeControls,
-                new SysUpdate(GameLoopPhase.Update, 16),
+                new SysUpdate(GameLoopPhase.FixedUpdate, 11),
                 new SysPermissions()
                     .ReadShared<InputState>()
             );
@@ -122,11 +122,7 @@ namespace Airborne.Schedule {
 
         static private void UpdatePlayerTimeControls(float dt) {
             Find.State(out InputState input);
-
             var panel = Find.Panel<TimelinePanel>();
-            if (!panel) {
-                return;
-            } 
 
             // pause/play:
             // todo: we probably want some sort of PlayerUtility.CanPlayerPause() at a later point

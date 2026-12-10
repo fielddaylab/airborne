@@ -12,14 +12,18 @@ namespace Airborne.Schedule {
         [NonSerialized] public float CurrentMinuteAccumulator;
         
         [NonSerialized] public TimeFlowMode FlowMode;
+        [NonSerialized] public ScrubInputFlags ScrubInputFlags;
         [NonSerialized] public ScrubTimePauseFlags PauseFlags;
+        
+        [NonSerialized] public float KeyScrubDirection = 1; // 1 or -1
 
         [ContextMenu("StartScrub")]
         public void DebugScrubStart() {
             Find.State(out TimeState state);
             var panel = Find.Panel<TimelinePanel>();
             
-            TimeUtility.StartScrubbing(state, this, panel, TimePauseFlags.CaseFiles);
+            state.PauseFlags |= TimePauseFlags.CaseFiles;
+            TimeUtility.StartScrubbing(state, this, panel);
         }
         
         [ContextMenu("EndScrub")]
@@ -27,7 +31,8 @@ namespace Airborne.Schedule {
             Find.State(out TimeState state);
             var panel = Find.Panel<TimelinePanel>();
             
-            TimeUtility.EndScrubbing(state, this, panel, TimePauseFlags.CaseFiles);
+            state.PauseFlags &= ~TimePauseFlags.CaseFiles;
+            TimeUtility.EndScrubbing(state, this, panel);
         }
     }
     
@@ -35,18 +40,20 @@ namespace Airborne.Schedule {
     [Flags]
     public enum ScrubTimePauseFlags {
         Player = 0x01,
-        Scrubbing = 0x02,
-        EndLoop = 0x04,
-        Popup = 0x08,       // ?
-        SystemPopup = 0x10, // ?
+        EndLoop = 0x08
+    }
+    
+    [Flags]
+    public enum ScrubInputFlags {
+        KeyScrubbing = 0x01,
+        GrabScrubbing = 0x02
     }
     
     static public partial class TimeUtility {
-        public static void StartScrubbing(TimeState timeState, ScrubbableTimeState scrubbableTimeState, TimelinePanel timelinePanel, TimePauseFlags pauseFlag) {
+        public static void StartScrubbing(TimeState timeState, ScrubbableTimeState scrubbableTimeState, TimelinePanel timelinePanel) {
             scrubbableTimeState.CurrentHourIndex = timeState.CurrentHourIndex;
             scrubbableTimeState.CurrentMinuteAccumulator = timeState.CurrentMinuteAccumulator;
             
-            timeState.PauseFlags |= pauseFlag;
             if (timeState.PauseFlags.HasFlag(TimePauseFlags.Player)) {
                 scrubbableTimeState.PauseFlags = ScrubTimePauseFlags.Player;
             }
@@ -58,9 +65,9 @@ namespace Airborne.Schedule {
             timelinePanel.ScrubbingUI.SetActive(true);
         }
 
-        public static void EndScrubbing(TimeState timeState, ScrubbableTimeState scrubbableTimeState, TimelinePanel timelinePanel, TimePauseFlags pauseFlag) {
+        public static void EndScrubbing(TimeState timeState, ScrubbableTimeState scrubbableTimeState, TimelinePanel timelinePanel) {
             // resume live time
-            timeState.PauseFlags &= ~pauseFlag;
+            
             if (scrubbableTimeState.PauseFlags.HasFlag(ScrubTimePauseFlags.Player)) {
                 timeState.PauseFlags |= TimePauseFlags.Player;
             }
