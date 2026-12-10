@@ -80,6 +80,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8471634452508689140}
   - component: {fileID: 1272652859258855365}
+  - component: {fileID: 6435668226286791135}
   m_Layer: 0
   m_Name: States
   m_TagString: Untagged
@@ -129,6 +130,35 @@ MonoBehaviour:
   DragCanvas: {fileID: 3917479257680243598}
   ContainerRect: {fileID: 4905583493953261997}
   CurrentDrag: {fileID: 0}
+--- !u!114 &6435668226286791135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603816170658904101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301d46ce002f8a943b80b6c211855b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PassageOpen: {fileID: 21300000, guid: 4bf491a986120db4ea6b6cb26015c3ec, type: 3}
+  PassageClosed: {fileID: 21300000, guid: acaacf918e2c8be44b35817f67e25e14, type: 3}
+  WindowOpen: {fileID: 21300000, guid: 82134da55643dd24284cc5e737e129a3, type: 3}
+  WindowClosed: {fileID: 21300000, guid: 83ee0d227f8d04145aac230d1ea0622e, type: 3}
+  DoorOpen: {fileID: 21300000, guid: 4c8247c2dc1941c43801248f51a06917, type: 3}
+  DoorClosed: {fileID: 21300000, guid: b0abdfd7c8f10fc4d8c12b1acfb3edde, type: 3}
+  StairsDownOpen: {fileID: 21300000, guid: db51e0cc8c5974943a6542b6cf4a4f3d, type: 3}
+  StairsDownClosed: {fileID: 21300000, guid: ebed31056099f2b4fb49304233633c87, type: 3}
+  StairsUpOpen: {fileID: 21300000, guid: c3d6856dc12049f4aab2fdae3e8e30cb, type: 3}
+  StairsUpClosed: {fileID: 21300000, guid: c5d49b04451c168489b454ab059a635b, type: 3}
+  VentOpen: {fileID: 21300000, guid: 4e9b86b086a535043ad60ddaae113a13, type: 3}
+  VentClosed: {fileID: 21300000, guid: 604045756e536bf49b3ef936c35cc079, type: 3}
+  RoomUnknown: {fileID: 21300000, guid: b8b65ed5a8fecd04abd1b0c1fce83542, type: 3}
+  COColor: {r: 0.9803922, g: 0.39607847, b: 0.39607847, a: 1}
+  O3Color: {r: 0.4666667, g: 0.7254902, b: 0.26666668, a: 1}
+  VOCColor: {r: 0.24705884, g: 0.5803922, b: 0.5529412, a: 1}
+  NOXColor: {r: 0.4156863, g: 0.39607847, b: 0.9803922, a: 1}
 --- !u!1 &8528555835149572600
 GameObject:
   m_ObjectHideFlags: 0

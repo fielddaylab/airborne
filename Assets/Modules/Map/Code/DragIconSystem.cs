@@ -1,3 +1,4 @@
+using BeauUtil;
 using FieldDay;
 using FieldDay.HID;
 using FieldDay.Systems;
@@ -17,13 +18,65 @@ namespace Airborne
                 new SysUpdate(GameLoopPhase.Update, 0),
                 new SysPermissions()
                     .ReadWriteShared<DragIconState>()
+                    .ReadShared<Notebook>()
             );
         }
 
         static private void ProcessWork(float deltaTime)
         {
             Find.State(out DragIconState dragState);
+            Find.State(out Notebook notebookState);
 
+            if (notebookState.CurrCategoryId == PageCategoryId.Theory)
+            {
+                ProcessTheoryMode(dragState);
+            }
+            else
+            {
+                ProcessDefaultMode(notebookState, dragState);
+            }
+        }
+
+        static private void ProcessDefaultMode(Notebook notebookState, DragIconState dragState)
+        {
+            // click opens relevant page with vertical timeline
+            // on click button
+            if (Game.Input.IsMousePressed(MouseButton.Left))
+            {
+                // check if interactable icon which can be dragged
+                InteractableIcon hitIcon = null;
+                var pointer = new PointerEventData(EventSystem.current);
+                pointer.position = Input.mousePosition;
+                EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
+
+                for (int i = 0; i < dragState.RaycastResults.Count; i++)
+                {
+                    var hitObject = dragState.RaycastResults[i].gameObject;
+                    if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
+                    {
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        if (hitIcon == null) { continue; }
+
+                        // found interactable (does not require draggable)
+                        break;
+                    }
+                }
+
+                if (hitIcon != null)
+                {
+                    // TODO: get info from clicked icon
+                    // -- TEMP -- 
+                    PageCategoryId id = PageCategoryId.None;
+                    StringHash32 specifier = StringHash32.Null;
+                    // -- /TEMP -- 
+
+                    NotebookUtility.OpenPage(notebookState, id, specifier);
+                }
+            }
+        }
+
+        static private void ProcessTheoryMode(DragIconState dragState)
+        {
             // on click button
             if (Game.Input.IsMousePressed(MouseButton.Left))
             {
