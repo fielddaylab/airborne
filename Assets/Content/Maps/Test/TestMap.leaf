@@ -25,3 +25,18 @@ $call SetPrimaryAction("Look")
 @who	Dresser
 {@Player}	Hmmmm, empty...
 			Why would it be empty?
+
+:: GrandmaActions
+@function	ListActions
+@who	Grandma
+$call SetPrimaryAction("Talk")
+
+:: GrandmaTalk
+@trigger	OnTalk
+@who	Grandma
+{@Player}	Hiya grandma...
+{@Grandma}	Oh hi there NoName!
+			It's a nice cold day out isn't it?
+{@Player}	...it sure is...
+{@Grandma}	Are you okay?
+{@Player}	Yes I'm fine.

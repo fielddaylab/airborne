@@ -351,7 +351,7 @@ MonoBehaviour:
   InteractionVolume: {fileID: 4831320293114120959}
   InteractionMask:
     serializedVersion: 2
-    m_Bits: 4096
+    m_Bits: 5120
 --- !u!114 &7600116988314981101
 MonoBehaviour:
   m_ObjectHideFlags: 0

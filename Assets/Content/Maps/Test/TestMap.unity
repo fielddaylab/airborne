@@ -484,6 +484,7 @@ GameObject:
   - component: {fileID: 115860110}
   - component: {fileID: 115860109}
   - component: {fileID: 115860111}
+  - component: {fileID: 115860112}
   m_Layer: 10
   m_Name: Grandma
   m_TagString: Untagged
@@ -563,8 +564,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: 
-    m_HashValue: 0
+    m_Source: Grandma
+    m_HashValue: 563681251
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -580,8 +581,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ac6424afafd9044a13e6081c8e79bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PrimaryAction: 0
+  PrimaryAction: 7
   SecondaryAction: 0
+--- !u!114 &115860112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115860105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77497b83507018f43b785e572aa99a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Anchor: {fileID: 112068063}
 --- !u!1 &125514244
 GameObject:
   m_ObjectHideFlags: 0
