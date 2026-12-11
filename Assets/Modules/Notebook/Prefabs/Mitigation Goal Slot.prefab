@@ -52,7 +52,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StarIcon: {fileID: 7351885467385985329}
   GoalText: {fileID: 3599656294623374224}
-  Complete: 0
 --- !u!1 &7973930183058617640
 GameObject:
   m_ObjectHideFlags: 0
@@ -227,7 +226,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 48, y: 48}
+  m_SizeDelta: {x: 50, y: 47}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5653866050105467868
 CanvasRenderer:
