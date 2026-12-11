@@ -12,28 +12,37 @@ namespace Airborne.Schedule {
             ecs.Register(&Update, new SysUpdate(GameLoopPhase.UnscaledLateUpdate, 0), 
                 new SysPermissions()
                     .ReadShared<TimeState>()
-                    .ReadShared<TimeScheduler>()
                     .ReadWriteShared<MapVisualsState>());
+                    .ReadShared<ScrubbableTimeState>()
+                    .ReadShared<TimeScheduler>());
         }
         
         static private void Update(float dt) {
-            Find.State(out TimeState state);
+            Find.State(out TimeState state, out ScrubbableTimeState scrubState);
             var panel = Find.Panel<TimelinePanel>();
             
             if (state.FlowMode == TimeFlowMode.Rewinding) {
                 return;
             }
-            
-            // todo: scrubbing
-            
-            if (state.CurrentHourIndex != panel.LastKnownHour) {
-                TimelineUtility.UpdateHighlightedHour(panel, state.CurrentHourIndex);
 
-                var mapVisuals = Find.State<MapVisualsState>();
-                mapVisuals.VisualsNeedUpdate = true;
+            if (scrubState.Scrubbing) {
+                if (scrubState.CurrentHourIndex != panel.LastKnownHour) {
+                    TimelineUtility.UpdateHighlightedHour(panel, scrubState.CurrentHourIndex);
+
+                    var mapVisuals = Find.State<MapVisualsState>();
+                    mapVisuals.VisualsNeedUpdate = true;
+                }
+                if (scrubState.CurrentMinuteAccumulator != panel.LastKnownMinute) {
+                    TimelineUtility.SetTimelineMinutes(panel, scrubState.CurrentMinuteAccumulator);
+                }
             }
-            if (state.CurrentMinuteAccumulator != panel.LastKnownMinute) {
-                TimelineUtility.SetTimelineMinutes(panel, state.CurrentMinuteAccumulator);
+            else {
+                if (state.CurrentHourIndex != panel.LastKnownHour) {
+                    TimelineUtility.UpdateHighlightedHour(panel, state.CurrentHourIndex);
+                }
+                if (state.CurrentMinuteAccumulator != panel.LastKnownMinute) {
+                    TimelineUtility.SetTimelineMinutes(panel, state.CurrentMinuteAccumulator);
+                }
             }
         }
     }
