@@ -40,6 +40,7 @@ namespace Airborne {
 
             m_TextDisplay.SetText(text.RichText);
             m_TextDisplay.maxVisibleCharacters = 0;
+            Positioning.ResizeToPreferred(m_TextDisplay);
             m_NextButton.gameObject.SetActive(false);
         }
 

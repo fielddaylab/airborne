@@ -54,7 +54,7 @@ namespace Airborne.Building {
                 RoomInstance room = Rooms[i];
                 Rect boundsRect = default;
 
-                boundsRect = Geom.BoundsToRect(CalculateRecursiveBounds(room.gameObject, 1));
+                boundsRect = Geom.BoundsToRect(CalculateChildBounds(room.gameObject, 1));
 
                 RectExtents asExtents;
                 asExtents.MinX = boundsRect.xMin;
@@ -137,10 +137,24 @@ namespace Airborne.Building {
             return b;
         }
 
+        static private Bounds CalculateChildBounds(GameObject go, float padding) {
+            Bounds b = CalculateChildBounds(go);
+            b.Expand(padding);
+            return b;
+        }
+
         static private Bounds CalculateRecursiveBounds(GameObject go) {
             Bounds b = ComputeGameObjectBounds(go);
             foreach (Transform child in go.transform) {
                 b.Encapsulate(CalculateRecursiveBounds(child.gameObject));
+            }
+            return b;
+        }
+
+        static private Bounds CalculateChildBounds(GameObject go) {
+            Bounds b = ComputeGameObjectBounds(go);
+            foreach (Transform child in go.transform) {
+                b.Encapsulate(ComputeGameObjectBounds(child.gameObject));
             }
             return b;
         }
