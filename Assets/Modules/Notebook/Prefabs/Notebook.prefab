@@ -222,6 +222,9 @@ RectTransform:
   - {fileID: 7072063639057703060}
   - {fileID: 8554467302454939199}
   - {fileID: 4908033585298617331}
+  - {fileID: 6821196800397311629}
+  - {fileID: 8736604012125185216}
+  - {fileID: 2975788185925423320}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
@@ -248,7 +251,9 @@ MonoBehaviour:
   CurrCategoryId: 0
   CurrSpecifierId:
     m_HashValue: 0
-  CurrDataAllocations: []
+  CurrResidentDataAllocations: []
+  CurrFeatureDataAllocations: []
+  CurrMeterDataAllocations: []
 --- !u!114 &4471075441498018408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,8 +272,8 @@ MonoBehaviour:
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1
     m_InitialPrewarm: 8
-    m_DefaultPoolRoot: {fileID: 0}
-    m_DefaultSpawnRoot: {fileID: 0}
+    m_DefaultPoolRoot: {fileID: 6821196800397311629}
+    m_DefaultSpawnRoot: {fileID: 8736604012125185216}
     m_ResetTransformOnAlloc: 1
   FeaturePool:
     m_Prefab: {fileID: 5063343851744304920, guid: 4f464d579c426ea45988e5fdd32be9ee, type: 3}
@@ -276,8 +281,8 @@ MonoBehaviour:
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1
     m_InitialPrewarm: 8
-    m_DefaultPoolRoot: {fileID: 0}
-    m_DefaultSpawnRoot: {fileID: 0}
+    m_DefaultPoolRoot: {fileID: 6821196800397311629}
+    m_DefaultSpawnRoot: {fileID: 8736604012125185216}
     m_ResetTransformOnAlloc: 1
   MeterPool:
     m_Prefab: {fileID: 7294950370686205696, guid: 92bc9d6dd9b2c2d4486ce345e5bd26ef, type: 3}
@@ -285,8 +290,8 @@ MonoBehaviour:
     m_InitialCapacity: 16
     m_PrewarmOnInitialize: 1
     m_InitialPrewarm: 8
-    m_DefaultPoolRoot: {fileID: 0}
-    m_DefaultSpawnRoot: {fileID: 0}
+    m_DefaultPoolRoot: {fileID: 6821196800397311629}
+    m_DefaultSpawnRoot: {fileID: 8736604012125185216}
     m_ResetTransformOnAlloc: 1
 --- !u!1 &2392723227239709437
 GameObject:
@@ -488,6 +493,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PageCategoryId: 2
   Flags: -1
+--- !u!1 &4137403855033420206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8736604012125185216}
+  m_Layer: 5
+  m_Name: VTS Data Pool Spawn Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &8736604012125185216
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4137403855033420206}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4732984801489417813}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5181931523616754284
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +667,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5265412117300774630
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6821196800397311629}
+  m_Layer: 5
+  m_Name: VTS Data Pool Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &6821196800397311629
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265412117300774630}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4732984801489417813}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &6000666305195279163
 GameObject:
   m_ObjectHideFlags: 0

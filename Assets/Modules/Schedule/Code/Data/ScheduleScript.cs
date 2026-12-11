@@ -89,6 +89,8 @@ namespace Airborne.Schedule {
                 Assert.True(state.LoopType == TimeLoopType.Mitigation, "Schedule changes can only happen during initialization or mitigation");
                 ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlock(ref timeline, sourceHourIndex, destHourIndex);
+
+                // TODO: check current hour, see if it has changed
             }
         }
 
@@ -110,6 +112,8 @@ namespace Airborne.Schedule {
                 Assert.True(state.LoopType == TimeLoopType.Mitigation, "Schedule changes can only happen during initialization or mitigation");
                 ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
                 ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+
+                // TODO: check current hour, see if it has changed
             }
         }
 
@@ -126,8 +130,21 @@ namespace Airborne.Schedule {
             ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
             ref ResidentTimeBlock block = ref timeline[hourIndex];
 
+            int oldRoomIndex = block.RoomIndex;
+
             ScheduleUtility.DefineResidentBlockLocation(ref block, roomName, postName, manifest);
             block.Flags |= ResidentTimeBlockFlags.IsOverride;
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building, out RoomFocusState focusState);
+                bool updatedRoomIndex = BuildingUtility.ChangeResidentRoomRegistration(building, residentIndex, (byte)oldRoomIndex, block.RoomIndex);
+                
+                BuildingUtility.QueueResidentUpdate(building, residentIndex);
+                
+                if (updatedRoomIndex && (oldRoomIndex == focusState.ActiveRoomIndex || block.RoomIndex == focusState.ActiveRoomIndex)) {
+                    focusState.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+                }
+            }
         }
 
         /// <summary>
@@ -145,6 +162,13 @@ namespace Airborne.Schedule {
 
             ScheduleUtility.DefineResidentBlockSymptom(ref block, Symptom.Parse(symptomName));
             block.Flags |= ResidentTimeBlockFlags.IsOverride;
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building, out RoomFocusState focusState);
+                if (focusState.ActiveRoomIndex == block.RoomIndex) {
+                    focusState.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+                }
+            }
         }
 
         /// <summary>
@@ -162,6 +186,11 @@ namespace Airborne.Schedule {
 
             ScheduleUtility.DefineResidentBlockScriptNode(ref block, nodeId);
             block.Flags |= ResidentTimeBlockFlags.IsOverride;
+
+            if (hourIndex == state.CurrentHourIndex) {
+                Find.State(out BuildingState building);
+                BuildingUtility.QueueResidentAmbientRefresh(building, residentIndex);
+            }
         }
 
         #endregion // Residents
@@ -325,6 +354,15 @@ namespace Airborne.Schedule {
         static public int GetHourIndex() {
             Find.State(out TimeState state);
             return state.CurrentHourIndex;
+        }
+
+        /// <summary>
+        /// Returns the current clock hour.
+        /// </summary>
+        [LeafMember("ClockHour")]
+        static public int GetClockHour() {
+            Find.State(out TimeState state, out TimeScheduler scheduler);
+            return TimeUtility.GetClockHour(scheduler, state.CurrentHourIndex);
         }
 
         /// <summary>

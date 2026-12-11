@@ -169,9 +169,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c18fb1cf50999644b41a4f913f27edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DataBG: {fileID: 0}
+  DataBG: {fileID: 8030112789770337539}
   IconBG: {fileID: 7403523968329469369}
-  Icon: {fileID: 8052407629865171169}
+  RightIcon: {fileID: 8052407629865171169}
   DataContainer: {fileID: 1150476133547141687}
 --- !u!1 &7484563293039259930
 GameObject:

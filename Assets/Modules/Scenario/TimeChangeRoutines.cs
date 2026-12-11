@@ -2,17 +2,18 @@
 #define SIM_VALIDATE_DETERMINISM
 #endif // UNITY_EDITOR || DEVELOPMENT || DEVELOPMENT_BUILD
 
-using System.Collections;
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
 using Airborne.Schedule;
+using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Collections;
 using FieldDay.Scripting;
 using FieldDay.Systems;
 using Leaf.Runtime;
+using System.Collections;
 
 namespace Airborne.Scenario {
     static public class TimeChangeRoutines {
@@ -22,6 +23,7 @@ namespace Airborne.Scenario {
         static public IEnumerator ExecuteRewindEffect(TimeRewindMode rewindMode) {
             Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler, out TimeState timeState, out BuildingScenario scenario, out InventoryState inv);
+            Find.State(out RoomFocusState roomFocus);
 
             building.PauseVisualUpdates = true;
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
@@ -29,8 +31,10 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return null;
 
-            yield return PreloadHour(timeState);
+            yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+            yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
         }
@@ -41,6 +45,7 @@ namespace Airborne.Scenario {
         static public IEnumerator ExecuteHourLoadEffect(TimeLoadMode loadMode) {
             Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler, out TimeState timeState, out BuildingScenario scenario, out InventoryState inv);
+            Find.State(out RoomFocusState roomFocus);
 
             building.PauseVisualUpdates = true;
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
@@ -48,8 +53,9 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return 0.5f;
 
-            yield return PreloadHour(timeState);
+            yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
@@ -75,6 +81,8 @@ namespace Airborne.Scenario {
             // TODO: play effect
             yield return null;
 
+            TriggerLoopStart(timeState);
+
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
@@ -83,7 +91,7 @@ namespace Airborne.Scenario {
 
         #region Small Operations
 
-        static private IEnumerator PreloadHour(TimeState timeState) {
+        static private IEnumerator PreloadHour(TimeState timeState, BuildingState building) {
             using (var t = TempVarTable.Alloc()) {
                 t.Set("hourIndex", timeState.CurrentHourIndex);
                 t.Set("loopType", timeState.LoopType == TimeLoopType.Investigation ? "Investigation" : "Mitigation");
@@ -97,6 +105,8 @@ namespace Airborne.Scenario {
             while (Game.Files.AnyHighPriorityRequestsLoading()) {
                 yield return null;
             }
+
+            ScenarioUtility.ExecuteResidentScripts(building);
         }
 
         static private void TriggerHourStart(TimeState timeState) {

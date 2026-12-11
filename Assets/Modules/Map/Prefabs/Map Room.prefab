@@ -135,6 +135,9 @@ MonoBehaviour:
   ResidentPositions: {fileID: 2629464374057227561}
   FeaturePositions: {fileID: 6235378293353500538}
   MeterPositions: {fileID: 5111662134659426829}
+  UnknownOverlayGroup: {fileID: 6158561685557087295}
+  ResidentsToAccommodate: []
+  FeaturesToAccommodate: []
 --- !u!1 &1473784165403272359
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,7 +335,6 @@ MonoBehaviour:
   - {fileID: 143582733462771888}
   - {fileID: 474984593517733803}
   - {fileID: 3131060809758033515}
-  FilledState: 0
 --- !u!1 &2705438824876297627
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,7 +346,8 @@ GameObject:
   - component: {fileID: 4242047484326456793}
   - component: {fileID: 6295759577831094559}
   - component: {fileID: 3767073615400629478}
-  m_Layer: 5
+  - component: {fileID: 8115463493182630124}
+  m_Layer: 14
   m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -402,6 +405,18 @@ MonoBehaviour:
   m_Resolution: 0
   m_Outline: 0
   m_Thickness: 1
+--- !u!114 &8115463493182630124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2705438824876297627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e62c6038c881c3f4792791e2758bb563, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3450836729811559050
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,7 +428,7 @@ GameObject:
   - component: {fileID: 4831614410422401877}
   - component: {fileID: 2386312846943001087}
   - component: {fileID: 3883322420544235728}
-  m_Layer: 5
+  m_Layer: 14
   m_Name: Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -569,7 +584,6 @@ MonoBehaviour:
   - {fileID: 1376006067878041162}
   - {fileID: 1829496570683969750}
   - {fileID: 5381304007086191992}
-  FilledState: 0
 --- !u!1 &6859132776150787275
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,7 +802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6158561685557087295}
   - component: {fileID: 8880523693584670410}
-  m_Layer: 5
+  m_Layer: 14
   m_Name: Unknown Overlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -948,7 +962,6 @@ MonoBehaviour:
   - {fileID: 3029095726296745338}
   - {fileID: 1142309035940984822}
   - {fileID: 9003314737848016221}
-  FilledState: 0
 --- !u!1001 &775914883903526470
 PrefabInstance:
   m_ObjectHideFlags: 0

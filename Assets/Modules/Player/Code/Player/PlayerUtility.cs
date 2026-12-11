@@ -1,5 +1,6 @@
 using System;
 using Airborne.Building;
+using Airborne.Scenario;
 using Airborne.Schedule;
 using FieldDay.Scripting;
 using FieldDay.UI;
@@ -13,6 +14,26 @@ namespace Airborne.Player {
 
         static public bool CanPlayerMove(PlayerController controller, TimeState timeState) {
             return timeState.FlowMode == TimeFlowMode.Playing & controller.Input.IsInputEnabled();
+        }
+
+        static public void SnapPlayerToLocation(PlayerController controller, RoomFocusState focusState, BuildingManifest manifest, byte roomIndex, byte postIndex) {
+            RoomInstance roomInstance = manifest.Rooms[roomIndex];
+
+            if (BuildingUtility.SetActiveRoomIndex(focusState, manifest, roomIndex)) {
+                BuildingUtility.EnableRoomCamera(roomInstance);
+            }
+
+            ActionPost post = BuildingLookup.GetPostInstance(roomInstance, postIndex);
+            controller.transform.position = post.transform.position;
+        }
+
+        static public void UpdateActiveRoomFromLocation(PlayerController controller, RoomFocusState focusState, BuildingManifest manifest) {
+            int roomIndex = BuildingLookup.GetRoomIndexClosestToPoint(manifest, controller.transform.position);
+            RoomInstance roomInstance = manifest.Rooms[roomIndex];
+
+            if (BuildingUtility.SetActiveRoomIndex(focusState, manifest, roomIndex)) {
+                BuildingUtility.EnableRoomCamera(roomInstance);
+            }
         }
     }
 }

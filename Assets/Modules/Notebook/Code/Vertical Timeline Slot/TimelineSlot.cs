@@ -25,6 +25,8 @@ namespace Airborne
         public static void PopulateDataCommon(TimelineSlot slot, VTSDataDisplayBase displayBase)
         {
             displayBase.transform.parent = slot.DataContainer.Root;
+            displayBase.Rect.offsetMin = Vector2.zero;
+            displayBase.Rect.offsetMax = Vector2.zero;
         }
 
         public static void SetDisplayVisibleCommon(TimelineSlot slot, VTSDataDisplayBase displayBase, bool isVisible)
@@ -53,7 +55,7 @@ namespace Airborne
                 var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
                 var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
                 residentDisplay.Icon.sprite = symptomVisualsEntry.Icon;
-                residentDisplay.Text.SetText(symptomVisualsEntry.Text);
+                residentDisplay.Text.SetText(symptomVisualsEntry.DisplayLabel);
             }
             // check for quote
             else if (!data.ScriptNode.IsEmpty)
@@ -83,7 +85,6 @@ namespace Airborne
             featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
             featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
 
-            // hide by default, only show if player has recorded data / been at location at that time
             SetDisplayVisibleCommon(slot, displayBase, !data.IsHiddenOrNotDefined);
 
             // TODO: set room icon (wait for RoomInstance to be fully defined)

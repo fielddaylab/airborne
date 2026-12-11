@@ -12,7 +12,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2eb511bb162c0e248818c7905b6df325, type: 3}
   m_Name: SymptomVisualsConfig
   m_EditorClassIdentifier: 
-  Entries:
+  SlotBackground: {fileID: 21300000, guid: 1fc80c614c8341c459d46b4d843732b6, type: 3}
+  MinorBackground: {fileID: 21300000, guid: d7b789a9c3591c94b83c33eca24861e9, type: 3}
+  MajorBackground: {fileID: 21300000, guid: 86541c0dfef198f43a8cdd1f2aeb212b, type: 3}
+  InvalidMark: {fileID: 21300000, guid: 137a8f1d60aac6e4ebffd34c4b1ea180, type: 3}
+  UnknownMark: {fileID: 21300000, guid: 589a4fe4a08112d4c90dd5bc118680a3, type: 3}
+  ConfirmedMark: {fileID: 21300000, guid: e7ff8f3fe7855f841be8fd3f9c4ac3f4, type: 3}
+  m_Entries:
   - SymptomType: 3
-    Icon: {fileID: 21300000, guid: e3b712f6cb32e034497c86ae2b569a29, type: 3}
-    Text: Shortness of Breath
+    Icon: {fileID: 21300000, guid: cf408c8e98db1c4418669f9c61c30144, type: 3}
+    DisplayLabel: Shortness of Breath
+  - SymptomType: 2
+    Icon: {fileID: 21300000, guid: 64088a50f395c1040bb7c4d632f7ad09, type: 3}
+    DisplayLabel: Headache
+  - SymptomType: 1
+    Icon: {fileID: 21300000, guid: 0c355adfd34267c46bf3ae3973cf6443, type: 3}
+    DisplayLabel: Fainting
+  - SymptomType: 4
+    Icon: {fileID: 21300000, guid: a7a8d1d97a50f9040b6bd4e18a61eaf3, type: 3}
+    DisplayLabel: Dizziness
+  - SymptomType: 5
+    Icon: {fileID: 21300000, guid: 00e7c0bd5e1825745a56a32f0718ebd5, type: 3}
+    DisplayLabel: Eye Irritation
+  - SymptomType: 6
+    Icon: {fileID: 21300000, guid: 8b9593286f974e94ba725c3c9cf04d84, type: 3}
+    DisplayLabel: Chest Pain
+  - SymptomType: 7
+    Icon: {fileID: 21300000, guid: d597788fa6db2f24280532edda65cb48, type: 3}
+    DisplayLabel: Nausea
+  - SymptomType: 8
+    Icon: {fileID: 21300000, guid: 3ec7830f92809fb4483628ae213733e8, type: 3}
+    DisplayLabel: Confusion
+  - SymptomType: 9
+    Icon: {fileID: 21300000, guid: 972a7d4a62a87a04cafe64036db61082, type: 3}
+    DisplayLabel: Cough
+  - SymptomType: 10
+    Icon: {fileID: 21300000, guid: d035d1bf294071a4cb0bd13922cc3846, type: 3}
+    DisplayLabel: Lung Irritation
+  - SymptomType: 11
+    Icon: {fileID: 21300000, guid: 0ace36e7cf550784ca1b5bfb9aa7781b, type: 3}
+    DisplayLabel: Fatigue

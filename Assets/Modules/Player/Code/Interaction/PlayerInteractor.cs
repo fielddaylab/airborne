@@ -18,6 +18,11 @@ namespace Airborne.Player {
         [NonSerialized] public PotentialInteraction SecondaryAction;
     }
 
+    public struct PotentialInteraction {
+        public InteractVerb Verb;
+        public StringHash32 Context;
+    }
+
     static public partial class InteractionQuery {
         static private PotentialInteraction s_PotentialPrimaryInteraction;
         static private PotentialInteraction s_PotentialSecondaryInteraction;
@@ -26,6 +31,8 @@ namespace Airborne.Player {
         static public void ListPotentialInteractions(PlayerInteractor interactor, Interactable interactable, TimeLoopType loopType) {
             s_PotentialPrimaryInteraction.Verb = interactable.PrimaryAction;
             s_PotentialSecondaryInteraction.Verb = interactable.SecondaryAction;
+            s_PotentialPrimaryInteraction.Context = default;
+            s_PotentialSecondaryInteraction.Context = default;
 
             if (interactable.ActionQuery != null) {
                 interactable.ActionQuery(interactable, loopType);

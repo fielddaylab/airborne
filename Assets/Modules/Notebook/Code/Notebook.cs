@@ -24,7 +24,9 @@ namespace Airborne
         [HideInInspector] public PageCategoryId CurrCategoryId;
         [HideInInspector] public StringHash32 CurrSpecifierId;
 
-        [HideInInspector] public List<VTSDataDisplayBase> CurrDataAllocations = new List<VTSDataDisplayBase>();
+        [HideInInspector] public List<VTSResidentDataDisplay> CurrResidentDataAllocations = new List<VTSResidentDataDisplay>();
+        [HideInInspector] public List<VTSFeatureDataDisplay> CurrFeatureDataAllocations = new List<VTSFeatureDataDisplay>();
+        [HideInInspector] public List<VTSMeterDataDisplay> CurrMeterDataAllocations = new List<VTSMeterDataDisplay>();
 
         #region IRegistration
 
@@ -66,6 +68,7 @@ namespace Airborne
                                     BuildingManifest buildingManifest,
                                     ActorScheduler actorScheduler,
                                     TimeState timeState,
+                                    BuildingState buildingState,
                                     PageCategoryId pageCategoryId,
                                     StringHash32 specifierId)
         {
@@ -90,15 +93,23 @@ namespace Airborne
             // populate timeline
             if ((pageConfig.Flags & NotebookPageFlags.Timeline) != 0)
             {
-                // get relevant data pools
                 var dataPools = Find.State<VTSDataPools>();
-                VTSDataPoolsUtility.LookupPoolFromCategory(dataPools, pageConfig.PageCategoryId, out var dataPool);
 
                 // clear existing pool allocations if any exist and are not the same category
-                if (notebook.CurrDataAllocations.Count != 0
+                if (notebook.CurrResidentDataAllocations.Count != 0
                     && notebook.CurrCategoryId != pageCategoryId)
                 {
-                    VTSDataPoolsUtility.ClearPoolAllocs(dataPools, notebook);
+                    VTSDataPoolsUtility.ClearResidentPoolAllocs(dataPools, notebook);
+                }
+                else if (notebook.CurrFeatureDataAllocations.Count != 0
+                    && notebook.CurrCategoryId != pageCategoryId)
+                {
+                    VTSDataPoolsUtility.ClearFeaturePoolAllocs(dataPools, notebook);
+                }
+                else if (notebook.CurrMeterDataAllocations.Count != 0
+                    && notebook.CurrCategoryId != pageCategoryId)
+                {
+                    VTSDataPoolsUtility.ClearMeterPoolAllocs(dataPools, notebook);
                 }
 
                 // create new pool allocations if not the same category
@@ -115,21 +126,26 @@ namespace Airborne
 
                     // TODO: reset bg based on inventory state
 
-                    // TODO: reset data based on page flags
+                    // reset data based on page flags
                     if (pageConfig.PageCategoryId == PageCategoryId.Resident) 
                     {
                         // get data from specifierId lookup
                         int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
                         ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
-                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrDataAllocations[i], residentData);
+                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
                     {
-                        // TODO: get data from specifierId lookup
-                        // -- TEMP --
+                        // get data from specifierId lookup
+                        int featureIndex = BuildingLookup.GetFeatureIndex(buildingManifest, specifierId);
+                        var feature = buildingManifest.Features[featureIndex];
                         VTSFeatureData featureData = new VTSFeatureData();
-                        // -- /TEMP --
-                        TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrDataAllocations[i], featureData);
+                        featureData.FeatureId = specifierId;
+                        featureData.IsEnabled = buildingState.EnabledFeatures.IsSet(featureIndex);
+                        featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
+                        featureData.IsHiddenOrNotDefined = false;
+                        // TODO: set all toggles off by default, but only show blank slots the very first time opening the page
+                        TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
@@ -137,7 +153,7 @@ namespace Airborne
                         // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
                         // -- /TEMP --
-                        TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrDataAllocations[i], meterData);
+                        TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
 
                     // TODO: reset location icons based on inventory state
