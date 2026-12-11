@@ -129,7 +129,7 @@ namespace Airborne
         public static void RefreshRoomVisuals(MapVisualsState visualsState, InventoryState inventory, int roomIndex)
         {
             // show hidden overlay if not discovered yet
-            bool isHidden = ((1 << roomIndex) & inventory.RoomsObservedBits) == 0;
+            bool isHidden = ((1 << roomIndex) & inventory.RoomsRevealedBits) == 0;
             visualsState.AllMapRooms[roomIndex].UnknownOverlayGroup.gameObject.SetActive(isHidden);
 
             // lay out residents this room needs to accommodate
