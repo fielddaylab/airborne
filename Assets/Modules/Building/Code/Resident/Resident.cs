@@ -9,6 +9,8 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
 
+        public Sprite UIIcon;
+
 #if UNITY_EDITOR
 
         int IBaked.Order { get { return -1003; } }

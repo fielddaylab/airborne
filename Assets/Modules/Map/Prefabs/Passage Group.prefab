@@ -215,6 +215,8 @@ MonoBehaviour:
   PassageIndex: 0
   BG: {fileID: 8741945089213843863}
   Icon: {fileID: 4961400734768157672}
+  PassageType: 0
+  Interactable: {fileID: 6357634342892532301}
 --- !u!114 &6357634342892532301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,6 +233,7 @@ MonoBehaviour:
   PrimaryImage: {fileID: 4961400734768157672}
   SecondaryImage: {fileID: 0}
   CanInitiateDrag: 1
+  PageCategory: 0
 --- !u!114 &5976660532564218099
 MonoBehaviour:
   m_ObjectHideFlags: 0

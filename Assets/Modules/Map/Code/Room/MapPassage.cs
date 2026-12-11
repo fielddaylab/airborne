@@ -20,6 +20,8 @@ namespace Airborne
         public Image BG;
         public Image Icon;
         public PassageType PassageType;
+        public InteractableIcon Interactable;
+        public bool IsSrc; // versus IsTarget
     }
 
     public static class MapPassageUtility

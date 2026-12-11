@@ -9,6 +9,12 @@ using UnityEngine;
 
 namespace Airborne
 {
+    public struct FeatureIconSet
+    {
+        public Sprite On;
+        public Sprite Off;
+    }
+
     public class MapVisualsState : SharedStateComponent, IRegistrationCallbacks
     {
         [HideInInspector] public bool VisualsNeedUpdate;
@@ -17,6 +23,7 @@ namespace Airborne
         public Transform MapGroup;
 
         [HideInInspector] public MapRoom[] AllMapRooms;
+        [HideInInspector] public MapPassage[] AllMapPassages;
 
         public void OnDeregister()
         {
@@ -26,15 +33,62 @@ namespace Airborne
         {
             ObjectLookup = new Dictionary<StringHash32, InteractableIcon>();
 
-            // TODO: populate objects from pools using building manifest and construct a lookup to map ids to visual instances
+            // populate objects from pools using building manifest and construct a lookup to map ids to visual instances
+            var buildingManifest = Find.State<BuildingManifest>();
+            var pools = Find.State<MapVisualsPools>();
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
             // also include keys to the baked interactables like passageways
+            // and register the appropriate page id
+            // residents
+            for (int i = 0; i < buildingManifest.Residents.Length; i++)
+            {
+                var newInteractable = pools.InteractableIconPools.Alloc();
+                newInteractable.PageCategory = PageCategoryId.Resident;
+                newInteractable.DataId = buildingManifest.ResidentNames[i];
+                newInteractable.CanInitiateDrag = true;
+                ObjectLookup.Add(buildingManifest.ResidentNames[i], newInteractable);
+
+                // init visuals
+                newInteractable.PrimaryImage.sprite = buildingManifest.Residents[i].UIIcon;
+            }
+            // features
+            for (int i = 0; i < buildingManifest.Features.Length; i++)
+            {
+                var newInteractable = pools.InteractableIconPools.Alloc();
+                newInteractable.PageCategory = PageCategoryId.Feature;
+                newInteractable.DataId = buildingManifest.FeatureNames[i];
+                newInteractable.CanInitiateDrag = true;
+                ObjectLookup.Add(buildingManifest.FeatureNames[i], newInteractable);
+            }
+            // passages
+            for (int i = 0; i < AllMapPassages.Length; i++)
+            {
+                int passageIndex = AllMapPassages[i].PassageIndex;
+                if (buildingManifest.Passages[passageIndex].IsBidirectional)
+                {
+                    ObjectLookup.Add(buildingManifest.PassageNames[passageIndex], AllMapPassages[i].Interactable);
+                }
+                else
+                {
+                    // split name into src and target
+                    StringHash32 srcId, targetId;
+                    MapPassageUtility.SplitPassageIntoUniqueIds(buildingManifest, passageIndex, out srcId, out targetId);
+                    if (AllMapPassages[i].IsSrc)
+                    {
+                        AllMapPassages[i].Interactable.DataId = srcId;
+                        ObjectLookup.Add(srcId, AllMapPassages[i].Interactable);
+                    }
+                    else
+                    {
+                        AllMapPassages[i].Interactable.DataId = targetId;
+                        ObjectLookup.Add(targetId, AllMapPassages[i].Interactable);
+                    }
+                }
+            }
 
             // store rooms by index
             AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
             Array.Sort(AllMapRooms, (a, b) => a.RoomIndex.CompareTo(b.RoomIndex));
-
-            var buildingManifest = Find.State<BuildingManifest>();
 
             // Init rooms with correct names
             for (int i = 0; i < AllMapRooms.Length; i++)
@@ -83,12 +137,12 @@ namespace Airborne
             }
         }
 
-        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled)
+        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled, FeatureIconSet iconSet)
         {
-            // TODO: 
             var interactable = visualsState.ObjectLookup[featureId];
 
             // update features on/off
+            interactable.PrimaryImage.sprite = isEnabled ? iconSet.On : iconSet.Off;
         }
 
         public static void RefreshPassageVisuals(MapVisualsState visualsState, StringHash32 passageId, bool isOpen)

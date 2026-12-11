@@ -64,7 +64,7 @@ namespace Airborne
                     bool isEnabled = ((featureTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
                     FeatureInstance featureInstance = buildingManifest.Features[i];
                     // TODO: get data to look up icon set
-                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled);
+                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.IconSet);
                 }
 
                 // update passages

@@ -26,7 +26,7 @@ namespace Airborne.Building {
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
 
-        // TODO: add some form of data so we can look up which icon set a feature of this type should use in the map
+        public FeatureIconSet IconSet;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();

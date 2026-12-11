@@ -10,6 +10,4 @@ namespace Airborne
 
         public InteractableIconPool InteractableIconPools;
     }
-
-    // TODO: get data for object and populate InteractableIcon with it
 }
