@@ -12,7 +12,7 @@ namespace Airborne.Schedule {
             ecs.Register(&Update, new SysUpdate(GameLoopPhase.UnscaledLateUpdate, 0), 
                 new SysPermissions()
                     .ReadShared<TimeState>()
-                    .ReadWriteShared<MapVisualsState>());
+                    .ReadWriteShared<MapVisualsState>()
                     .ReadShared<ScrubbableTimeState>()
                     .ReadShared<TimeScheduler>());
         }
