@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using BeauUtil;
+using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scenes;
 using FieldDay.UI.Widgets;
@@ -12,9 +13,11 @@ namespace Airborne.Observation {
         public GameObject EnabledView;
         public GameObject DisabledView;
         
+        [NonSerialized] public int FeatureIndex = -1;
+        
         public IEnumerator<WorkSlicer.Result?> Preload() {
             CloseView();
-            CloseButton.OnClick.AddListener(CloseView);
+            CloseButton.OnClick.AddListener(OnClose);
             return null;
         }
         
@@ -25,6 +28,12 @@ namespace Airborne.Observation {
 
         public void CloseView() {
             gameObject.SetActive(false);
+        }
+        
+        public void OnClose() {
+            Find.State(out ObservationState obState);
+            ObservationUtility.CloseObservation(obState);
+            // CloseView() called in CloseObservation()
         }
         
         public void SetEnabledView() {

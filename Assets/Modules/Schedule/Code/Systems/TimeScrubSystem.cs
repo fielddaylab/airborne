@@ -177,7 +177,7 @@ namespace Airborne.Schedule {
             }
             
             if (FlagSet.Consume(ref scrubState.QueuedActions, ScrubActionFlags.LoadHour)) {
-                Log.Msg("[HourLoadSystem] Loading hour {0}...", scrubState.CurrentHourIndex);
+                Log.Msg("[TimeScrub] Loading preview hour {0}...", scrubState.CurrentHourIndex);
                 scrubState.OnHourChange.Invoke(scrubState.CurrentHourIndex);
             }
         }

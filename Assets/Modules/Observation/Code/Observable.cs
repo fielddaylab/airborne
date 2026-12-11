@@ -8,7 +8,7 @@ using FieldDay.Scenes;
 namespace Airborne.Observation {
     public class Observable : BatchedComponent, IScenePreload {
         public ObservationView View;
-        public int FeatureIndex;
+        [HideInEditor] public int FeatureIndex;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
