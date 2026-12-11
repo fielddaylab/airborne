@@ -24,6 +24,7 @@ namespace Airborne
                     .ReadShared<TimeState>()
                     .ReadShared<FilesUi>()
                     .ReadShared<InventoryState>()
+                    .ReadShared<ScrubbableTimeState>()
             );
         }
 
@@ -36,10 +37,15 @@ namespace Airborne
             Find.State(out InventoryState inventory);
             Find.State(out TimeState timeState);
             Find.State(out FilesUi filesUi);
+            Find.State(out ScrubbableTimeState scrubbableTimeState);
+
 
             if (visualsState.VisualsNeedUpdate && filesUi.IsOpen)
             {
                 // update visuals (pull from BuildingState, InventoryState, and ActorScheduler)
+
+                // differentiate between when using timeState and scrubbableTimeState for the visuals
+                int currHourIndex = scrubbableTimeState.Scrubbing ? scrubbableTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
 
                 // clear transient visuals
                 for (int i = 0; i < buildingManifest.Rooms.Length; i++)
@@ -53,7 +59,7 @@ namespace Airborne
                     StringHash32 residentId = BuildingLookup.GetResidentId(buildingManifest, i);
                     Resident residentInstance = buildingManifest.Residents[i];
                     ResidentTimeline residentTimeline = scheduler.DefaultResidentTimelines[i]; // TODO: ensure timelines are indexed the same (residents in the same order) as building manifest and buildingState
-                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[timeState.CurrentHourIndex]);
+                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[currHourIndex]);
                 }
 
                 // update features
@@ -61,7 +67,7 @@ namespace Airborne
                 {
                     StringHash32 featureId = BuildingLookup.GetFeatureId(buildingManifest, i);
                     FeatureTimeline featureTimeline = scheduler.DefaultFeatureTimelines[i];
-                    bool isEnabled = ((featureTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
+                    bool isEnabled = ((featureTimeline.EnabledMask >> currHourIndex) & 1) == 1;
                     FeatureInstance featureInstance = buildingManifest.Features[i];
                     MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.IconSet);
                 }
@@ -72,7 +78,7 @@ namespace Airborne
                     StringHash32 passageId = BuildingLookup.GetPassageId(buildingManifest, i);
                     PassageTimeline passageTimeline = scheduler.DefaultPassageTimelines[i];
                     PassageInstance passageInstance = buildingManifest.Passages[i];
-                    bool isOpen = ((passageTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
+                    bool isOpen = ((passageTimeline.EnabledMask >> currHourIndex) & 1) == 1;
 
                     if (passageInstance.IsBidirectional)
                     {
@@ -92,7 +98,7 @@ namespace Airborne
                 for (int i = 0; i < inventory.Rooms.Length; i++)
                 {
                     RecordedRoomLevels roomLevels = inventory.Rooms[i].RoomLevels;
-                    var currRoomLevel = roomLevels[timeState.CurrentHourIndex];
+                    var currRoomLevel = roomLevels[currHourIndex];
 
                     StringHash32 meterId;
                     for (int p = 0; p < BuildingConsts.MaxPollutants; p++)

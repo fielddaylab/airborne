@@ -138,6 +138,11 @@ namespace Airborne
 
                     // generate a pooled icon
                     DragUtility.GeneratePooledIcon(dragState, out var newIcon);
+                    newIcon.PrimaryImage = hitIcon.PrimaryImage;
+                    newIcon.SecondaryImage = hitIcon.SecondaryImage;
+                    newIcon.CanInitiateDrag = false;
+                    newIcon.PageCategory = hitIcon.PageCategory;
+                    newIcon.DataId = hitIcon.DataId;
 
                     // start a new drag
                     DragUtility.RegisterDrag(dragState, newIcon);
