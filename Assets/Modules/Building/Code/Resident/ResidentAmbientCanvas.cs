@@ -1,15 +1,21 @@
 using Airborne.Pollutants;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay.Animation;
 using FieldDay.Scenes;
 using FieldDay.UI;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Airborne.Building {
     public sealed class ResidentAmbientCanvas : SharedPanel, IScenePreload {
-        public ResidentAmbientCanvasBlock[] Blocks;
+        [Required] public CanvasGroup FadeCanvas;
+        [Required] public ResidentAmbientCanvasBlock[] Blocks;
+        
         [NonSerialized] public int BlocksUsed = 0;
+        [NonSerialized] public bool ShouldBeVisible = true;
+        [NonSerialized] public AnimHandle FadeAnimation;
 
         IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
             foreach(var block in Blocks) {
