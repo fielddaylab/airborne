@@ -579,8 +579,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: IsSrc
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
@@ -913,6 +921,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 2
       objectReference: {fileID: 0}
@@ -1039,8 +1051,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
-      value: 7
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
@@ -1128,7 +1144,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: c5d49b04451c168489b454ab059a635b, type: 3}
     - target: {fileID: 8208751931560915444, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Name
-      value: Passage Group (living-to-basement) (1)
+      value: Passage Group (basement to living)
       objectReference: {fileID: 0}
     - target: {fileID: 8741945089213843863, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Sprite
@@ -1361,8 +1377,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4583579331068090177, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1597,6 +1617,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: IsSrc
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 4
       objectReference: {fileID: 0}
@@ -1714,6 +1742,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4583579331068090177, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068

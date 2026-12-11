@@ -1,3 +1,4 @@
+using Airborne.Building;
 using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
@@ -61,9 +62,15 @@ namespace Airborne
             }
         }
 
-        public static void OpenPage(Notebook notebook, PageCategoryId pageCategoryId, StringHash32 specifierId)
+        public static void OpenPage(Notebook notebook,
+                                    BuildingManifest buildingManifest,
+                                    ActorScheduler actorScheduler,
+                                    TimeState timeState,
+                                    PageCategoryId pageCategoryId,
+                                    StringHash32 specifierId)
         {
             if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
+            if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
             var pageConfig = notebook.PageLookup[pageCategoryId];
 
@@ -111,10 +118,9 @@ namespace Airborne
                     // TODO: reset data based on page flags
                     if (pageConfig.PageCategoryId == PageCategoryId.Resident) 
                     {
-                        // TODO: get data from specifierId lookup
-                        // -- TEMP --
-                        ResidentTimeBlock residentData = new ResidentTimeBlock();
-                        // -- /TEMP --
+                        // get data from specifierId lookup
+                        int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
+                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
                         TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrDataAllocations[i], residentData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)

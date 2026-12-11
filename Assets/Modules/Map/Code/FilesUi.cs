@@ -29,6 +29,8 @@ namespace Airborne
             IsOpen = false;
             CaseFilesUtility.SyncVisuals(this);
             CloseBtn.OnClick.AddListener(HandleCloseButtonClicked);
+
+            // TODO: Init scenario goal text
         }
 
         #endregion // IRegistration

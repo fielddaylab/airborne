@@ -26,6 +26,8 @@ namespace Airborne.Building {
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
 
+        public FeatureIconSet IconSet;
+
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
             if (renderElement) {

@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 648b25cff557a8d41aed934e234967e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LeftIcon: {fileID: 0}
+  LeftIcon: {fileID: 2332356858654058079}
   Toggle: {fileID: 1469081766993534624}
   Style: {fileID: 8487046917780394528}
 --- !u!1 &8530396913357641251

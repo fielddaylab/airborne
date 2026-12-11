@@ -12,6 +12,7 @@ namespace Airborne.Schedule {
             ecs.Register(&Update, new SysUpdate(GameLoopPhase.UnscaledLateUpdate, 0), 
                 new SysPermissions()
                     .ReadShared<TimeState>()
+                    .ReadWriteShared<MapVisualsState>()
                     .ReadShared<ScrubbableTimeState>()
                     .ReadShared<TimeScheduler>());
         }
@@ -27,6 +28,9 @@ namespace Airborne.Schedule {
             if (scrubState.Scrubbing) {
                 if (scrubState.CurrentHourIndex != panel.LastKnownHour) {
                     TimelineUtility.UpdateHighlightedHour(panel, scrubState.CurrentHourIndex);
+
+                    var mapVisuals = Find.State<MapVisualsState>();
+                    mapVisuals.VisualsNeedUpdate = true;
                 }
                 if (scrubState.CurrentMinuteAccumulator != panel.LastKnownMinute) {
                     TimelineUtility.SetTimelineMinutes(panel, scrubState.CurrentMinuteAccumulator);

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3711518769302869908}
   - component: {fileID: 6739829170829273416}
   - component: {fileID: 2908449165061264195}
+  - component: {fileID: 5302095432296452293}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -70,6 +71,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52dc47cc1ebc2a4fb73957dd4b38950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5302095432296452293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274927962698950989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e97834baafef211469589a0b18b4f70a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5603816170658904101
 GameObject:
   m_ObjectHideFlags: 0
@@ -81,6 +94,8 @@ GameObject:
   - component: {fileID: 8471634452508689140}
   - component: {fileID: 1272652859258855365}
   - component: {fileID: 6435668226286791135}
+  - component: {fileID: 2257606575398855978}
+  - component: {fileID: 4965857647162267715}
   m_Layer: 0
   m_Name: States
   m_TagString: Untagged
@@ -154,11 +169,49 @@ MonoBehaviour:
   StairsUpClosed: {fileID: 21300000, guid: c5d49b04451c168489b454ab059a635b, type: 3}
   VentOpen: {fileID: 21300000, guid: 4e9b86b086a535043ad60ddaae113a13, type: 3}
   VentClosed: {fileID: 21300000, guid: 604045756e536bf49b3ef936c35cc079, type: 3}
+  PassageBGOpen: {fileID: 21300000, guid: 4bf491a986120db4ea6b6cb26015c3ec, type: 3}
+  PassageBGClosed: {fileID: 21300000, guid: acaacf918e2c8be44b35817f67e25e14, type: 3}
   RoomUnknown: {fileID: 21300000, guid: b8b65ed5a8fecd04abd1b0c1fce83542, type: 3}
   COColor: {r: 0.9803922, g: 0.39607847, b: 0.39607847, a: 1}
   O3Color: {r: 0.4666667, g: 0.7254902, b: 0.26666668, a: 1}
   VOCColor: {r: 0.24705884, g: 0.5803922, b: 0.5529412, a: 1}
   NOXColor: {r: 0.4156863, g: 0.39607847, b: 0.9803922, a: 1}
+--- !u!114 &2257606575398855978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603816170658904101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 339ee990a5b1a3940aabae3fb1fe6d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  VisualsNeedUpdate: 0
+  MapGroup: {fileID: 8681530539225334514}
+  AllMapRooms: []
+--- !u!114 &4965857647162267715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603816170658904101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237f9647acbf65943a930f60f8f31c61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InteractableIconPools:
+    m_Prefab: {fileID: 2527578298326854289, guid: 90c7bc38eb3a4f14794341ebd0c04bef, type: 3}
+    m_Name: 
+    m_InitialCapacity: 16
+    m_PrewarmOnInitialize: 1
+    m_InitialPrewarm: 8
+    m_DefaultPoolRoot: {fileID: 846143454282131814}
+    m_DefaultSpawnRoot: {fileID: 0}
+    m_ResetTransformOnAlloc: 1
 --- !u!1 &8528555835149572600
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,6 +346,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+--- !u!224 &846143454282131814 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 642565977633689291, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+  m_PrefabInstance: {fileID: 240028504657864621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3867464243169761553 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3962955029189574332, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
@@ -301,6 +359,11 @@ RectTransform:
 --- !u!223 &3917479257680243598 stripped
 Canvas:
   m_CorrespondingSourceObject: {fileID: 3821706731602594851, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+  m_PrefabInstance: {fileID: 240028504657864621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8681530539225334514 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8876100774206301535, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
   m_PrefabInstance: {fileID: 240028504657864621}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8365106161322634174

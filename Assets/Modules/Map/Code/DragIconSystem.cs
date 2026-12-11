@@ -1,3 +1,5 @@
+using Airborne.Building;
+using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.HID;
@@ -19,6 +21,9 @@ namespace Airborne
                 new SysPermissions()
                     .ReadWriteShared<DragIconState>()
                     .ReadShared<Notebook>()
+                    .ReadShared<BuildingManifest>()
+                    .ReadShared<ActorScheduler>()
+                    .ReadShared<TimeState>()
             );
         }
 
@@ -26,6 +31,9 @@ namespace Airborne
         {
             Find.State(out DragIconState dragState);
             Find.State(out Notebook notebookState);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out ActorScheduler actorScheduler);
+            Find.State(out TimeState timeState);
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
@@ -33,11 +41,15 @@ namespace Airborne
             }
             else
             {
-                ProcessDefaultMode(notebookState, dragState);
+                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState);
             }
         }
 
-        static private void ProcessDefaultMode(Notebook notebookState, DragIconState dragState)
+        static private void ProcessDefaultMode(Notebook notebookState,
+                                               DragIconState dragState,
+                                               BuildingManifest buildingManifest,
+                                               ActorScheduler actorScheduler,
+                                               TimeState timeState)
         {
             // click opens relevant page with vertical timeline
             // on click button
@@ -64,13 +76,11 @@ namespace Airborne
 
                 if (hitIcon != null)
                 {
-                    // TODO: get info from clicked icon
-                    // -- TEMP -- 
-                    PageCategoryId id = PageCategoryId.None;
-                    StringHash32 specifier = StringHash32.Null;
-                    // -- /TEMP -- 
+                    // get info from clicked icon
+                    PageCategoryId id = hitIcon.PageCategory;
+                    StringHash32 specifier = hitIcon.DataId;
 
-                    NotebookUtility.OpenPage(notebookState, id, specifier);
+                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, id, specifier);
                 }
             }
         }

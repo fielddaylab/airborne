@@ -10,5 +10,10 @@ namespace Airborne
     {
         public int RoomIndex;
         public TMP_Text RoomNameText;
+        public MapPositionGroup ResidentPositions;
+        public MapPositionGroup FeaturePositions;
+        public MapPositionGroup MeterPositions;
+
+        [HideInInspector] public List<StringHash32> ResidentsToAccommodate = new List<StringHash32>();
     }
 }
