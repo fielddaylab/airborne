@@ -6,6 +6,7 @@ using FieldDay;
 using FieldDay.SharedState;
 using System.Collections.Generic;
 using System.Linq;
+using Airborne.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -118,6 +119,8 @@ namespace Airborne
                     // create new allocations of the correct category
                     VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
+                
+                Find.State(out InventoryState inventory);
 
                 // populate the allocations with relevant data
                 for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
@@ -141,7 +144,7 @@ namespace Airborne
                         var feature = buildingManifest.Features[featureIndex];
                         VTSFeatureData featureData = new VTSFeatureData();
                         featureData.FeatureId = specifierId;
-                        featureData.IsEnabled = buildingState.EnabledFeatures.IsSet(featureIndex);
+                        featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
                         featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
                         featureData.IsHiddenOrNotDefined = false;
                         // TODO: set all toggles off by default, but only show blank slots the very first time opening the page
