@@ -23,6 +23,7 @@ namespace Airborne.Scenario {
         static public IEnumerator ExecuteRewindEffect(TimeRewindMode rewindMode) {
             Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler, out TimeState timeState, out BuildingScenario scenario, out InventoryState inv);
+            Find.State(out RoomFocusState roomFocus);
 
             building.PauseVisualUpdates = true;
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
@@ -32,6 +33,8 @@ namespace Airborne.Scenario {
 
             yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+            yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
         }
@@ -42,6 +45,7 @@ namespace Airborne.Scenario {
         static public IEnumerator ExecuteHourLoadEffect(TimeLoadMode loadMode) {
             Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler, out TimeState timeState, out BuildingScenario scenario, out InventoryState inv);
+            Find.State(out RoomFocusState roomFocus);
 
             building.PauseVisualUpdates = true;
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
@@ -51,6 +55,7 @@ namespace Airborne.Scenario {
 
             yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;

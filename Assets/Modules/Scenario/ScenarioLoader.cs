@@ -61,10 +61,16 @@ namespace Airborne.Scenario {
                 AsyncFlags.MainThreadOnly | AsyncFlags.HighPriority
                 );
 
-            Find.State(out CameraFocusState cameraState);
+            Find.State(out CameraFocusState cameraState, out RoomFocusState roomFocus, out BuildingManifest manifest);
+            Find.State(out ActorScheduler scheduler);
             PlayerController player = Find.FirstComponent<PlayerController>();
             if (player != null) {
                 CameraFocusUtility.SetFocus(cameraState, player.transform);
+                if (scheduler.SpawnLocation.RoomIndex == BuildingConsts.NullIndex) {
+                    PlayerUtility.UpdateActiveRoomFromLocation(player, roomFocus, manifest);
+                } else {
+                    PlayerUtility.SnapPlayerToLocation(player, roomFocus, manifest, scheduler.SpawnLocation.RoomIndex, scheduler.SpawnLocation.PostIndex);
+                }
             }
         }
     }

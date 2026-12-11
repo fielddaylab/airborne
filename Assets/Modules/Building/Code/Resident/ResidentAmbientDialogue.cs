@@ -16,11 +16,6 @@ using System.Text;
 using UnityEngine;
 
 namespace Airborne.Building {
-    [RequireComponent(typeof(Resident))]
-    public sealed class ResidentAmbientDialogue : BatchedComponent {
-        
-    }
-
     static public partial class ResidentDialogueUtility {
         #region Forwarding
 
@@ -36,7 +31,7 @@ namespace Airborne.Building {
 
         #endregion // Forwarding
 
-        static public void PopulateAmbientDialogue(in RuntimeResidentState residentState, ref RuntimeResidentDialogState dialogueState) {
+        static public void GenerateAmbientDialogue(in RuntimeResidentState residentState, ref RuntimeResidentDialogState dialogueState) {
             dialogueState.AmbientText.Clear();
             dialogueState.PollutantMask = 0;
 

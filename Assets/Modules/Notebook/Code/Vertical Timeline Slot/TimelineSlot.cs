@@ -53,7 +53,7 @@ namespace Airborne
                 var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
                 var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
                 residentDisplay.Icon.sprite = symptomVisualsEntry.Icon;
-                residentDisplay.Text.SetText(symptomVisualsEntry.Text);
+                residentDisplay.Text.SetText(symptomVisualsEntry.DisplayLabel);
             }
             // check for quote
             else if (!data.ScriptNode.IsEmpty)

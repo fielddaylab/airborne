@@ -22,6 +22,9 @@ $call CopyResidentScheduleRange(10, 14, "Grandma")
 $call ScheduleResidentScript(11, "Grandma", TestBuilding.Ambient.Grandma.Hour11)
 $call ScheduleResidentLocation(10, "Grandma", "WeirdRoom", "Post0")
 
+$call ScheduleResidentScript(13, Grandma, TestBuilding.Ambient.Grandma.Hour1pm)
+$call ScheduleResidentSymptom(14, "Grandma", AirwayIrritation)
+
 #ActionList(Lamp)
 $call SetPrimaryAction("Look")
 
@@ -49,5 +52,10 @@ $call SetPrimaryAction("Talk")
 :: Ambient.Grandma.Hour11
 #AmbientNode()
 Time to make my famous roast!
+
+:: Ambient.Grandma.Hour1pm
+#AmbientNode()
+Is this pan all smoky??
+$call IndicatePollutant(NitrogenOxide)
 
 // endregion Grandma

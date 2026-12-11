@@ -403,7 +403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Root: {fileID: 4286979944761519799}
-  Mode: 2
+  Mode: 0
   SyncDimensions: 255
   UpdateRootDimensions: 3
   Padding: {x: 16, y: 16}

@@ -36,6 +36,7 @@ namespace Airborne.Building {
         // Visual update queue
         [NonSerialized] public bool PauseVisualUpdates = false;
         [NonSerialized] public BitSet32 QueuedResidentVisualUpdates;
+        [NonSerialized] public BitSet32 QueuedResidentAmbientUpdates;
         [NonSerialized] public BitSet32 QueuedPassageVisualUpdates;
         [NonSerialized] public BitSet64 QueuedFeatureVisualUpdates;
         [NonSerialized] public BitSet32 QueuedItemVisualUpdates;
@@ -85,11 +86,40 @@ namespace Airborne.Building {
             buildingState.Meters = new RuntimeMeterState[meterCount];
 
             for(int i = 0; i < objectCounts.ResidentCount; i++) {
+                buildingState.Residents[i].RoomIndex = BuildingConsts.NullIndex;
                 buildingState.ResidentDialogues[i].AmbientText = new StringBuilder(ResidentDialogueUtility.MaxDialogueTextLength);
+            }
+
+            for (int i = 0; i < objectCounts.ItemCount; i++) {
+                buildingState.Items[i].RoomIndex = BuildingConsts.NullIndex;
+            }
+
+            for (int i = 0; i < meterCount; i++) {
+                buildingState.Meters[i].RoomIndex = BuildingConsts.NullIndex;
             }
         }
 
         #endregion // Initialization
+
+        #region Residents
+
+        static public bool ChangeResidentRoomRegistration(BuildingState buildingState, int residentIndex, byte start, byte end) {
+            if (start == end) {
+                return false;
+            }
+
+            ref RuntimeResidentState residentState = ref buildingState.Residents[residentIndex];
+            if (start != BuildingConsts.NullIndex) {
+                buildingState.Rooms[start].Residents.Set(residentIndex, false);
+            }
+            if (end != BuildingConsts.NullIndex) {
+                buildingState.Rooms[end].Residents.Set(residentIndex, true);
+            }
+            residentState.RoomIndex = end;
+            return true;
+        }
+
+        #endregion // Residents
 
         #region Items
 
@@ -128,6 +158,7 @@ namespace Airborne.Building {
             if (end != BuildingConsts.NullIndex) {
                 buildingState.Rooms[end].Items.Set(itemIndex, true);
             }
+            itemState.RoomIndex = end;
         }
 
         #endregion // Items
@@ -163,7 +194,7 @@ namespace Airborne.Building {
         #region Visual Update Queues
 
         /// <summary>
-        /// Queues a passage to have its visual state updated.
+        /// Queues a resident to have its visual state updated.
         /// </summary>
         static public void QueueResidentUpdate(BuildingState buildingState, int residentIndex) {
             Assert.NotNullOrDestroyed(buildingState);
@@ -172,7 +203,16 @@ namespace Airborne.Building {
         }
 
         /// <summary>
-        /// Queues a passage to have its visual state updated.
+        /// Queues a resident to have its ambient state refreshed.
+        /// </summary>
+        static public void QueueResidentAmbientRefresh(BuildingState buildingState, int residentIndex) {
+            Assert.NotNullOrDestroyed(buildingState);
+
+            buildingState.QueuedResidentAmbientUpdates.Set(residentIndex);
+        }
+
+        /// <summary>
+        /// Queues a feature to have its visual state updated.
         /// </summary>
         static public void QueueFeatureUpdate(BuildingState buildingState, int featureIndex) {
             Assert.NotNullOrDestroyed(buildingState);

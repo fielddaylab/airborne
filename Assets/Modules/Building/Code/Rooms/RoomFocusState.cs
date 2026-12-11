@@ -13,6 +13,12 @@ namespace Airborne.Building
         [NonSerialized] public RoomInstance CachedActiveRoomInstance = null;
 
         [NonSerialized] public Routine RoomSwitchRoutine;
+        [NonSerialized] public RoomDirtyFlags DirtyFlags;
+    }
+
+    [Flags]
+    public enum RoomDirtyFlags : uint {
+        ResidentAmbient = 0x01
     }
     
     static public partial class BuildingUtility {
@@ -36,7 +42,7 @@ namespace Airborne.Building
             }
         }
 
-        static public void SetActiveRoomIndex(RoomFocusState state, BuildingManifest manifest, int roomIndex) {
+        static public bool SetActiveRoomIndex(RoomFocusState state, BuildingManifest manifest, int roomIndex) {
             Assert.NotNullOrDestroyed(state);
             Assert.True(roomIndex >= 0 && roomIndex < manifest.Rooms.Length, "Room index {0} out of bounds", roomIndex);
 
@@ -47,7 +53,10 @@ namespace Airborne.Building
                 state.ActiveRoomIndex = roomIndex;
                 state.CachedActiveRoomInstance = manifest.Rooms[roomIndex];
                 EnableRoom(state.CachedActiveRoomInstance);
+                return true;
             }
+
+            return false;
         }
     }
 }

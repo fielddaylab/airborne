@@ -111,6 +111,7 @@ namespace Airborne.Scenario {
             for (int i = 0, len = actorSchedule.LiveResidentTimelines.Length; i < len; i++) {
                 ResidentTimeBlock block = actorSchedule.LiveResidentTimelines[i][hourIndex];
                 ref RuntimeResidentState residentState = ref state.Residents[i];
+                byte prevRoom = residentState.RoomIndex;
                 if (!AreResidentTimeBlocksEqual(block, residentState)) {
                     residentState.RoomIndex = block.RoomIndex;
                     residentState.PostIndex = block.PostIndex;
@@ -120,6 +121,8 @@ namespace Airborne.Scenario {
                     if (applyMode != ActorScheduleApplyMode.DataOnly) {
                         BuildingUtility.QueueResidentUpdate(state, i);
                     }
+
+                    BuildingUtility.ChangeResidentRoomRegistration(state, i, prevRoom, block.RoomIndex);
                 }
             }
         }
@@ -128,7 +131,7 @@ namespace Airborne.Scenario {
             Assert.NotNullOrDestroyed(building);
 
             for (int i = 0, len = building.Residents.Length; i < len; i++) {
-                ResidentDialogueUtility.PopulateAmbientDialogue(building.Residents[i], ref building.ResidentDialogues[i]);
+                ResidentDialogueUtility.GenerateAmbientDialogue(building.Residents[i], ref building.ResidentDialogues[i]);
             }
         }
 
@@ -287,6 +290,74 @@ namespace Airborne.Scenario {
         }
 
         #endregion // Cache Generation
+
+        #region Recording to Inventory
+
+        /// <summary>
+        /// Collects all automatic observations from being in a room at a given hour block.
+        /// Returns which parts of the inventory have changed as a result.
+        /// </summary>
+        static public InventoryDirtyFlags CollectAutomaticObservationsInRoom(BuildingState buildingState, BuildingManifest manifest, InventoryState inventoryState, int roomIndex, int hourIndex) {
+            Assert.True(roomIndex >= 0 && roomIndex < buildingState.Rooms.Length, "room index {0} out of range", roomIndex);
+            Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "hour index {0} out of range", hourIndex);
+
+            ushort roomMask = (ushort) (1u << roomIndex);
+            byte hourMask = (byte)(1u << hourIndex);
+
+            InventoryDirtyFlags changedFlags = default;
+
+            RuntimeRoomState roomState = buildingState.Rooms[roomIndex];
+            RoomInstance roomInstance = manifest.Rooms[roomIndex];
+
+            // observe the existence of the room
+            if ((inventoryState.RoomsRevealedBits & roomMask) == 0) {
+                inventoryState.RoomsRevealedBits |= roomMask;
+                inventoryState.DirtyBits |= InventoryDirtyFlags.Rooms;
+                changedFlags |= InventoryDirtyFlags.Rooms;
+            }
+
+            // observe the room at a given hour block
+            ref RoomInventory roomDataBlock = ref inventoryState.Rooms[roomIndex];
+            if ((roomDataBlock.ObservedScanaryMask & hourMask) == 0) {
+                roomDataBlock.ObservedScanaryMask |= hourMask;
+                inventoryState.DirtyBits |= InventoryDirtyFlags.RoomPollutants;
+                changedFlags |= InventoryDirtyFlags.RoomPollutants;
+            }
+
+            // observe the existence of the passages in the room
+            foreach(var passageBit in roomInstance.PassageMask) {
+                if (!inventoryState.PassagesRevealedBits.IsSet(passageBit)) {
+                    inventoryState.PassagesRevealedBits.Set(passageBit);
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Passages;
+                    changedFlags |= InventoryDirtyFlags.Passages;
+                }
+            }
+
+            // observe the residents in the room...
+            foreach (var residentBit in roomState.Residents) {
+                
+                ushort residentMask = (ushort)(1u << residentBit);
+                
+                // observe the existence of the resident
+                if ((inventoryState.ResidentsRevealedBits & residentMask) == 0) {
+                    inventoryState.ResidentsRevealedBits |= residentMask;
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Residents;
+                    changedFlags |= InventoryDirtyFlags.Residents;
+                }
+
+                // observe the resident's location at this particular time block
+                ref ResidentInventory residentDataBlock = ref inventoryState.Residents[residentBit];
+                if ((residentDataBlock.ObservedPositionMask & hourMask) == 0) {
+                    residentDataBlock.ObservedPositionMask |= hourMask;
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Residents;
+                    changedFlags |= InventoryDirtyFlags.Residents;
+                }
+            }
+
+            return changedFlags;
+        }
+
+        #endregion // Recording to Inventory
     }
 
     public enum ActorScheduleApplyMode : byte {
