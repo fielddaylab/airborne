@@ -71,12 +71,13 @@ namespace Airborne.Building {
         [Il2CppSetOption(Option.NullChecks, false)]
         static public Vector2 ClampPositionToRail(Vector2 position, CameraRail rail) {
             Assert.NotNullOrDestroyed(rail);
+            Vector2 offset = rail.transform.position;
             float minX = Math.Min(rail.PointA.x, rail.PointB.x);
             float maxX = Math.Max(rail.PointA.x, rail.PointB.x);
             float minY = Math.Min(rail.PointA.y, rail.PointB.y);
             float maxY = Math.Max(rail.PointA.y, rail.PointB.y);
-            position.x = Math.Min(Math.Max(position.x, minX), maxX);
-            position.y = Math.Min(Math.Max(position.y, minY), maxY);
+            position.x = offset.x + Math.Min(Math.Max(position.x - offset.x, minX), maxX);
+            position.y = offset.y + Math.Min(Math.Max(position.y - offset.y, minY), maxY);
             return position;
         }
 

@@ -54,11 +54,7 @@ namespace Airborne.Building {
                 RoomInstance room = Rooms[i];
                 Rect boundsRect = default;
 
-                if (room.WorldBounds != null) {
-                    boundsRect = Geom.BoundsToRect(room.WorldBounds.bounds);
-                } else {
-                    boundsRect = Geom.BoundsToRect(CalculateRecursiveBounds(gameObject, 1));
-                }
+                boundsRect = Geom.BoundsToRect(CalculateRecursiveBounds(room.gameObject, 1));
 
                 RectExtents asExtents;
                 asExtents.MinX = boundsRect.xMin;
