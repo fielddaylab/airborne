@@ -53,7 +53,12 @@ namespace FieldDay.UI.Widgets {
         IsEmpty = 0x10,
         IsFull = 0x20,
         IsToggleOn = 0x40,
-        IsPreviewing = 0x80
+        IsPreviewing = 0x80,
+        IsUnknownValue = 0x100,
+        IsConfirmedValue = 0x200,
+        IsInvalidValue = 0x400,
+
+        Mask_ValueStatus = IsEmpty | IsFull | IsUnknownValue | IsConfirmedValue | IsInvalidValue
     }
 
     public enum GuiWidgetInteractableState : byte {
