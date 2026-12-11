@@ -69,6 +69,14 @@ namespace Airborne
                     var hitObject = dragState.RaycastResults[i].gameObject;
                     if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
                     {
+                        // block anything below the unkown overlay
+                        var hitOverlay = dragState.RaycastResults[i].gameObject.GetComponent<MapUnknownOverlay>();
+                        if (hitOverlay != null)
+                        {
+                            // blocked by overlay
+                            break;
+                        }
+
                         hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 
@@ -104,6 +112,14 @@ namespace Airborne
                     var hitObject = dragState.RaycastResults[i].gameObject;
                     if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
                     {
+                        // block anything below the unkown overlay
+                        var hitOverlay = dragState.RaycastResults[i].gameObject.GetComponent<MapUnknownOverlay>();
+                        if (hitOverlay != null)
+                        {
+                            // blocked by overlay
+                            break;   
+                        }
+
                         hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 

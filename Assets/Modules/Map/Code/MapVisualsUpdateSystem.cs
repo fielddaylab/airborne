@@ -23,6 +23,7 @@ namespace Airborne
                     .ReadShared<InventoryState>()
                     .ReadShared<TimeState>()
                     .ReadShared<FilesUi>()
+                    .ReadShared<InventoryState>()
             );
         }
 
@@ -105,7 +106,7 @@ namespace Airborne
                 // update rooms
                 for (int i = 0; i < buildingManifest.Rooms.Length; i++)
                 {
-                    MapVisualsUtility.RefreshRoomVisuals(visualsState, i);
+                    MapVisualsUtility.RefreshRoomVisuals(visualsState, inventory, i);
                 }
 
                 visualsState.VisualsNeedUpdate = false;

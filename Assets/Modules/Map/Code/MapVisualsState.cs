@@ -1,4 +1,5 @@
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
@@ -125,10 +126,11 @@ namespace Airborne
             visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate.Clear();
         }
 
-        public static void RefreshRoomVisuals(MapVisualsState visualsState, int roomIndex)
+        public static void RefreshRoomVisuals(MapVisualsState visualsState, InventoryState inventory, int roomIndex)
         {
-            // TODO: 
             // show hidden overlay if not discovered yet
+            bool isHidden = ((1 << roomIndex) & inventory.RoomsObservedBits) == 0;
+            visualsState.AllMapRooms[roomIndex].UnknownOverlayGroup.gameObject.SetActive(isHidden);
 
             // lay out residents this room needs to accommodate
             MapPositionUtility.LayOut(visualsState.AllMapRooms[roomIndex].ResidentPositions, visualsState, visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate);
