@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
@@ -19,12 +20,13 @@ namespace Airborne.Scenario {
         protected override IEnumerator<WorkSlicer.Result?> OnScenePreload() {
             Find.State(out BuildingScenario scenario, out InventoryState inv, out SimulationCache cache, out BuildingState buildingState);
             Find.State(out TimeScheduler time, out ActorScheduler actors, out BuildingManifest manifest, out Simulator sim);
+            Find.State(out ResidentDialogueCache dialogueCache);
 
             BuildingManifestCounts counts = BuildingLookup.CountObjects(manifest);
 
             // initialize buffers
             Log.Msg("[BuildingLoader] Allocating buffers...");
-            ScenarioUtility.AllocateBuffers(scenario, time, actors, sim, cache, inv, buildingState, counts);
+            ScenarioUtility.AllocateBuffers(scenario, time, actors, sim, cache, inv, buildingState, dialogueCache, counts);
             yield return null;
 
             // build static graph
@@ -45,6 +47,11 @@ namespace Airborne.Scenario {
             // run initialization script
             Log.Msg("[BuildingLoader] Building default actor schedules...");
             ScenarioUtility.LoadDefaultSchedules(time, actors, sim, ScheduleStartupType.Initialization);
+
+            Game.Scenes.GetLoadContext(out SceneRequestContext context);
+            if (context.Contains("ResumingFromSave")) {
+                // TODO: load save data if we're resuming from save data
+            }
         }
 
         protected override void OnSceneEnable() {
@@ -53,6 +60,18 @@ namespace Airborne.Scenario {
                 ScenarioUtility.GenerateSimulationCacheTask(),
                 AsyncFlags.MainThreadOnly | AsyncFlags.HighPriority
                 );
+
+            Find.State(out CameraFocusState cameraState, out RoomFocusState roomFocus, out BuildingManifest manifest);
+            Find.State(out ActorScheduler scheduler);
+            PlayerController player = Find.FirstComponent<PlayerController>();
+            if (player != null) {
+                CameraFocusUtility.SetFocus(cameraState, player.transform);
+                if (scheduler.SpawnLocation.RoomIndex == BuildingConsts.NullIndex) {
+                    PlayerUtility.UpdateActiveRoomFromLocation(player, roomFocus, manifest);
+                } else {
+                    PlayerUtility.SnapPlayerToLocation(player, roomFocus, manifest, scheduler.SpawnLocation.RoomIndex, scheduler.SpawnLocation.PostIndex);
+                }
+            }
         }
     }
 }

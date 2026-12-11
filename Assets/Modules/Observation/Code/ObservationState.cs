@@ -29,13 +29,13 @@ namespace Airborne.Observation {
             
             Find.State(out Notebook notebook, out BuildingManifest buildingMan);
             Find.State(out ActorScheduler scheduler, out InventoryState inventory);
-            Find.State(out ManualObservationState mobState);
+            Find.State(out ManualObservationState mobState, out BuildingState buildState);
             
-            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, view.PageCategory, view.DataId);
+            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, view.PageCategory, view.DataId);
             
             // update has seen now (if we haven't yet seen)
-            if (!inventory.FeaturesObservedBits[view.FeatureIndex]) {
-                inventory.FeaturesObservedBits[view.FeatureIndex] = true;
+            if (!inventory.FeaturesObserved[view.FeatureIndex]) {
+                inventory.FeaturesObserved[view.FeatureIndex] = true;
             }
             
             EnableManualFeatureLogging(mobState);

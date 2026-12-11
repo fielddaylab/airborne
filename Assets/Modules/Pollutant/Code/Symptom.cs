@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using BeauUtil;
 using BeauUtil.Debugger;
+using BeauUtil.Variants;
 
 namespace Airborne.Pollutants {
     /// <summary>
@@ -9,6 +10,8 @@ namespace Airborne.Pollutants {
     /// </summary>
     [StructLayout(LayoutKind.Sequential, Size = 1)]
     public readonly struct Symptom {
+        public const int MaxTypes = 16;
+
         // Format: STTTTTTT
         private const int TypeMask = (1 << 7) - 1;
         private const int SeverityShift = 7;
@@ -16,9 +19,17 @@ namespace Airborne.Pollutants {
 
         private readonly byte m_PackedValue;
 
+        private Symptom(byte packedValue) {
+            m_PackedValue = packedValue;
+        }
+
         public Symptom(SymptomType type, SymptomSeverity severity) {
             m_PackedValue = (byte) ((((int) severity & SeverityMask) << SeverityShift)
                 | ((int) type & TypeMask));
+        }
+
+        public byte RawValue {
+            get { return m_PackedValue; }
         }
 
         public SymptomType Type {
@@ -106,6 +117,16 @@ namespace Airborne.Pollutants {
                 return SymptomNames.Severity_Major_Script;
             }
             return SymptomNames.Severity_Minor_Script;
+        }
+
+        static public Symptom ParseFromVariant(Variant variant) {
+            Assert.True(variant.Type == VariantType.Null || variant.Type == VariantType.UInt, "Symptom cannot be parsed from variant of type '{0}'", variant.Type);
+            byte packedValue = (byte) variant.AsUInt();
+            return new Symptom(packedValue);
+        }
+
+        static public Variant AsVariant(Symptom symptom) {
+            return new Variant(symptom.m_PackedValue);
         }
 
         #endregion // Utilities

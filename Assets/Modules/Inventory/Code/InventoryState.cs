@@ -16,14 +16,13 @@ namespace Airborne.Inventory {
 
         [NonSerialized] public RoomInventory[] Rooms;
         [NonSerialized] public ResidentInventory[] Residents;
-        [NonSerialized] public PassageInstance[] Passages;
         [NonSerialized] public FeatureInventory[] Features;
 
-        [NonSerialized] public ushort RoomsObservedBits;
-        [NonSerialized] public ushort ResidentsObservedBits;
-        [NonSerialized] public BitSet32 PassagesObservedBits;
-        [NonSerialized] public BitSet64 FeaturesObservedBits;
+        [NonSerialized] public ushort RoomsRevealedBits;
+        [NonSerialized] public ushort ResidentsRevealedBits;
+        [NonSerialized] public BitSet32 PassagesRevealedBits;
 
+        [NonSerialized] public BitSet64 FeaturesObserved;
         [NonSerialized] public BitSet32 ItemsCollected;
         [NonSerialized] public BitSet32 CluesCollected;
 
@@ -44,11 +43,8 @@ namespace Airborne.Inventory {
     }
 
     public struct ResidentInventory {
-        public byte ObservedScheduleMask;
-    }
-
-    public struct PassageInventory {
-        public byte ObservedScheduleMask;
+        public byte ObservedPositionMask;
+        public byte ObservedSymptomOrDialogueMask;
     }
 
     public struct FeatureInventory {
@@ -57,8 +53,7 @@ namespace Airborne.Inventory {
 
     public unsafe struct RoomInventory {
         public RecordedRoomLevels RoomLevels;
-        public byte ScanaryUsedMask;
-        public byte ScanaryStateMask;
+        public byte ObservedScanaryMask;
     }
 
     [Flags]
@@ -84,10 +79,9 @@ namespace Airborne.Inventory {
 
             inv.Rooms = new RoomInventory[counts.RoomCount];
             inv.Residents = new ResidentInventory[counts.ResidentCount];
-            inv.Passages = new PassageInstance[counts.PassageCount];
             inv.Features = new FeatureInventory[counts.FeatureCount];
 
-            inv.RoomsObservedBits = 0;
+            inv.RoomsRevealedBits = 0;
             inv.ItemsCollected = default;
             inv.CluesCollected = default;
         }

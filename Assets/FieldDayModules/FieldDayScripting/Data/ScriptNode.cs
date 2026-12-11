@@ -211,6 +211,15 @@ namespace FieldDay.Scripting {
             Flags |= ScriptNodeFlags.Exposed;
         }
 
+        [BlockMeta("instant")]
+        private void SetInstant() {
+            if ((Flags & ScriptNodeFlags.Cutscene) != 0) {
+                Log.Warn("[ScriptNode] 'instant' is not compatible with cutscene node '{0}'", FullName);
+            } else {
+                Flags |= ScriptNodeFlags.Instant;
+            }
+        }
+
         [BlockMeta("weight")]
         private void SetSelectionWeight(float probability) {
             if ((Flags & ScriptNodeFlags.Trigger) == 0) {
@@ -287,7 +296,12 @@ namespace FieldDay.Scripting {
         /// <summary>
         /// The node has a timed cooldown.
         /// </summary>
-        HasTimeCooldown = 0x400
+        HasTimeCooldown = 0x400,
+
+        /// <summary>
+        /// The node should be executed instantly, starting in a "skipping" state.
+        /// </summary>
+        Instant = 0x800,
     }
 
     [StructLayout(LayoutKind.Explicit)]

@@ -18,11 +18,6 @@ namespace Airborne.Player {
         [NonSerialized] public Component ContextComponent;
     }
 
-    public struct PotentialInteraction {
-        public InteractVerb Verb;
-        public StringHash32 Context;
-    }
-
     public delegate void InteractableInteractDelegate(Interactable interactable, InteractVerb verb, StringHash32 context);
     public delegate void InteractableActionQuery(Interactable interactable, TimeLoopType loopType);
 }
