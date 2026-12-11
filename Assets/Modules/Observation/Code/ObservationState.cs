@@ -1,5 +1,6 @@
 ﻿using System;
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
@@ -10,22 +11,38 @@ namespace Airborne.Observation {
     public class ObservationState : SharedStateComponent {
         [NonSerialized] public ObservationView ActiveView;
         
-        public void UpdateViewCallback(int hourBlock) {
+        public void UpdateViewCallback(int hourIndex) {
             Assert.NotNullOrDestroyed(ActiveView, "No ActiveView found!");
+            ObservationUtility.UpdateFeatureObservationView(this, hourIndex);
             
-            ObservationUtility.UpdateObservationViewState(ActiveView, hourBlock);
+            NotebookUtility.TryRevealFeatureVTS(hourIndex);
+            ObservationUtility.UpdateFeatureToggle(this, hourIndex);
         }
     }
     
-    public static class ObservationUtility {
-        public static void SetAndEnableObservation(ObservationState obState, ObservationView view, int featureIndex) {
+    public static partial class ObservationUtility {
+        public static void OpenFeatureObservation(ObservationState obState, ObservationView view) {
             obState.ActiveView = view;
-            view.FeatureIndex = featureIndex;
 
             Find.State(out ScrubbableTimeState scrubState, out TimeState state);
             var panel = Find.Panel<TimelinePanel>();
             
-            UpdateObservationViewState(view, scrubState.CurrentHourIndex);
+            Find.State(out Notebook notebook, out BuildingManifest buildingMan);
+            Find.State(out ActorScheduler scheduler, out InventoryState inventory);
+            Find.State(out ManualObservationState mobState);
+            
+            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, view.PageCategory, view.DataId);
+            
+            // update has seen now (if we haven't yet seen)
+            if (!inventory.FeaturesObservedBits[view.FeatureIndex]) {
+                inventory.FeaturesObservedBits[view.FeatureIndex] = true;
+            }
+            
+            EnableManualFeatureLogging(mobState);
+            
+            UpdateFeatureToggle(obState, scrubState.CurrentHourIndex);
+            UpdateFeatureObservationView(obState, scrubState.CurrentHourIndex);
+            
             state.PauseFlags |= TimePauseFlags.Observation;
             TimeUtility.StartScrubbing(state, scrubState, panel);
             
@@ -41,23 +58,26 @@ namespace Airborne.Observation {
             state.PauseFlags &= ~TimePauseFlags.Observation;
             TimeUtility.EndScrubbing(state, scrubState, panel);
             
+            Find.State(out ManualObservationState mobState);
+            DisableManualLogging(mobState);
+            
+            // todo: close current notebook state (or go to previous notebook state ?)
+            
             scrubState.OnHourChange.Deregister(obState.UpdateViewCallback);
             
             Assert.NotNullOrDestroyed(obState.ActiveView, "No ActiveView found!");
             obState.ActiveView.CloseView();
         }
         
-        public static void UpdateObservationViewState(ObservationView view, int timeBlock) {
+        public static void UpdateFeatureObservationView(ObservationState obState, int timeBlock) {
             Find.State(out ActorScheduler scheduler);
             
-            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[view.FeatureIndex], timeBlock)) {
-                view.SetEnabledView();
+            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[obState.ActiveView.FeatureIndex], timeBlock)) {
+                obState.ActiveView.SetEnabledView();
             }
             else {
-                view.SetDisabledView();
+                obState.ActiveView.SetDisabledView();
             }
         }
     }
-    
-    
 }

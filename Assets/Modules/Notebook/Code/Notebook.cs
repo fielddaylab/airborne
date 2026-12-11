@@ -6,6 +6,7 @@ using FieldDay;
 using FieldDay.SharedState;
 using System.Collections.Generic;
 using System.Linq;
+using Airborne.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -109,39 +110,54 @@ namespace Airborne
                 }
 
                 // populate the allocations with relevant data
-                for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
-                {
-                    var slot = notebook.VerticalTimeline.Slots[i];
+                switch (pageCategoryId) {
+                    case PageCategoryId.Resident:
+                        for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++) {
+                            var slot = notebook.VerticalTimeline.Slots[i];
+                            // TODO: reset bg based on inventory state
 
-                    // TODO: reset bg based on inventory state
-
-                    // TODO: reset data based on page flags
-                    if (pageConfig.PageCategoryId == PageCategoryId.Resident) 
-                    {
-                        // get data from specifierId lookup
-                        int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
-                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
-                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrDataAllocations[i], residentData);
-                    }
-                    else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
-                    {
-                        // TODO: get data from specifierId lookup
-                        // -- TEMP --
-                        VTSFeatureData featureData = new VTSFeatureData();
-                        // -- /TEMP --
-                        TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrDataAllocations[i], featureData);
-                    }
-                    else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
-                    {
-                        // TODO: get data from specifierId lookup
-                        // -- TEMP --
-                        VTSMeterData meterData = new VTSMeterData();
-                        // -- /TEMP --
-                        TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrDataAllocations[i], meterData);
-                    }
-
-                    // TODO: reset location icons based on inventory state
-
+                            // TODO: reset data based on page flags
+                            
+                            // get data from specifierId lookup
+                            int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
+                            ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
+                            TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrDataAllocations[i], residentData);
+                        }
+                        break;
+                    
+                    case PageCategoryId.Feature:
+                        Find.State(out InventoryState inventory);
+                        var featureIndex = BuildingLookup.GetFeatureIndex(buildingManifest, specifierId);
+                        
+                        // load in all time slots
+                        for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++) {
+                            var slot = notebook.VerticalTimeline.Slots[i];
+                            VTSFeatureData featureData = new VTSFeatureData();
+                            
+                            if (inventory.FeaturesObservedBits[featureIndex]) {
+                                featureData.IsHiddenOrNotDefined = false;
+                                featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
+                            }
+                            else {
+                                featureData.IsHiddenOrNotDefined = true;
+                            }
+                            
+                            TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrDataAllocations[i], featureData);
+                        }
+                        
+                        break;
+                    
+                    case PageCategoryId.Meter:
+                        for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++) {
+                            var slot = notebook.VerticalTimeline.Slots[i];
+                            // TODO: get data from specifierId lookup
+                            // -- TEMP --
+                            VTSMeterData meterData = new VTSMeterData();
+                            // -- /TEMP --
+                            TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrDataAllocations[i], meterData);
+                        }
+                        
+                        break;
                 }
             }
 
@@ -149,5 +165,16 @@ namespace Airborne
             notebook.CurrCategoryId = pageCategoryId;
             notebook.CurrSpecifierId = specifierId;
         }
+        
+        #region Observation Logging
+        public static void UpdateFeatureVTS(bool newLog, int hourIndex) {
+            // todo: update the hour row with new logged state
+            // the data already had to be pulled before this, so instead of grabbing it again, use provided details
+        }
+        
+        public static void TryRevealFeatureVTS(int hourIndex) {
+            // todo: tbd - currently assuming if we need to reveal it will be defaulted to false (so no state provided)
+        }
+        #endregion
     }
 }

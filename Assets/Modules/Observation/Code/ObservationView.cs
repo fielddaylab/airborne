@@ -13,7 +13,9 @@ namespace Airborne.Observation {
         public GameObject EnabledView;
         public GameObject DisabledView;
         
+        [NonSerialized] public StringHash32 DataId;
         [NonSerialized] public int FeatureIndex = -1;
+        [NonSerialized] public PageCategoryId PageCategory;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             CloseView();

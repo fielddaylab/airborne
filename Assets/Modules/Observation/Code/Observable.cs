@@ -8,18 +8,29 @@ using FieldDay.Scenes;
 namespace Airborne.Observation {
     public class Observable : BatchedComponent, IScenePreload {
         public ObservationView View;
-        [HideInEditor] public int FeatureIndex;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
-            if (featureInstance) FeatureIndex = featureInstance.Index;
+            if (featureInstance) {
+                View.FeatureIndex = featureInstance.Index;
+                View.DataId = featureInstance.Id;
+                View.PageCategory = PageCategoryId.Feature;
+            }
+            else {
+                MeterInstance meter = GetComponent<MeterInstance>();
+                if (meter) {
+                    // todo: meter identification (index?)
+                    View.PageCategory = PageCategoryId.Meter;
+                }
+            }
             return null;
         }
         
         // todo: on interact, enable this view
         public void OnInteract() {
             Find.State(out ObservationState state);
-            ObservationUtility.SetAndEnableObservation(state, View, FeatureIndex);
+            // todo: feature vs meter
+            ObservationUtility.OpenFeatureObservation(state, View);
         }
     }
 }
