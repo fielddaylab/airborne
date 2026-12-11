@@ -166,10 +166,6 @@ PrefabInstance:
       propertyPath: m_TargetWorldOffset.Local.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2070041658830825247, guid: a108c6c2395513449afaa37399d7cf2c, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 27.300003
-      objectReference: {fileID: 0}
     - target: {fileID: 4806151347334653077, guid: a108c6c2395513449afaa37399d7cf2c, type: 3}
       propertyPath: m_Name
       value: ResidentAmbientCanvas
