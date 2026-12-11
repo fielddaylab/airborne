@@ -52,7 +52,6 @@ namespace Airborne
                     StringHash32 residentId = BuildingLookup.GetResidentId(buildingManifest, i);
                     Resident residentInstance = buildingManifest.Residents[i];
                     ResidentTimeline residentTimeline = scheduler.DefaultResidentTimelines[i]; // TODO: ensure timelines are indexed the same (residents in the same order) as building manifest and buildingState
-                    // TODO: get data for resident's icon
                     MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[timeState.CurrentHourIndex]);
                 }
 
@@ -63,7 +62,6 @@ namespace Airborne
                     FeatureTimeline featureTimeline = scheduler.DefaultFeatureTimelines[i];
                     bool isEnabled = ((featureTimeline.EnabledMask >> timeState.CurrentHourIndex) & 1) == 1;
                     FeatureInstance featureInstance = buildingManifest.Features[i];
-                    // TODO: get data to look up icon set
                     MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.IconSet);
                 }
 

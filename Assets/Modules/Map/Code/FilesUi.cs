@@ -1,10 +1,9 @@
-using FieldDay.UI.Widgets;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using FieldDay.SharedState;
+using Airborne.Building;
 using FieldDay;
+using FieldDay.SharedState;
+using FieldDay.UI.Widgets;
 using TMPro;
+using UnityEngine;
 
 namespace Airborne
 {
@@ -31,6 +30,17 @@ namespace Airborne
             CloseBtn.OnClick.AddListener(HandleCloseButtonClicked);
 
             // TODO: Init scenario goal text
+            // -- TEMP --
+            GoalIcon.PageCategory = PageCategoryId.Resident;
+            GoalIcon.DataId = "Grandma";
+            var buildingManifest = Find.State<BuildingManifest>();
+            int roundyIndex = BuildingLookup.GetResidentIndex(buildingManifest, GoalIcon.DataId);
+            GoalIcon.PrimaryImage.sprite = buildingManifest.Residents[roundyIndex].UIIcon;
+            var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+            var symptomVisualsEntry = symptomVisualsConfig.GetEntry(Pollutants.SymptomType.Fainting);
+            GoalIcon.SecondaryImage.sprite = symptomVisualsEntry.Icon;
+            GoalText.SetText("Figure out what caused <b>Grandma</b> to <b>Faint</b>.");
+            // -- /TEMP --
         }
 
         #endregion // IRegistration

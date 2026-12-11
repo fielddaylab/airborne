@@ -24,6 +24,7 @@ namespace Airborne
                     .ReadShared<BuildingManifest>()
                     .ReadShared<ActorScheduler>()
                     .ReadShared<TimeState>()
+                    .ReadShared<BuildingState>()
             );
         }
 
@@ -34,6 +35,7 @@ namespace Airborne
             Find.State(out BuildingManifest buildingManifest);
             Find.State(out ActorScheduler actorScheduler);
             Find.State(out TimeState timeState);
+            Find.State(out BuildingState buildingState);
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
@@ -41,7 +43,7 @@ namespace Airborne
             }
             else
             {
-                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState);
+                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState);
             }
         }
 
@@ -49,7 +51,8 @@ namespace Airborne
                                                DragIconState dragState,
                                                BuildingManifest buildingManifest,
                                                ActorScheduler actorScheduler,
-                                               TimeState timeState)
+                                               TimeState timeState,
+                                               BuildingState buildingState)
         {
             // click opens relevant page with vertical timeline
             // on click button
@@ -80,7 +83,7 @@ namespace Airborne
                     PageCategoryId id = hitIcon.PageCategory;
                     StringHash32 specifier = hitIcon.DataId;
 
-                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, id, specifier);
+                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, id, specifier);
                 }
             }
         }
