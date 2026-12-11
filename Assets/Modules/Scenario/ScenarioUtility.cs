@@ -14,12 +14,13 @@ namespace Airborne.Scenario {
     static public partial class ScenarioUtility {
         #region Initialization
 
-        static public void AllocateBuffers(BuildingScenario scenario, TimeScheduler timeScheduler, ActorScheduler actorScheduler, Simulator simulator, SimulationCache cache, InventoryState inv, BuildingState buildingState, BuildingManifestCounts objectCounts) {
+        static public void AllocateBuffers(BuildingScenario scenario, TimeScheduler timeScheduler, ActorScheduler actorScheduler, Simulator simulator, SimulationCache cache, InventoryState inv, BuildingState buildingState, ResidentDialogueCache dialogueCache, BuildingManifestCounts objectCounts) {
             BuildingUtility.AllocateStateBuffers(buildingState, objectCounts, scenario.MaxMeters);
             ScheduleUtility.AllocateTimelineBuffers(actorScheduler, objectCounts.ResidentCount, objectCounts.FeatureCount, objectCounts.PassageCount);
             SimulatorUtility.AllocatePollutantBuffers(simulator, objectCounts.RoomCount, objectCounts.FeatureCount, scenario.Pollutants.Length);
             SimulatorUtility.AllocateCache(cache, objectCounts.RoomCount);
             InventoryUtility.AllocateBuffers(inv, objectCounts);
+            ResidentDialogueUtility.AllocateBuffers(dialogueCache, objectCounts.ResidentCount);
         }
 
         /// <summary>
@@ -110,6 +111,7 @@ namespace Airborne.Scenario {
             for (int i = 0, len = actorSchedule.LiveResidentTimelines.Length; i < len; i++) {
                 ResidentTimeBlock block = actorSchedule.LiveResidentTimelines[i][hourIndex];
                 ref RuntimeResidentState residentState = ref state.Residents[i];
+                byte prevRoom = residentState.RoomIndex;
                 if (!AreResidentTimeBlocksEqual(block, residentState)) {
                     residentState.RoomIndex = block.RoomIndex;
                     residentState.PostIndex = block.PostIndex;
@@ -119,7 +121,17 @@ namespace Airborne.Scenario {
                     if (applyMode != ActorScheduleApplyMode.DataOnly) {
                         BuildingUtility.QueueResidentUpdate(state, i);
                     }
+
+                    BuildingUtility.ChangeResidentRoomRegistration(state, i, prevRoom, block.RoomIndex);
                 }
+            }
+        }
+
+        static public void ExecuteResidentScripts(BuildingState building) {
+            Assert.NotNullOrDestroyed(building);
+
+            for (int i = 0, len = building.Residents.Length; i < len; i++) {
+                ResidentDialogueUtility.GenerateAmbientDialogue(building.Residents[i], ref building.ResidentDialogues[i]);
             }
         }
 
@@ -249,12 +261,14 @@ namespace Airborne.Scenario {
             using (Profiling.Time("generating simulation cache")) {
                 Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
                 Find.State(out ActorScheduler scheduler, out TimeScheduler time, out BuildingScenario scenario, out InventoryState inv);
-                Find.State(out TimeState timeState);
+                Find.State(out TimeState timeState, out ResidentDialogueCache dialogueCache);
 
                 Log.Msg("[ScenarioUtility] Generating simulation cache...");
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.DataOnly);
+                ScenarioUtility.ExecuteResidentScripts(building);
                 SimulatorUtility.RecordToCache(cache, sim);
+                ResidentDialogueUtility.RecordToCache(dialogueCache, building, 0);
                 yield return null;
 
                 for (int i = 1; i < time.HourCount; i++) {
@@ -262,6 +276,8 @@ namespace Airborne.Scenario {
                     PrepareAndTickSimulation(sim, building);
                     SimulatorUtility.RecordToCache(cache, sim);
                     ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building, ActorScheduleApplyMode.DataOnly);
+                    ScenarioUtility.ExecuteResidentScripts(building);
+                    ResidentDialogueUtility.RecordToCache(dialogueCache, building, i);
                     yield return null;
                 }
 
@@ -269,10 +285,79 @@ namespace Airborne.Scenario {
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ResidentDialogueUtility.UnpackFromCache(dialogueCache, building, 0);
             }
         }
 
         #endregion // Cache Generation
+
+        #region Recording to Inventory
+
+        /// <summary>
+        /// Collects all automatic observations from being in a room at a given hour block.
+        /// Returns which parts of the inventory have changed as a result.
+        /// </summary>
+        static public InventoryDirtyFlags CollectAutomaticObservationsInRoom(BuildingState buildingState, BuildingManifest manifest, InventoryState inventoryState, int roomIndex, int hourIndex) {
+            Assert.True(roomIndex >= 0 && roomIndex < buildingState.Rooms.Length, "room index {0} out of range", roomIndex);
+            Assert.True(hourIndex >= 0 && hourIndex < BuildingConsts.MaxHours, "hour index {0} out of range", hourIndex);
+
+            ushort roomMask = (ushort) (1u << roomIndex);
+            byte hourMask = (byte)(1u << hourIndex);
+
+            InventoryDirtyFlags changedFlags = default;
+
+            RuntimeRoomState roomState = buildingState.Rooms[roomIndex];
+            RoomInstance roomInstance = manifest.Rooms[roomIndex];
+
+            // observe the existence of the room
+            if ((inventoryState.RoomsRevealedBits & roomMask) == 0) {
+                inventoryState.RoomsRevealedBits |= roomMask;
+                inventoryState.DirtyBits |= InventoryDirtyFlags.Rooms;
+                changedFlags |= InventoryDirtyFlags.Rooms;
+            }
+
+            // observe the room at a given hour block
+            ref RoomInventory roomDataBlock = ref inventoryState.Rooms[roomIndex];
+            if ((roomDataBlock.ObservedScanaryMask & hourMask) == 0) {
+                roomDataBlock.ObservedScanaryMask |= hourMask;
+                inventoryState.DirtyBits |= InventoryDirtyFlags.RoomPollutants;
+                changedFlags |= InventoryDirtyFlags.RoomPollutants;
+            }
+
+            // observe the existence of the passages in the room
+            foreach(var passageBit in roomInstance.PassageMask) {
+                if (!inventoryState.PassagesRevealedBits.IsSet(passageBit)) {
+                    inventoryState.PassagesRevealedBits.Set(passageBit);
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Passages;
+                    changedFlags |= InventoryDirtyFlags.Passages;
+                }
+            }
+
+            // observe the residents in the room...
+            foreach (var residentBit in roomState.Residents) {
+                
+                ushort residentMask = (ushort)(1u << residentBit);
+                
+                // observe the existence of the resident
+                if ((inventoryState.ResidentsRevealedBits & residentMask) == 0) {
+                    inventoryState.ResidentsRevealedBits |= residentMask;
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Residents;
+                    changedFlags |= InventoryDirtyFlags.Residents;
+                }
+
+                // observe the resident's location at this particular time block
+                ref ResidentInventory residentDataBlock = ref inventoryState.Residents[residentBit];
+                if ((residentDataBlock.ObservedPositionMask & hourMask) == 0) {
+                    residentDataBlock.ObservedPositionMask |= hourMask;
+                    inventoryState.DirtyBits |= InventoryDirtyFlags.Residents;
+                    changedFlags |= InventoryDirtyFlags.Residents;
+                }
+            }
+
+            return changedFlags;
+        }
+
+        #endregion // Recording to Inventory
     }
 
     public enum ActorScheduleApplyMode : byte {

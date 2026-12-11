@@ -723,16 +723,16 @@ namespace FieldDay.Scripting {
         #region Functions
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        static public int Invoke(StringHash32 functionId, VariantTable vars = null) {
-            return Invoke(functionId, default, null, vars);
+        static public int Invoke(StringHash32 functionId, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
+            return Invoke(functionId, default, null, vars, runOptions);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        static public int Invoke(StringHash32 functionId, ILeafActor actor, VariantTable vars = null) {
-            return Invoke(functionId, actor?.Id ?? StringHash32.Null, actor, vars);
+        static public int Invoke(StringHash32 functionId, ILeafActor actor, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
+            return Invoke(functionId, actor?.Id ?? StringHash32.Null, actor, vars, runOptions);
         }
 
-        static public int Invoke(StringHash32 functionId, StringHash32 targetId, ILeafActor actor, VariantTable vars = null) {
+        static public int Invoke(StringHash32 functionId, StringHash32 targetId, ILeafActor actor, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
             using (PooledList<ScriptNode> funcNodes = PooledList<ScriptNode>.Create()) {
                 ScriptNodeLookupArgs lookup;
                 lookup.TargetId = targetId;
@@ -744,7 +744,7 @@ namespace FieldDay.Scripting {
                 lookup.EvalContext = GetEvalContext(actor, vars);
                 ScriptDBUtility.FindAllFunctions(DB, functionId, lookup, funcNodes);
                 foreach (var node in funcNodes) {
-                    Runtime.Plugin.Run(node, targetId, actor, vars, "Function Invocation", true);
+                    Runtime.Plugin.Run(node, targetId, actor, vars, "Function Invocation", runOptions);
                 }
                 Log.Msg("[ScriptUtility] Invoked '{0}', {1} response(s)", functionId.ToDebugString(), funcNodes.Count.ToStringLookup());
                 return funcNodes.Count;
@@ -756,16 +756,16 @@ namespace FieldDay.Scripting {
         #region Trigger
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        static public LeafThreadHandle Trigger(StringHash32 triggerId, VariantTable vars = null) {
-            return Trigger(triggerId, default, null, vars);
+        static public LeafThreadHandle Trigger(StringHash32 triggerId, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
+            return Trigger(triggerId, default, null, vars, runOptions);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        static public LeafThreadHandle Trigger(StringHash32 triggerId, ILeafActor actor, VariantTable vars = null) {
-            return Trigger(triggerId, actor?.Id ?? StringHash32.Null, actor, vars);
+        static public LeafThreadHandle Trigger(StringHash32 triggerId, ILeafActor actor, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
+            return Trigger(triggerId, actor?.Id ?? StringHash32.Null, actor, vars, runOptions);
         }
 
-        static public LeafThreadHandle Trigger(StringHash32 triggerId, StringHash32 targetId, ILeafActor actor, VariantTable vars = null) {
+        static public LeafThreadHandle Trigger(StringHash32 triggerId, StringHash32 targetId, ILeafActor actor, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
             Invoke(triggerId, targetId, actor, vars);
 
             ScriptNodeLookupArgs lookup;
@@ -780,7 +780,7 @@ namespace FieldDay.Scripting {
             ScriptNode node = ScriptDBUtility.FindRandomTrigger(DB, triggerId, lookup);
             if (node != null) {
                 Log.Msg("[ScriptUtility] Triggered '{0}', found response '{1}'", triggerId.ToDebugString(), node.FullName);
-                return Runtime.Plugin.Run(node, targetId, actor, vars, "Trigger Invocation", true);
+                return Runtime.Plugin.Run(node, targetId, actor, vars, "Trigger Invocation", runOptions);
             }
 
             Log.Msg("[ScriptUtility] Triggered '{0}', no response", triggerId.ToDebugString());
@@ -792,13 +792,13 @@ namespace FieldDay.Scripting {
         #region Spawn
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        static public LeafThreadHandle SpawnThread(StringHash32 nodeId, VariantTable vars = null) {
-            return SpawnThread(nodeId, null, vars);
+        static public LeafThreadHandle SpawnThread(StringHash32 nodeId, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
+            return SpawnThread(nodeId, null, vars, runOptions);
         }
 
-        static public LeafThreadHandle SpawnThread(StringHash32 nodeId, ILeafActor actor, VariantTable vars = null) {
+        static public LeafThreadHandle SpawnThread(StringHash32 nodeId, ILeafActor actor, VariantTable vars = null, ScriptThreadRunOptions runOptions = default) {
             if (ScriptDBUtility.TryLookupExposedNode(DB, nodeId, out ScriptNode node)) {
-                return Runtime.Plugin.Run(node, actor?.Id ?? StringHash32.Null, actor, vars, "Spawn Directly", true);
+                return Runtime.Plugin.Run(node, actor?.Id ?? StringHash32.Null, actor, vars, "Spawn Directly", runOptions);
             }
 
             Log.Warn("[ScriptUtility] No exposed node with id '{0}' found", nodeId.ToDebugString());
@@ -1063,5 +1063,10 @@ namespace FieldDay.Scripting {
         }
 
         #endregion // Signals
+    }
+
+    [Flags]
+    public enum ScriptThreadRunOptions : uint {
+        SuppressImmediateTick = 0x01
     }
 }

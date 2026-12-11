@@ -46,6 +46,7 @@ namespace Airborne.Scenario {
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ScenarioUtility.ExecuteResidentScripts(building);
 
                 bool rewind = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_Rewind);
                 bool rewindPlayer = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_RewindPlayer);
@@ -100,6 +101,7 @@ namespace Airborne.Scenario {
                 }
 
                 ScenarioUtility.ApplyActorSchedulesToState(timeState.CurrentHourIndex, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ScenarioUtility.ExecuteResidentScripts(building);
 
                 Assert.True(timeState.QueuedActions == 0, "ResetLoop cannot coincide with other queued time actions");
 

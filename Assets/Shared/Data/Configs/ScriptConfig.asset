@@ -16,5 +16,5 @@ MonoBehaviour:
   EnableVoxOnAllLinesByDefault: 0
   EnableDialogBoxOnAllLinesByDefault: 1
   DefaultDialogBoxId:
-    m_Source: 
-    m_HashValue: 0
+    m_Source: World
+    m_HashValue: 3714116915
