@@ -13,6 +13,8 @@ namespace Airborne.Pollutants {
     public sealed class PollutantDefinition : NamedAsset {
         public PollutantCategory Category;
         public SymptomMask Symptoms;
+        //public SourceMask Sources;
+        [TextArea] public string SensorySigns;
 
         [Header("Display")]
         public string DisplayName;

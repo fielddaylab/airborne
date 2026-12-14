@@ -23,7 +23,7 @@ namespace Airborne
 
     public class VTSDataDisplayBase : MonoBehaviour
     {
-
+        public RectTransform Rect;
     }
 
     public static class VTSDataDisplayUtility

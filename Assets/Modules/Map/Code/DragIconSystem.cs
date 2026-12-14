@@ -24,6 +24,7 @@ namespace Airborne
                     .ReadShared<BuildingManifest>()
                     .ReadShared<ActorScheduler>()
                     .ReadShared<TimeState>()
+                    .ReadShared<BuildingState>()
             );
         }
 
@@ -34,6 +35,7 @@ namespace Airborne
             Find.State(out BuildingManifest buildingManifest);
             Find.State(out ActorScheduler actorScheduler);
             Find.State(out TimeState timeState);
+            Find.State(out BuildingState buildingState);
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
@@ -41,7 +43,7 @@ namespace Airborne
             }
             else
             {
-                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState);
+                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState);
             }
         }
 
@@ -49,7 +51,8 @@ namespace Airborne
                                                DragIconState dragState,
                                                BuildingManifest buildingManifest,
                                                ActorScheduler actorScheduler,
-                                               TimeState timeState)
+                                               TimeState timeState,
+                                               BuildingState buildingState)
         {
             // click opens relevant page with vertical timeline
             // on click button
@@ -66,6 +69,14 @@ namespace Airborne
                     var hitObject = dragState.RaycastResults[i].gameObject;
                     if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
                     {
+                        // block anything below the unkown overlay
+                        var hitOverlay = dragState.RaycastResults[i].gameObject.GetComponent<MapUnknownOverlay>();
+                        if (hitOverlay != null)
+                        {
+                            // blocked by overlay
+                            break;
+                        }
+
                         hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 
@@ -80,7 +91,7 @@ namespace Airborne
                     PageCategoryId id = hitIcon.PageCategory;
                     StringHash32 specifier = hitIcon.DataId;
 
-                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, id, specifier);
+                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, id, specifier);
                 }
             }
         }
@@ -101,6 +112,14 @@ namespace Airborne
                     var hitObject = dragState.RaycastResults[i].gameObject;
                     if (((1 << hitObject.gameObject.layer) & dragState.InteractionMask) != 0)
                     {
+                        // block anything below the unkown overlay
+                        var hitOverlay = dragState.RaycastResults[i].gameObject.GetComponent<MapUnknownOverlay>();
+                        if (hitOverlay != null)
+                        {
+                            // blocked by overlay
+                            break;   
+                        }
+
                         hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 
@@ -119,6 +138,11 @@ namespace Airborne
 
                     // generate a pooled icon
                     DragUtility.GeneratePooledIcon(dragState, out var newIcon);
+                    newIcon.PrimaryImage = hitIcon.PrimaryImage;
+                    newIcon.SecondaryImage = hitIcon.SecondaryImage;
+                    newIcon.CanInitiateDrag = false;
+                    newIcon.PageCategory = hitIcon.PageCategory;
+                    newIcon.DataId = hitIcon.DataId;
 
                     // start a new drag
                     DragUtility.RegisterDrag(dragState, newIcon);

@@ -14,9 +14,9 @@ namespace Airborne
     /// </summary>
     public class VTSDataPools : SharedStateComponent
     {
-        [Serializable] public sealed class ResidentDataPool : SerializablePool<VTSDataDisplayBase> { }
-        [Serializable] public sealed class FeatureDataPool : SerializablePool<VTSDataDisplayBase> { }
-        [Serializable] public sealed class MeterDataPool : SerializablePool<VTSDataDisplayBase> { }
+        [Serializable] public sealed class ResidentDataPool : SerializablePool<VTSResidentDataDisplay> { }
+        [Serializable] public sealed class FeatureDataPool : SerializablePool<VTSFeatureDataDisplay> { }
+        [Serializable] public sealed class MeterDataPool : SerializablePool<VTSMeterDataDisplay> { }
 
         public ResidentDataPool ResidentPool;
         public FeatureDataPool FeaturePool;
@@ -26,74 +26,60 @@ namespace Airborne
 
     public static class VTSDataPoolsUtility
     {
-        public static void LookupPoolFromCategory(VTSDataPools pools, PageCategoryId category, out SerializablePool<VTSDataDisplayBase> pool)
+        public static void ClearResidentPoolAllocs(VTSDataPools dataPools, Notebook notebook)
         {
-            if (category == PageCategoryId.Resident)
+            for (int i = 0; i < notebook.CurrResidentDataAllocations.Count; i++)
             {
-                pool = pools.ResidentPool;
+                dataPools.ResidentPool.Free(notebook.CurrResidentDataAllocations[i]);
             }
-            else if (category == PageCategoryId.Feature)
-            {
-                pool = pools.FeaturePool;
-            }
-            else if (category == PageCategoryId.Meter)
-            {
-                pool = pools.MeterPool;
-            }
-            else
-            {
-                Debug.LogError("[VTSDataPools] No pool found with lookup of flags " + category);
-                pool = null;
-            }
+            notebook.CurrResidentDataAllocations.Clear();
         }
 
-        public static void ClearPoolAllocs(VTSDataPools dataPools, Notebook notebook)
+        public static void ClearFeaturePoolAllocs(VTSDataPools dataPools, Notebook notebook)
         {
-            SerializablePool<VTSDataDisplayBase> pool = null;
-            switch (notebook.CurrCategoryId)
+            for (int i = 0; i < notebook.CurrFeatureDataAllocations.Count; i++)
             {
-                case PageCategoryId.Resident:
-                    pool = dataPools.ResidentPool;
-                    break;
-                case PageCategoryId.Feature:
-                    pool = dataPools.FeaturePool;
-                    break;
-                case PageCategoryId.Meter:
-                    pool = dataPools.MeterPool;
-                    break;
-                default:
-                    break;
+                dataPools.FeaturePool.Free(notebook.CurrFeatureDataAllocations[i]);
             }
+            notebook.CurrFeatureDataAllocations.Clear();
+        }
 
-            for (int i = 0; i < notebook.CurrDataAllocations.Count; i++)
+        public static void ClearMeterPoolAllocs(VTSDataPools dataPools, Notebook notebook)
+        {
+            for (int i = 0; i < notebook.CurrMeterDataAllocations.Count; i++)
             {
-                pool.Free(notebook.CurrDataAllocations[i]);
+                dataPools.MeterPool.Free(notebook.CurrMeterDataAllocations[i]);
             }
-            notebook.CurrDataAllocations.Clear();
+            notebook.CurrMeterDataAllocations.Clear();
         }
 
         public static void CreatePoolAllocs(VTSDataPools dataPools, Notebook notebook, PageCategoryId pageCategoryId)
         {
-            SerializablePool<VTSDataDisplayBase> pool = null;
             switch (pageCategoryId)
             {
                 case PageCategoryId.Resident:
-                    pool = dataPools.ResidentPool;
+                    for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
+                    {
+                        notebook.CurrResidentDataAllocations.Add(dataPools.ResidentPool.Alloc());
+                    }
                     break;
                 case PageCategoryId.Feature:
-                    pool = dataPools.FeaturePool;
+                    for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
+                    {
+                        notebook.CurrFeatureDataAllocations.Add(dataPools.FeaturePool.Alloc());
+                    }
                     break;
                 case PageCategoryId.Meter:
-                    pool = dataPools.MeterPool;
+                    for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
+                    {
+                        notebook.CurrMeterDataAllocations.Add(dataPools.MeterPool.Alloc());
+                    }
                     break;
                 default:
                     break;
             }
 
-            for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
-            {
-                notebook.CurrDataAllocations.Add(pool.Alloc());
-            }
+
         }
     }
 }

@@ -14,6 +14,9 @@ namespace Airborne
         public MapPositionGroup FeaturePositions;
         public MapPositionGroup MeterPositions;
 
-        [HideInInspector] public List<StringHash32> ResidentsToAccommodate = new List<StringHash32>();
+        public Transform UnknownOverlayGroup;
+
+        [HideInInspector] public List<StringHash32> ResidentsToAccommodate = new List<StringHash32>(); // transitory
+        [HideInInspector] public List<StringHash32> FeaturesToAccommodate = new List<StringHash32>(); // non-transitory
     }
 }

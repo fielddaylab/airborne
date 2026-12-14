@@ -196,6 +196,9 @@ MonoBehaviour:
   PrimaryImage: {fileID: 8087708947540556261}
   SecondaryImage: {fileID: 3152894845081783869}
   CanInitiateDrag: 0
+  PageCategory: 0
+  DataId:
+    m_HashValue: 0
 --- !u!114 &1984437592709119759
 MonoBehaviour:
   m_ObjectHideFlags: 0
