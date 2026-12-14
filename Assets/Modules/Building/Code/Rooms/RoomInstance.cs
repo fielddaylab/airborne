@@ -22,7 +22,6 @@ namespace Airborne.Building {
 
         #endregion // Auto-generated
 
-        [Required] public BoxCollider2D WorldBounds;
         [Required] public CameraRail CameraBounds;
 
 #if UNITY_EDITOR

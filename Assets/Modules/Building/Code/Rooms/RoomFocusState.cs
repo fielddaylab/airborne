@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using Airborne.Player;
+using Airborne.Schedule;
 using BeauRoutine;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -28,12 +30,11 @@ namespace Airborne.Building
             }
         }
 
-        static public void EnableRoomCamera(RoomInstance room) {
+        static public void EnableRoomCamera(CameraFocusState camera, RoomInstance room) {
             if (room.CameraBounds) {
-                Find.State(out CameraFocusState focusState);
-                CameraFocusUtility.SetRail(focusState, room.CameraBounds);
-                CameraFocusUtility.SnapToTarget(focusState);
+                CameraFocusUtility.SetRail(camera, room.CameraBounds);
             }
+            CameraFocusUtility.SnapToTarget(camera);
         }
 
         static public void DisableRoom(RoomInstance room) {
@@ -52,11 +53,39 @@ namespace Airborne.Building
                 }
                 state.ActiveRoomIndex = roomIndex;
                 state.CachedActiveRoomInstance = manifest.Rooms[roomIndex];
+                state.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
                 EnableRoom(state.CachedActiveRoomInstance);
                 return true;
             }
 
             return false;
+        }
+
+        static public void TransitionActiveRoom(RoomFocusState state, int roomIndex, Transform warpPlayerTo) {
+            Assert.True(!state.RoomSwitchRoutine, "Cannot start a room transition while another one is active");
+            state.RoomSwitchRoutine = Routine.Start(state, ActiveRoomTransitionRoutine(roomIndex, warpPlayerTo));
+
+            Find.State(out TimeState time);
+            time.PauseFlags |= TimePauseFlags.MovingBetweenRooms;
+
+            state.RoomSwitchRoutine.TryManuallyUpdate(0);
+        }
+
+        static private IEnumerator ActiveRoomTransitionRoutine(int roomIndex, Transform warpPlayer) {
+            Find.State(out RoomFocusState state, out BuildingManifest manifest);
+            PlayerController controller = Find.FirstComponent<PlayerController>();
+
+            Game.Input.PauseAll();
+            
+            yield return 0.5f;
+            SetActiveRoomIndex(state, manifest, roomIndex);
+            if (warpPlayer != null) {
+                controller.transform.position = warpPlayer.position;
+            }
+            EnableRoomCamera(Find.State<CameraFocusState>(), manifest.Rooms[roomIndex]);
+            
+            yield return 0.5f;
+            Game.Input.ResumeAll();
         }
     }
 }

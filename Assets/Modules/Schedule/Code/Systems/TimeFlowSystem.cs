@@ -1,4 +1,5 @@
 using System;
+using Airborne.Building;
 using Airborne.Player;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -19,6 +20,7 @@ namespace Airborne.Schedule {
                 new SysUpdate(GameLoopPhase.Update, 199),
                 new SysPermissions()
                     .ReadWriteShared<TimeState>()
+                    .ReadShared<RoomFocusState>()
             );
             
             ecs.Register(&AdvanceTime,
@@ -94,12 +96,18 @@ namespace Airborne.Schedule {
         }
 
         static private void UpdateCutscenePause(float dt) {
-            Find.State(out TimeState state);
+            Find.State(out TimeState state, out RoomFocusState roomFocus);
 
             if (ScriptUtility.CurrentCutscene.IsRunning()) {
                 state.PauseFlags |= TimePauseFlags.Cutscene;
             } else {
                 state.PauseFlags &= ~TimePauseFlags.Cutscene;
+            }
+
+            if (roomFocus.RoomSwitchRoutine) {
+                state.PauseFlags |= TimePauseFlags.MovingBetweenRooms;
+            } else {
+                state.PauseFlags &= ~TimePauseFlags.MovingBetweenRooms;
             }
         }
         

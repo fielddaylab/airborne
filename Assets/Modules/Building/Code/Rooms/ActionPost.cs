@@ -16,9 +16,30 @@ namespace Airborne.Building {
 
         public ActionPostType Type;
 
-        // TODO: facing, action
-
 #if UNITY_EDITOR
+
+        private void OnDrawGizmos() {
+            Gizmos.matrix = transform.localToWorldMatrix;
+            
+            switch(Type) {
+                case ActionPostType.Item:
+                    Gizmos.color = ColorBank.Green;
+                    Gizmos.DrawSphere(default, 0.15f);
+                    break;
+                case ActionPostType.Resident:
+                    Gizmos.color = ColorBank.Yellow;
+                    Gizmos.DrawSphere(default, 0.2f);
+                    break;
+                case ActionPostType.Meter:
+                    Gizmos.color = ColorBank.Navy;
+                    Gizmos.DrawSphere(default, 0.15f);
+                    break;
+                case ActionPostType.PlayerSpawn:
+                    Gizmos.color = ColorBank.CornflowerBlue;
+                    Gizmos.DrawSphere(default, 0.2f);
+                    break;
+            }
+        }
 
         int IBaked.Order { get { return -1001; } }
 

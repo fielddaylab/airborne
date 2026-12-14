@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 0
   Symptoms: 1664
+  SensorySigns: '-'
   DisplayName: Nitrogen Oxides
   DisplayAbbreviation: NOx

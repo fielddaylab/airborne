@@ -2,6 +2,7 @@ using System;
 using Airborne.Building;
 using Airborne.Scenario;
 using Airborne.Schedule;
+using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.UI;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Airborne.Player {
             RoomInstance roomInstance = manifest.Rooms[roomIndex];
 
             if (BuildingUtility.SetActiveRoomIndex(focusState, manifest, roomIndex)) {
-                BuildingUtility.EnableRoomCamera(roomInstance);
+                BuildingUtility.EnableRoomCamera(Find.State<CameraFocusState>(), roomInstance);
             }
 
             ActionPost post = BuildingLookup.GetPostInstance(roomInstance, postIndex);
@@ -32,7 +33,7 @@ namespace Airborne.Player {
             RoomInstance roomInstance = manifest.Rooms[roomIndex];
 
             if (BuildingUtility.SetActiveRoomIndex(focusState, manifest, roomIndex)) {
-                BuildingUtility.EnableRoomCamera(roomInstance);
+                BuildingUtility.EnableRoomCamera(Find.State<CameraFocusState>(), roomInstance);
             }
         }
     }
