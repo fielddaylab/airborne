@@ -44,6 +44,7 @@ namespace FieldDay.Animation.Sprites {
     [Serializable]
     public struct SpriteAnimationFrame {
         public Sprite Texture;
+        // TODO: tiled sprite mesh?
     }
 
     [Serializable]

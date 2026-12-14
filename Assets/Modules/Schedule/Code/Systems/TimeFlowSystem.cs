@@ -91,6 +91,8 @@ namespace Airborne.Schedule {
                     } else {
                         state.QueuedActions |= TimeActionFlags.LoadHour;
                     }
+
+                    Log.Msg("[TimeFlowSystem] Advanced hour to {0}", state.CurrentHourIndex);
                 }
             }
         }
