@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 0
   Symptoms: 1544
+  SensorySigns: Chlorine-like "metallic" odor
   DisplayName: Ozone
   DisplayAbbreviation: O3
