@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 5590679852874688877}
   - component: {fileID: 106561678329888675}
   m_Layer: 5
-  m_Name: Feature Area
+  m_Name: Items
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -251,7 +251,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6624163568959398677}
-  - component: {fileID: 5558363985259845985}
   m_Layer: 5
   m_Name: Pollutant Page Row
   m_TagString: Untagged
@@ -280,20 +279,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 60}
   m_SizeDelta: {x: -30, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5558363985259845985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8476009946264846031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19dc68ba4fd71c742b79d72ae42886e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  FeatureSlots:
-  - {fileID: 6940374138292081655}
 --- !u!1001 &8945740251133671478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -396,14 +381,3 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9032019828516982876, guid: 4a5893a1195db9342bac91175c4d0ab9, type: 3}
   m_PrefabInstance: {fileID: 8945740251133671478}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6940374138292081655 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2050420812087389121, guid: 4a5893a1195db9342bac91175c4d0ab9, type: 3}
-  m_PrefabInstance: {fileID: 8945740251133671478}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 851a44fedd270fe438b1d64156096f7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
