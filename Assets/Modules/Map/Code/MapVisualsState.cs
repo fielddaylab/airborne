@@ -16,11 +16,18 @@ namespace Airborne
         public Sprite Off;
     }
 
+    public struct MeterContext {
+        public int PollutantIndex;
+        public int RoomIndex;
+    }
+
+
     public class MapVisualsState : SharedStateComponent, IRegistrationCallbacks
     {
         [HideInInspector] public bool VisualsNeedUpdate;
 
         public Dictionary<StringHash32, InteractableIcon> ObjectLookup;
+        public Dictionary<StringHash32, MeterContext> MeterPollutantLookup;
         public Transform MapGroup;
 
         [HideInInspector] public MapRoom[] AllMapRooms;
@@ -33,6 +40,7 @@ namespace Airborne
         public void OnRegister()
         {
             ObjectLookup = new Dictionary<StringHash32, InteractableIcon>();
+            MeterPollutantLookup = new Dictionary<StringHash32, MeterContext>();
 
             // find and store rooms by index
             AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
@@ -124,6 +132,7 @@ namespace Airborne
         {
             // clears data that needs to be re-imprinted each refresh
             visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate.Clear();
+            visualsState.AllMapRooms[roomIndex].MetersToAccommodate.Clear();
         }
 
         public static void RefreshRoomVisuals(MapVisualsState visualsState, InventoryState inventory, int roomIndex)
@@ -134,6 +143,16 @@ namespace Airborne
 
             // lay out residents this room needs to accommodate
             MapPositionUtility.LayOut(visualsState.AllMapRooms[roomIndex].ResidentPositions, visualsState, visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate);
+
+            bool anyMeters = visualsState.AllMapRooms[roomIndex].MetersToAccommodate.Count > 0;
+            if (anyMeters)
+            {
+                // lay out meters this room needs to accommodate
+                MapPositionUtility.LayOut(visualsState.AllMapRooms[roomIndex].MeterPositions, visualsState, visualsState.AllMapRooms[roomIndex].MetersToAccommodate);
+            }
+
+            // display the hidden meter icon (non-interactable) if none are placed
+            visualsState.AllMapRooms[roomIndex].MissingMeterGroup.gameObject.SetActive(!anyMeters);
         }
 
         public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
@@ -211,22 +230,86 @@ namespace Airborne
             passage.BG.sprite = isOpen ? visualsLookup.PassageBGOpen : visualsLookup.PassageBGClosed;
         }
 
-        public static void RefreshMeterVisuals(MapVisualsState visualsState, StringHash32 meterId, int pollutantIndex, int pollutantLevel)
+        public static void RefreshMeterVisuals(MapVisualsState visualsState,
+                                               MapVisualsPools pools,
+                                               MapVisualsLookup lookup,
+                                               StringHash32 meterId,
+                                               int pollutantIndex,
+                                               int pollutantLevel,
+                                               int roomIndex)
         {
             // TODO: 
-            // var interactable = visualsState.ObjectLookup[meterId];
 
             // update meter readings
+            bool meterReadingAtCurrTimeExists = true; // TODO: check whether ANY reading has been collected at this hour
 
-            // clear any that exist but are unmeasured at this time step
-            // create any that are active at this time step and are not already pooled
+            if (visualsState.ObjectLookup.ContainsKey(meterId))
+            {
+                var interactable = visualsState.ObjectLookup[meterId];
+
+                if (meterReadingAtCurrTimeExists)
+                {
+                    // update the pooled visual to match this time step reading
+                    // Populate data and position in scene
+                    PopulateMeterDisplay(interactable, lookup, visualsState, pollutantIndex, pollutantLevel, roomIndex, meterId);
+                }
+                else
+                {
+                    // clear any that exist but are unmeasured at this time step
+                    pools.InteractableIconPools.Free(interactable);
+                    visualsState.ObjectLookup.Remove(meterId);
+                    visualsState.MeterPollutantLookup.Remove(meterId);
+                }
+            }
+            else
+            {
+                // create any that are active at this time step and are not already pooled
+                if (meterReadingAtCurrTimeExists)
+                {
+                    var newInteractable = pools.InteractableIconPools.Alloc();
+                    visualsState.ObjectLookup.Add(meterId, newInteractable);
+                    MeterContext newContext = new MeterContext();
+                    newContext.PollutantIndex = pollutantIndex;
+                    newContext.RoomIndex = roomIndex;
+                    visualsState.MeterPollutantLookup.Add(meterId, newContext);
+
+                    // Populate data and position in scene
+                    PopulateMeterDisplay(newInteractable, lookup, visualsState, pollutantIndex, pollutantLevel, roomIndex, meterId);
+                }
+            }
         }
 
-
-        public static void RefreshPollutantVisuals(MapVisualsState visualsState, int pollutantIndex, int pollutantLevel)
+        public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, int pollutantIndex, int pollutantLevel)
         {
             // TODO: 
             // update pollutant dispersion
+            for (int i = 0; i < visualsState.AllMapRooms.Length; i++)
+            {
+                // if reading at time
+                /*
+                if (true)
+                {
+                    visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(true);
+                    // switch on pollutant notebook page open
+                    // visualsState.AllMapRooms[i].ConcentrationOverlayImg.color = visualsLookup.COColor
+                }
+                else
+                {
+                    visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(false);
+                }
+                */
+            }
+        }
+
+        public static StringHash32 ConstructMeterId(int roomIndex, int pollutantIndex)
+        {
+            return "R" + roomIndex + "-P" + pollutantIndex; // R = room, P = pollutant
+        }
+
+        private static void PopulateMeterDisplay(InteractableIcon interactable, MapVisualsLookup lookup, MapVisualsState visualsState, int pollutantIndex, int pollutantLevel, int roomIndex, StringHash32 meterId)
+        {
+            UIMeterUtility.Populate(interactable.SubDisplay, lookup, pollutantIndex, pollutantLevel);
+            visualsState.AllMapRooms[roomIndex].MetersToAccommodate.Add(meterId);
         }
     }
 }

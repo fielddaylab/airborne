@@ -15,5 +15,7 @@ namespace Airborne
 
         public PageCategoryId PageCategory;
         public StringHash32 DataId;
+
+        public UIMeterDisplay SubDisplay;
     }
 }

@@ -1,4 +1,6 @@
 using Airborne.Building;
+using Airborne.Inventory;
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
@@ -69,6 +71,10 @@ namespace Airborne
                                     ActorScheduler actorScheduler,
                                     TimeState timeState,
                                     BuildingState buildingState,
+                                    InventoryState inventory,
+                                    ScrubbableTimeState scrubTimeState,
+                                    MapVisualsLookup visualsLookup,
+                                    MapVisualsState visualsState,
                                     PageCategoryId pageCategoryId,
                                     StringHash32 specifierId)
         {
@@ -150,9 +156,18 @@ namespace Airborne
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
                         // TODO: get data from specifierId lookup
-                        // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
-                        // -- /TEMP --
+                        int currHourIndex = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
+                        meterData.MeterId = specifierId;
+                        var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
+                        int pollutantIndex = meterContext.PollutantIndex;
+                        meterData.RoomIndex = meterContext.RoomIndex;
+                        RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
+                        var currRoomLevel = roomLevels[currHourIndex];
+                        meterData.Measurement = currRoomLevel[pollutantIndex];
+                        meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
+                        // meterData.IsHiddenOrNotDefined = false; // TODO
+
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
 

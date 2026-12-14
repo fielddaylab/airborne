@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: MeterVisualsConfig
   m_EditorClassIdentifier: 
   MeterEmpty: {fileID: 21300000, guid: 3c7c1987d945d8f4dbc687372e544e17, type: 3}
-  MeterFilled: {fileID: 21300000, guid: e4e0bb4f0397c804996aeb33814f9d60, type: 3}
+  MeterFilled: {fileID: 21300000, guid: 3c7c1987d945d8f4dbc687372e544e17, type: 3}
+  UnknownMeterIcon: {fileID: 21300000, guid: 36faa4d6e8404c04a9b7d614d6291b92, type: 3}

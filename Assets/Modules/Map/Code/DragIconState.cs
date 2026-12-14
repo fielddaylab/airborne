@@ -42,5 +42,27 @@ namespace Airborne
         {
             state.CurrentDrag = newDrag;
         }
+
+        public static void ReplicateIconData(DragIconState state, InteractableIcon copyFrom, InteractableIcon copyTo)
+        {
+            copyTo.PrimaryImage = copyFrom.PrimaryImage;
+            copyTo.SecondaryImage = copyFrom.SecondaryImage;
+            copyTo.CanInitiateDrag = false;
+            copyTo.PageCategory = copyFrom.PageCategory;
+            copyTo.DataId = copyFrom.DataId;
+
+            // generate sub-display for meters
+            copyTo.SubDisplay.gameObject.SetActive(copyFrom.SubDisplay.gameObject.activeInHierarchy);
+            copyTo.SubDisplay.FrameImg.sprite = copyFrom.SubDisplay.FrameImg.sprite;
+            copyTo.SubDisplay.Label.color = copyFrom.SubDisplay.Label.color;
+            copyTo.SubDisplay.Label.SetText(copyFrom.SubDisplay.Label.text);
+            for (int i = 0; i < copyFrom.SubDisplay.Blocks.Length; i++)
+            {
+                copyTo.SubDisplay.Blocks[i].Img.sprite = copyFrom.SubDisplay.Blocks[i].Img.sprite;
+                copyTo.SubDisplay.Blocks[i].Img.color = copyFrom.SubDisplay.Blocks[i].Img.color;
+            }
+
+
+        }
     }
 }

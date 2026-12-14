@@ -25,6 +25,8 @@ namespace Airborne
                     .ReadShared<FilesUi>()
                     .ReadShared<InventoryState>()
                     .ReadShared<ScrubbableTimeState>()
+                    .ReadWriteShared<MapVisualsPools>()
+                    .ReadWriteShared<MapVisualsLookup>()
             );
         }
 
@@ -38,6 +40,8 @@ namespace Airborne
             Find.State(out TimeState timeState);
             Find.State(out FilesUi filesUi);
             Find.State(out ScrubbableTimeState scrubbableTimeState);
+            Find.State(out MapVisualsPools visualsPools);
+            Find.State(out MapVisualsLookup visualsLookup);
 
 
             if (visualsState.VisualsNeedUpdate && filesUi.IsOpen)
@@ -103,9 +107,9 @@ namespace Airborne
                     StringHash32 meterId;
                     for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
                     {
-                        meterId = "R" + i + "-P" + p; // R = room, P = pollutant
-                        MapVisualsUtility.RefreshMeterVisuals(visualsState, meterId, p, currRoomLevel[p]);
-                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, p, currRoomLevel[p]);
+                        meterId = MapVisualsUtility.ConstructMeterId(i, p);
+                        MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], i);
+                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, p, currRoomLevel[p]);
                     }
                 }
 
