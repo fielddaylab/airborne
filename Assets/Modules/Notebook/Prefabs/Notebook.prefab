@@ -247,6 +247,10 @@ MonoBehaviour:
   HeaderIcon: {fileID: 3452429691346208626}
   PrimaryHeaderText: {fileID: 5889201526434932556}
   SecondaryHeaderText: {fileID: 1689142814958034513}
+  HeaderGroup: {fileID: 7236469022166160493}
+  BackButton: {fileID: 0}
+  TabGroup: {fileID: 0}
+  Tabs: []
   VerticalTimeline: {fileID: 4977094372203486662}
   CurrCategoryId: 0
   CurrSpecifierId:

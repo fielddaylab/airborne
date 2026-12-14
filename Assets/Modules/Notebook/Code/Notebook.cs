@@ -4,6 +4,8 @@ using BeauPools;
 using BeauUtil;
 using FieldDay;
 using FieldDay.SharedState;
+using FieldDay.UI.Widgets;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -17,6 +19,15 @@ namespace Airborne
         public Image HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
+        public GameObject HeaderGroup;
+
+        public GuiButton BackButton; // return back from vertical timeline page
+        public GameObject TabGroup;
+        public NotebookTab[] Tabs;
+
+        [NonSerialized] public PageCategoryId DefaultPage;
+        [NonSerialized] public bool IsCraftingTheory;
+        [NonSerialized] public TimeLoopType LastLoopType;
 
         public VerticalTimeline VerticalTimeline;
 
@@ -164,6 +175,59 @@ namespace Airborne
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (pageConfig.Flags & NotebookPageFlags.Timeline) != 0);
             notebook.CurrCategoryId = pageCategoryId;
             notebook.CurrSpecifierId = specifierId;
+        }
+
+        public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
+        {
+            switch (loopType)
+            {
+                case TimeLoopType.Investigation:
+                    return  notebook.IsCraftingTheory ? PageCategoryId.Theory : PageCategoryId.Pollutant;
+                case TimeLoopType.Mitigation:
+                    return PageCategoryId.Goal;
+                default:
+                    Debug.LogError("[Notebook] Invalid loop type: " + loopType);
+                    return PageCategoryId.None;
+            }
+        }
+
+        public static void DisplayPage(Notebook notebook, PageCategoryId category, TimeState timeState)
+        {
+            if (!notebook.PageLookup.TryGetValue(category, out var config))
+            {
+                Debug.LogError("[Notebook] No page config for " + category);
+                return;
+            }
+
+            foreach (var kvp in notebook.PageLookup)
+            {
+                kvp.Value.gameObject.SetActive(kvp.Key == category);
+            }
+
+            NotebookPageFlags flags = config.Flags;
+
+            VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
+            bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
+            notebook.HeaderGroup.SetActive(!isMitigation);
+            notebook.TabGroup.SetActive(isMitigation);
+
+            if (isMitigation)
+            {
+                for (int i = 0; i < notebook.Tabs.Length; i++)
+                {
+                    NotebookTab tab = notebook.Tabs[i];
+                    tab.ActiveIndicator.SetActive(tab.CurrPage == category);
+                }
+            }
+
+            notebook.CurrCategoryId = category;
+        }
+
+        public static void OpenDefaultPage(Notebook notebook, TimeState timeState)
+        {
+            notebook.DefaultPage = GetDefaultPage(notebook, notebook.LastLoopType);
+            DisplayPage(notebook, notebook.DefaultPage, timeState);
+            notebook.CurrSpecifierId = default;
         }
     }
 }

@@ -27,7 +27,10 @@ namespace Airborne
         Feature,
         Meter,
         Pollutant,
-        Theory
+        Theory,
+        Goal,
+        Inventory,
+        Clues
     }
 
     public class NotebookPageConfig : MonoBehaviour
