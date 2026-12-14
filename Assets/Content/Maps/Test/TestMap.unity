@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetPosition: {fileID: 1437392899}
-  LinkedPassage: {fileID: 1855892666}
+  LinkedPassage: {fileID: 1656036625}
 --- !u!114 &953556304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3175,6 +3175,82 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &1656036624
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3625717891443615783, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_Name
+      value: Door (Bedroom To Living Room)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7022017367929167404, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: Source
+      value: 
+      objectReference: {fileID: 2113222162}
+    - target: {fileID: 7022017367929167404, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: Target
+      value: 
+      objectReference: {fileID: 218727052}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+--- !u!114 &1656036625 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7022017367929167404, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+  m_PrefabInstance: {fileID: 1656036624}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d66dc1d27777f4d8ec04822accddec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1665493234
 GameObject:
   m_ObjectHideFlags: 0
@@ -4611,3 +4687,4 @@ SceneRoots:
   - {fileID: 1665493236}
   - {fileID: 330087047}
   - {fileID: 6910756}
+  - {fileID: 1656036624}
