@@ -849,7 +849,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 643393641151509673, guid: 034b7d3d8f1334f49904364575eaf31c, type: 3}
       propertyPath: m_Name
-      value: Vent
+      value: Vent (K-Base)
       objectReference: {fileID: 0}
     - target: {fileID: 6110296193450431410, guid: 034b7d3d8f1334f49904364575eaf31c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1185,8 +1185,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Passage:KToBbase
-    m_HashValue: 3316430956
+    m_Source: Passage.KToBase
+    m_HashValue: 920530224
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -1194,6 +1194,11 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 315075992673210882, guid: 63148810c6627424c829167633614500, type: 3}
   m_PrefabInstance: {fileID: 1275594733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &755495942 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5470975280270350722, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+  m_PrefabInstance: {fileID: 566235989}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &819942910
 PrefabInstance:
@@ -1581,8 +1586,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Passage:LToB
-    m_HashValue: 1912296770
+    m_Source: Passage.LToBase
+    m_HashValue: 500333189
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -1966,8 +1971,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Passage:LToBed
-    m_HashValue: 2532828563
+    m_Source: Passage.LToBed
+    m_HashValue: 1140662279
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -2179,8 +2184,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Passage:KToL
-    m_HashValue: 2224118991
+    m_Source: Passage.KToL
+    m_HashValue: 2780632867
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -2973,6 +2978,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 315075992673210882, guid: 63148810c6627424c829167633614500, type: 3}
       insertIndex: -1
       addedObject: {fileID: 338843244}
+    - targetCorrespondingSourceObject: {fileID: 315075992673210882, guid: 63148810c6627424c829167633614500, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 755495942}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63148810c6627424c829167633614500, type: 3}
 --- !u!114 &7950968039346649116 stripped
@@ -3000,5 +3008,4 @@ SceneRoots:
   - {fileID: 266215350}
   - {fileID: 637746844}
   - {fileID: 1275594733}
-  - {fileID: 566235989}
   - {fileID: 927507034}

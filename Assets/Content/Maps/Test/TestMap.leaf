@@ -44,6 +44,10 @@ $call ScheduleResidentLocation(16, "OlderSister", "Kitchen", "OlderSisterPost")
 $call CopyResidentSchedule(16, 17, "OlderSister")
 $call ScheduleResidentScript(16, "OlderSister", LevelAlpha.Ambient.OlderSister.Hour16)
 
+// Passages
+$call SchedulePassageChange(15, "Passage.LToBed", true)
+$call SchedulePassageChange(16, "Passage.LToBed", true)
+
 // Dialogues
 :: Ambient.Grandma.Hour11
 #AmbientNode()
