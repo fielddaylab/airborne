@@ -50,6 +50,7 @@ namespace Airborne
             copyTo.CanInitiateDrag = false;
             copyTo.PageCategory = copyFrom.PageCategory;
             copyTo.DataId = copyFrom.DataId;
+            copyTo.TheoryDataType = copyFrom.TheoryDataType;
 
             // generate sub-display for meters
             copyTo.SubDisplay.gameObject.SetActive(copyFrom.SubDisplay.gameObject.activeInHierarchy);

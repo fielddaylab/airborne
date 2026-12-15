@@ -69,6 +69,7 @@ namespace Airborne
                 var newInteractable = pools.InteractableIconPools.Alloc();
                 newInteractable.PageCategory = PageCategoryId.Resident;
                 newInteractable.DataId = buildingManifest.ResidentNames[i];
+                newInteractable.TheoryDataType = TheoryDataType.MinorSymptom;
                 newInteractable.CanInitiateDrag = true;
                 ObjectLookup.Add(buildingManifest.ResidentNames[i], newInteractable);
 
@@ -81,6 +82,7 @@ namespace Airborne
                 var newInteractable = pools.InteractableIconPools.Alloc();
                 newInteractable.PageCategory = PageCategoryId.Feature;
                 newInteractable.DataId = buildingManifest.FeatureNames[i];
+                newInteractable.TheoryDataType = TheoryDataType.Source;
                 newInteractable.CanInitiateDrag = true;
                 ObjectLookup.Add(buildingManifest.FeatureNames[i], newInteractable);
 
@@ -272,6 +274,7 @@ namespace Airborne
                 if (meterReadingAtCurrTimeExists)
                 {
                     var newInteractable = pools.InteractableIconPools.Alloc();
+                    newInteractable.TheoryDataType = TheoryDataType.Pollutant;
                     visualsState.ObjectLookup.Add(meterId, newInteractable);
                     MeterContext newContext = new MeterContext();
                     newContext.PollutantIndex = pollutantIndex;

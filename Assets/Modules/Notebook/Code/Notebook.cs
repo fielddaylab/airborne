@@ -87,8 +87,8 @@ namespace Airborne
             // -- TEMP --
             NotebookHeader headerData = new NotebookHeader();
             headerData.Sprite = null;
-            headerData.PrimaryHeader = "CO Meter";
-            headerData.SecondaryHeader = "Kitchen";
+            headerData.PrimaryHeader = pageConfig.PrimaryHeader;
+            headerData.SecondaryHeader = pageConfig.SecondaryHeader;
             // -- /TEMP --
 
             // populate header
