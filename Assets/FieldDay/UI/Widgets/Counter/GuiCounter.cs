@@ -136,12 +136,12 @@ namespace FieldDay.UI.Widgets {
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public Variant GetVariantValue() {
+        Variant IGuiDataWidget.GetVariantValue() {
             return m_CurrentValue;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void SetVariantValue(Variant value, GuiWidgetUpdateFlags flags = 0) {
+        void IGuiDataWidget.SetVariantValue(Variant value, GuiWidgetUpdateFlags flags) {
             SetValue(value.AsInt(), flags);
         }
     }

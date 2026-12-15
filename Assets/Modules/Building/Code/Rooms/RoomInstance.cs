@@ -1,4 +1,5 @@
 using System;
+using Airborne.Map;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay.Components;
@@ -8,11 +9,13 @@ using TinyIL;
 using UnityEngine;
 
 namespace Airborne.Building {
+    [RequireComponent(typeof(MapElementDescriptor))]
     public sealed class RoomInstance : ScriptActorComponent, IBaked {
         #region Auto-generated
 
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+        [HideInInspector] public MapElementDescriptor MapElement;
 
         [HideInInspector] public ActionPost[] Posts;
         [HideInInspector] public RoomRenderElement[] RenderElements;
@@ -30,6 +33,11 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = StringHash32.First(ScriptUtility.ActorId(this), name);
+            MapElement = GetComponent<MapElementDescriptor>();
+
+            if (!CameraBounds) {
+                CameraBounds = GetComponentInChildren<CameraRail>(true);
+            }
 
             Posts = GetComponentsInChildren<ActionPost>(true);
             Array.Sort(Posts, (a, b) => a.Id.CompareTo(b.Id));
