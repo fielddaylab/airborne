@@ -4,13 +4,16 @@ using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.SharedState;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using FieldDay.UI.Widgets;
+using BeauRoutine;
+using System.Collections;
 
 namespace Airborne
 {
@@ -19,6 +22,9 @@ namespace Airborne
         public Image HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
+
+        public RectTransform Rect;
+        public GuiButton ToggleButton;
 
         public VerticalTimeline VerticalTimeline;
 
@@ -34,15 +40,46 @@ namespace Airborne
 
         public void OnDeregister()
         {
-
+            ToggleButton.OnClick.RemoveListener(HandleToggleClick);
         }
 
         public void OnRegister()
         {
-           NotebookUtility.InitPageLookup(this);
+            NotebookUtility.InitPageLookup(this);
+            Assert.NotNull(ToggleButton);
+            ToggleButton.OnClick.AddListener(HandleToggleClick);
         }
 
         #endregion // IRegistration
+
+        private void HandleToggleClick()
+        {
+            bool isShowing = ToggleButton.GetToggleState();
+            float x = isShowing ? 200f : -8f;
+            
+            var config = Find.GlobalAsset<NotebookUiConfig>();
+            ToggleButton.ImageGraphic.sprite = isShowing ? config.ToggleOn : config.ToggleOff;
+
+            StartCoroutine(SlideTo(new Vector2(x, 0f), 1f));
+        }
+
+        private IEnumerator SlideTo(Vector2 targetPos, float duration)
+        {
+            ToggleButton.Interactable = false;
+            Vector2 startPos = Rect.anchoredPosition;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                Rect.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
+                yield return null;
+            }
+
+            Rect.anchoredPosition = targetPos;
+            ToggleButton.Interactable = true;
+        }
     }
 
     public static class NotebookUtility
