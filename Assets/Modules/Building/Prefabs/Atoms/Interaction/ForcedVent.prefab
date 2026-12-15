@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1594684535832150116
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_Name
+      value: ForcedVent
+      objectReference: {fileID: 0}
+    - target: {fileID: 4601289151474924656, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8357883671210798562}
+    - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1306546839390307903}
+  m_SourcePrefab: {fileID: 100100000, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+--- !u!1 &643393641151509673 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+  m_PrefabInstance: {fileID: 1594684535832150116}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8357883671210798562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643393641151509673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 291eb0354e5f18c479e0b64030dfd961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LinkedPassage: {fileID: 0}
+--- !u!114 &1306546839390307903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643393641151509673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
