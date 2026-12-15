@@ -1,6 +1,7 @@
 using Airborne.Building;
 using Airborne.Features;
 using Airborne.Schedule;
+using BeauUtil;
 using FieldDay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,11 +37,11 @@ namespace Airborne
 
             if (isVisible) 
             {
-                VTSDataDisplayUtility.HideDisplay(displayBase);
+                VTSDataDisplayUtility.ShowDisplay(displayBase);
             }
             else 
             { 
-                VTSDataDisplayUtility.ShowDisplay(displayBase); 
+                VTSDataDisplayUtility.HideDisplay(displayBase); 
             }
         }
 
@@ -108,6 +109,16 @@ namespace Airborne
             // TODO: set room icon (wait for RoomInstance to be fully defined)
             RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
             slot.RightIcon.sprite = null;
+        }
+
+        public static void UpdateFeatureToggle(StringHash32 featureId, VTSDataDisplayBase displayBase, bool newLog) {
+            // todo: assert this is valid
+            
+            VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
+            featureDisplay.Toggle.SetToggleState(newLog);
+            
+            var asset = Find.NamedAsset<FeatureDefinition>(featureId);
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
         }
     }
 }

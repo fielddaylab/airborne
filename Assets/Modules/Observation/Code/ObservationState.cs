@@ -32,6 +32,7 @@ namespace Airborne.Observation {
             Find.State(out ManualObservationState mobState, out BuildingState buildState);
             
             NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, view.PageCategory, view.DataId);
+            NotebookUtility.TryRevealFeatureVTS(scrubState.CurrentHourIndex);
             
             // update has seen now (if we haven't yet seen)
             if (!inventory.FeaturesObserved[view.FeatureIndex]) {

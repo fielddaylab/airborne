@@ -59,7 +59,7 @@ namespace Airborne.Observation {
                     = (byte)(currentBit & ~(1 << scrubState.CurrentHourIndex));
             }
             
-            NotebookUtility.UpdateFeatureVTS(newLog, scrubState.CurrentHourIndex);
+            NotebookUtility.UpdateFeatureVTS(obState.ActiveView.DataId, newLog, scrubState.CurrentHourIndex);
         }
         
         public static void ApplyMeterLog(ManualObservationState mobState) {

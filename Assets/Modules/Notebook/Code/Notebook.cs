@@ -76,6 +76,8 @@ namespace Airborne
             if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
             if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
+            // todo: close current page
+            
             var pageConfig = notebook.PageLookup[pageCategoryId];
 
             // TODO: lookup Notebook header for asset
@@ -146,8 +148,7 @@ namespace Airborne
                         featureData.FeatureId = specifierId;
                         featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
                         featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
-                        featureData.IsHiddenOrNotDefined = false;
-                        // TODO: set all toggles off by default, but only show blank slots the very first time opening the page
+                        featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
                         TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
@@ -170,13 +171,17 @@ namespace Airborne
         }
         
         #region Observation Logging
-        public static void UpdateFeatureVTS(bool newLog, int hourIndex) {
-            // todo: update the hour row with new logged state
+        public static void UpdateFeatureVTS(StringHash32 featureId, bool newLog, int hourIndex) {
             // the data already had to be pulled before this, so instead of grabbing it again, use provided details
+            
+            Find.State(out Notebook notebook);
+            TimelineSlotUtility.UpdateFeatureToggle(featureId, notebook.CurrFeatureDataAllocations[hourIndex], newLog);
         }
         
         public static void TryRevealFeatureVTS(int hourIndex) {
-            // todo: tbd - currently assuming if we need to reveal it will be defaulted to false (so no state provided)
+            Find.State(out Notebook notebook);
+            var slot = notebook.VerticalTimeline.Slots[hourIndex];
+            TimelineSlotUtility.SetDisplayVisibleCommon(slot, notebook.CurrFeatureDataAllocations[hourIndex], true);
         }
         #endregion
     }
