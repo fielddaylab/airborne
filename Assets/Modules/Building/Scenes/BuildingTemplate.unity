@@ -483,6 +483,7 @@ GameObject:
   - component: {fileID: 115860107}
   - component: {fileID: 115860110}
   - component: {fileID: 115860109}
+  - component: {fileID: 115860111}
   m_Layer: 10
   m_Name: Grandma
   m_TagString: Untagged
@@ -549,7 +550,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
-  UIIcon: {fileID: 0}
+  MapElement: {fileID: 0}
 --- !u!114 &115860110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,6 +569,23 @@ MonoBehaviour:
   m_ClassName:
     m_Source: 
     m_HashValue: 0
+--- !u!114 &115860111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115860105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &125514244
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,6 +725,7 @@ GameObject:
   - component: {fileID: 218727054}
   - component: {fileID: 218727053}
   - component: {fileID: 218727052}
+  - component: {fileID: 218727055}
   m_Layer: 0
   m_Name: FlippedRoom
   m_TagString: Untagged
@@ -729,6 +748,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Posts: []
   RenderElements: []
   PassageMask:
@@ -773,6 +793,23 @@ Transform:
   - {fileID: 1203615472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &218727055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218727051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &274647871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1176,6 +1213,7 @@ GameObject:
   - component: {fileID: 551403131}
   - component: {fileID: 551403132}
   - component: {fileID: 551403133}
+  - component: {fileID: 551403134}
   m_Layer: 0
   m_Name: CeilingFan
   m_TagString: Untagged
@@ -1241,6 +1279,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   ParentRoom: {fileID: 0}
   Flags: 4
   Contributions:
@@ -1281,6 +1320,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   View: {fileID: 6910757}
   FeatureIndex: 0
+--- !u!114 &551403134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551403127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &580672363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1292,6 +1348,7 @@ GameObject:
   - component: {fileID: 580672366}
   - component: {fileID: 580672365}
   - component: {fileID: 580672364}
+  - component: {fileID: 580672367}
   m_Layer: 0
   m_Name: TestToFlipped _Vent
   m_TagString: Untagged
@@ -1314,6 +1371,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Source: {fileID: 2113222162}
   Target: {fileID: 218727052}
   Rank: 1
@@ -1351,6 +1409,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1665493236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &580672367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580672363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1001 &599317301
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2884,6 +2959,7 @@ GameObject:
   - component: {fileID: 1671866409}
   - component: {fileID: 1671866408}
   - component: {fileID: 1671866407}
+  - component: {fileID: 1671866410}
   m_Layer: 0
   m_Name: WeirdRoom
   m_TagString: Untagged
@@ -2906,6 +2982,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Posts: []
   RenderElements: []
   PassageMask:
@@ -2949,6 +3026,23 @@ Transform:
   - {fileID: 1193318709}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!114 &1671866410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671866406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!20 &1750251449 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 8702834285764320291, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
@@ -3031,6 +3125,7 @@ GameObject:
   - component: {fileID: 1855892668}
   - component: {fileID: 1855892667}
   - component: {fileID: 1855892666}
+  - component: {fileID: 1855892669}
   m_Layer: 0
   m_Name: TestToFlipped
   m_TagString: Untagged
@@ -3053,6 +3148,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Source: {fileID: 2113222162}
   Target: {fileID: 218727052}
   Rank: 5
@@ -3090,6 +3186,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1665493236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1855892669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855892665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &1871417863
 GameObject:
   m_ObjectHideFlags: 0
@@ -3293,6 +3406,7 @@ GameObject:
   - component: {fileID: 1949076463}
   - component: {fileID: 1949076462}
   - component: {fileID: 1949076461}
+  - component: {fileID: 1949076464}
   m_Layer: 0
   m_Name: WeirdToTest
   m_TagString: Untagged
@@ -3315,6 +3429,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Source: {fileID: 1671866407}
   Target: {fileID: 2113222162}
   Rank: 24
@@ -3352,6 +3467,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1665493236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1949076464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949076460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &1977010217
 GameObject:
   m_ObjectHideFlags: 0
@@ -3363,6 +3495,7 @@ GameObject:
   - component: {fileID: 1977010220}
   - component: {fileID: 1977010219}
   - component: {fileID: 1977010218}
+  - component: {fileID: 1977010221}
   m_Layer: 0
   m_Name: FlippedToWeird_Vent
   m_TagString: Untagged
@@ -3385,6 +3518,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Source: {fileID: 218727052}
   Target: {fileID: 1671866407}
   Rank: 24
@@ -3422,6 +3556,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1665493236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1977010221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977010217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1001 &2018489541
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3622,63 +3773,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041792409}
   m_Mesh: {fileID: 0}
---- !u!1001 &2112247754
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.21
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3625717891443615783, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
-      propertyPath: m_Name
-      value: Door (Bedroom To Living Room)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
 --- !u!1 &2113222160
 GameObject:
   m_ObjectHideFlags: 0
@@ -3690,6 +3784,7 @@ GameObject:
   - component: {fileID: 2113222161}
   - component: {fileID: 2113222163}
   - component: {fileID: 2113222162}
+  - component: {fileID: 2113222164}
   m_Layer: 0
   m_Name: TestRoom
   m_TagString: Untagged
@@ -3732,6 +3827,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Posts: []
   RenderElements: []
   PassageMask:
@@ -3757,6 +3853,23 @@ MonoBehaviour:
   m_ClassName:
     m_Source: 
     m_HashValue: 0
+--- !u!114 &2113222164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113222160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1001 &1427225581859950258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4058,4 +4171,3 @@ SceneRoots:
   - {fileID: 1665493236}
   - {fileID: 599317301}
   - {fileID: 6910756}
-  - {fileID: 2112247754}
