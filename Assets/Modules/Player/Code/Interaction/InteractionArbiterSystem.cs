@@ -1,4 +1,6 @@
+using Airborne.Schedule;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Analytics;
 using FieldDay.Collections;
@@ -9,7 +11,7 @@ using Leaf.Runtime;
 
 namespace Airborne.Player {
     /// <summary>
-    /// Requested interaction.
+    /// Handles interaction requests and processing any current interactions' threads.
     /// </summary>
     public sealed class InteractionArbiterSystem : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
@@ -18,6 +20,8 @@ namespace Airborne.Player {
                 new SysPermissions()
                     .ReadWriteShared<InteractionArbiter>()
                     .ReadWrite<ScriptActor>()
+                    .Read<PlayerController>()
+                    .ReadShared<TimeState>()
             );
         }
 
@@ -38,6 +42,13 @@ namespace Airborne.Player {
             }
 
             if (arbiter.Request.Target) {
+                PlayerController pc = Find.FirstComponent<PlayerController>();
+                if (!pc || !PlayerUtility.CanPlayerInteract(pc, Find.State<TimeState>())) {
+                    Log.Warn("[InteractionArbiterSystem] Player requested interaction but can no longer interact - cancelling");
+                    arbiter.Request = default;
+                    return;
+                }
+
                 InteractRequest request = arbiter.Request;
                 arbiter.Request = default;
 

@@ -1642,6 +1642,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Window
       objectReference: {fileID: 0}
+    - target: {fileID: 5924164446050904993, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
+      propertyPath: m_Id.m_Source
+      value: KitchenWindow
+      objectReference: {fileID: 0}
+    - target: {fileID: 5924164446050904993, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
+      propertyPath: m_Id.m_HashValue
+      value: 2699986511
+      objectReference: {fileID: 0}
     - target: {fileID: 9089078588867979843, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
