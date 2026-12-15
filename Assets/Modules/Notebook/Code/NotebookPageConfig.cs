@@ -29,7 +29,7 @@ namespace Airborne
         Pollutant,
         Theory,
         Goal,
-        Inventory,
+        Items,
         Clues
     }
 
