@@ -32,7 +32,7 @@ namespace Airborne.Theory {
     }
 
     [Flags]
-    public enum TheoryQuestionSlotFlags : byte {
+    public enum TheoryQuestionSlotFlags : ushort {
         FeatureIsSource = 0x01,
         MeterIsPositive = 0x02,
         IsConnectedToSource = 0x04,
@@ -40,6 +40,8 @@ namespace Airborne.Theory {
         HasMinorSymptom = 0x10,
         HasMajorSymptom = 0x20,
         FeatureIsActive = 0x40,
+        IsInSameRoomAsSource = 0x80,
+        IsConnectedToMajorSymptom = 0x100
     }
 
     static public class TheoryQuestions {

@@ -191,6 +191,9 @@ MonoBehaviour:
   VisualsNeedUpdate: 0
   MapGroup: {fileID: 8681530539225334514}
   AllMapRooms: []
+  AllMapPassages: []
+  MapContent: {fileID: 4458305178855181718}
+  MapViewport: {fileID: 8182409498866206953}
 --- !u!114 &4965857647162267715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,6 +362,16 @@ RectTransform:
 --- !u!223 &3917479257680243598 stripped
 Canvas:
   m_CorrespondingSourceObject: {fileID: 3821706731602594851, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+  m_PrefabInstance: {fileID: 240028504657864621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &4458305178855181718 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4506929323750140475, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
+  m_PrefabInstance: {fileID: 240028504657864621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8182409498866206953 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8275648751627562820, guid: 3b741e6e1fac6f24099b7892add21304, type: 3}
   m_PrefabInstance: {fileID: 240028504657864621}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &8681530539225334514 stripped

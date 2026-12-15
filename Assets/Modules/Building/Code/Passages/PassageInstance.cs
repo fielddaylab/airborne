@@ -12,7 +12,7 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
 
-        public RoomInstance Source;
+        [Required] public RoomInstance Source;
         public RoomInstance Target;
         [Range(1, 24)] public int Rank = 1;
         public bool IsBidirectional = true;
@@ -23,6 +23,9 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = StringHash32.First(ScriptUtility.ActorId(this), name);
+            if (!Source) {
+                Source = GetComponentInParent<RoomInstance>();
+            }
             return true;
         }
 

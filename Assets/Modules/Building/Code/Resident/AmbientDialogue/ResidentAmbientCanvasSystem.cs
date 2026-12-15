@@ -1,15 +1,6 @@
-using Airborne.Pollutants;
 using Airborne.Schedule;
-using BeauUtil;
-using BeauUtil.Debugger;
 using FieldDay;
-using FieldDay.Animation;
-using FieldDay.Scenes;
 using FieldDay.Systems;
-using FieldDay.UI;
-using System;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace Airborne.Building {
     public sealed class ResidentAmbientCanvasSystem : SystemComponent {

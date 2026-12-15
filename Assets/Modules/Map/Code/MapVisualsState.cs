@@ -26,6 +26,11 @@ namespace Airborne
         [HideInInspector] public MapRoom[] AllMapRooms;
         [HideInInspector] public MapPassage[] AllMapPassages;
 
+        [Header("Map Movement")]
+        public RectTransform MapContent;
+        public RectTransform MapViewport;
+        public readonly float PanSpeed = 500f;
+
         public void OnDeregister()
         {
         }
