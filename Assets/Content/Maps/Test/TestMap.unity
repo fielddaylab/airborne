@@ -644,6 +644,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 266215352}
     m_Modifications:
     - target: {fileID: 867130647454763360, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
+      propertyPath: Rank
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 867130647454763360, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: Source
       value: 
       objectReference: {fileID: 266215351}
