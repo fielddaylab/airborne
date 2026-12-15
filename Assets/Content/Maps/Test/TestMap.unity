@@ -522,6 +522,14 @@ PrefabInstance:
       propertyPath: DisplayLabel
       value: Stove
       objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_Source
+      value: Stove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_HashValue
+      value: 1570380354
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -851,6 +859,14 @@ PrefabInstance:
       propertyPath: DisplayLabel
       value: Spraycan
       objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_Source
+      value: Spraycan
+      objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_HashValue
+      value: 3527785040
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1043,6 +1059,11 @@ PrefabInstance:
       addedObject: {fileID: 1860525731}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63148810c6627424c829167633614500, type: 3}
+--- !u!212 &1433982009 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2361645555816394867, guid: a9b610d4bb077804aad353e40b921cb9, type: 3}
+  m_PrefabInstance: {fileID: 330087047}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1665493234
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,6 +1525,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4235826350605359772, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
+      propertyPath: m_GlobalAssetPacks.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4235826350605359772, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
+      propertyPath: m_GlobalAssetPacks.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: a46c53ea4186ca14ab589e4437306f0f, type: 2}
     - target: {fileID: 4236485282841110096, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
@@ -1772,6 +1801,14 @@ PrefabInstance:
       propertyPath: DisplayLabel
       value: Furnace
       objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_Source
+      value: Furnace
+      objectReference: {fileID: 0}
+    - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: m_Id.m_HashValue
+      value: 1935990339
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1852,6 +1889,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 372901143985495786, guid: 6ca33a720f8267349ae03f3ead151e35, type: 3}
+      propertyPath: Sprite
+      value: 
+      objectReference: {fileID: 1433982009}
     - target: {fileID: 3527068422981750366, guid: 6ca33a720f8267349ae03f3ead151e35, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
