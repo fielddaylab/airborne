@@ -100,9 +100,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
       insertIndex: -1
       addedObject: {fileID: -3518954715542968488}
-    - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4039617222603151772}
   m_SourcePrefab: {fileID: 100100000, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
 --- !u!4 &1015170504906070017 stripped
 Transform:
@@ -145,23 +142,3 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
---- !u!114 &4039617222603151772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5924332658749161242}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7d66dc1d27777f4d8ec04822accddec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Id:
-    m_HashValue: 0
-  Index: 0
-  MapElement: {fileID: 0}
-  Source: {fileID: 0}
-  Target: {fileID: 0}
-  Rank: 1
-  IsBidirectional: 1

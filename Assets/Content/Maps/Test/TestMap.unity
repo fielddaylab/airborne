@@ -336,14 +336,10 @@ PrefabInstance:
       propertyPath: m_Id.m_HashValue
       value: 201900139
       objectReference: {fileID: 0}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Source
+    - target: {fileID: 4928861968972762347, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: LinkedPassage
       value: 
-      objectReference: {fileID: 1275594734}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Target
-      value: 
-      objectReference: {fileID: 266215351}
+      objectReference: {fileID: 1671663132}
     - target: {fileID: 5924332658749161242, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Name
       value: Doorway
@@ -422,14 +418,10 @@ PrefabInstance:
       propertyPath: m_Id.m_HashValue
       value: 519080957
       objectReference: {fileID: 0}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Source
+    - target: {fileID: 4928861968972762347, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: LinkedPassage
       value: 
-      objectReference: {fileID: 266215351}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Target
-      value: 
-      objectReference: {fileID: 1275594734}
+      objectReference: {fileID: 1671663132}
     - target: {fileID: 5924332658749161242, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Name
       value: Doorway (to Bedroom)
@@ -563,12 +555,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2483596329690299187, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -11.28
+      value: -11.76
       objectReference: {fileID: 0}
     - target: {fileID: 3428660552872440009, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_Name
       value: Stairway
       objectReference: {fileID: 0}
+    - target: {fileID: 4162641526682010424, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
+      propertyPath: LinkedPassage
+      value: 
+      objectReference: {fileID: 1074511749}
     - target: {fileID: 5020919604758287951, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: Source
       value: 
@@ -591,7 +587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8337541162345125842, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.01
+      value: -4.3
       objectReference: {fileID: 0}
     - target: {fileID: 8337541162345125842, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.z
@@ -665,11 +661,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9089078588867979843, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.33
       objectReference: {fileID: 0}
     - target: {fileID: 9089078588867979843, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.05
+      value: 0.53
       objectReference: {fileID: 0}
     - target: {fileID: 9089078588867979843, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -735,7 +731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7206412357305392238, guid: a9b610d4bb077804aad353e40b921cb9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.68
+      value: -21.5
       objectReference: {fileID: 0}
     - target: {fileID: 7206412357305392238, guid: a9b610d4bb077804aad353e40b921cb9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1039,8 +1035,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Vent:KToB
-    m_HashValue: 3549146482
+    m_Source: Passage:KToBbase
+    m_HashValue: 3316430956
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -1099,20 +1095,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2450702348015114723, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Id.m_Source
-      value: Door.KToL
+      value: Doorway.KToL
       objectReference: {fileID: 0}
     - target: {fileID: 2450702348015114723, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Id.m_HashValue
-      value: 1751052569
+      value: 636224462
       objectReference: {fileID: 0}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Source
-      value: 
-      objectReference: {fileID: 7950968039346649116}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Target
-      value: 
-      objectReference: {fileID: 266215351}
     - target: {fileID: 4928861968972762347, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: LinkedPassage
       value: 
@@ -1191,14 +1179,6 @@ PrefabInstance:
       propertyPath: m_Id.m_HashValue
       value: 320477495
       objectReference: {fileID: 0}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Source
-      value: 
-      objectReference: {fileID: 266215351}
-    - target: {fileID: 4039617222603151772, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
-      propertyPath: Target
-      value: 
-      objectReference: {fileID: 7950968039346649116}
     - target: {fileID: 4928861968972762347, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: LinkedPassage
       value: 
@@ -1305,7 +1285,7 @@ Transform:
   m_GameObject: {fileID: 1074511746}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.05, y: -14.41, z: 0}
+  m_LocalPosition: {x: -20.47, y: -8.59, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1361,8 +1341,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Stairway:LToB
-    m_HashValue: 1570461820
+    m_Source: Passage:LToB
+    m_HashValue: 1912296770
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -1445,17 +1425,6 @@ PrefabInstance:
       addedObject: {fileID: 179571380}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63148810c6627424c829167633614500, type: 3}
---- !u!114 &1275594734 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9186874905882923426, guid: 63148810c6627424c829167633614500, type: 3}
-  m_PrefabInstance: {fileID: 1275594733}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00c15651b3220ba4d8329474eddc5d61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1444871808
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1540,16 +1509,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2483596329690299187, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.39
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2483596329690299187, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.55
+      value: 10.49
       objectReference: {fileID: 0}
     - target: {fileID: 3428660552872440009, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_Name
       value: Stairway
       objectReference: {fileID: 0}
+    - target: {fileID: 4162641526682010424, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
+      propertyPath: LinkedPassage
+      value: 
+      objectReference: {fileID: 1074511749}
     - target: {fileID: 5020919604758287951, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: Source
       value: 
@@ -1568,11 +1541,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8337541162345125842, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.01
       objectReference: {fileID: 0}
     - target: {fileID: 8337541162345125842, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.29
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 8337541162345125842, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1664,10 +1637,100 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1855892668}
+  - {fileID: 1671663130}
   - {fileID: 674626884}
   - {fileID: 1074511747}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1671663129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1671663130}
+  - component: {fileID: 1671663133}
+  - component: {fileID: 1671663132}
+  - component: {fileID: 1671663131}
+  m_Layer: 0
+  m_Name: LivingRoomToBedroom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1671663130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671663129}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -30.15, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1665493236}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1671663131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671663129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: 
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
+--- !u!114 &1671663132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671663129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d66dc1d27777f4d8ec04822accddec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Id:
+    m_HashValue: 0
+  Index: 0
+  MapElement: {fileID: 0}
+  Source: {fileID: 7950968039346649116}
+  Target: {fileID: 266215351}
+  Rank: 6
+  IsBidirectional: 1
+--- !u!114 &1671663133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671663129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808d7706b9890e74cb5c1f86dc9f8b53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Id:
+    m_Source: Passage:LToBed
+    m_HashValue: 2532828563
+  m_ClassName:
+    m_Source: 
+    m_HashValue: 0
 --- !u!1001 &1724840938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1814,8 +1877,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Id:
-    m_Source: Door:KToL
-    m_HashValue: 2207670517
+    m_Source: Passage:KToL
+    m_HashValue: 2224118991
   m_ClassName:
     m_Source: 
     m_HashValue: 0
@@ -2152,11 +2215,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5924164446050904993, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_Id.m_Source
-      value: Windoe.K
+      value: Window.K
       objectReference: {fileID: 0}
     - target: {fileID: 5924164446050904993, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_Id.m_HashValue
-      value: 2378790464
+      value: 3631175494
       objectReference: {fileID: 0}
     - target: {fileID: 9089078588867979843, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
       propertyPath: m_LocalPosition.x
