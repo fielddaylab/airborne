@@ -2,6 +2,7 @@ using Airborne.Building;
 using Airborne.Features;
 using Airborne.Schedule;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -112,13 +113,18 @@ namespace Airborne
         }
 
         public static void UpdateFeatureToggle(StringHash32 featureId, VTSDataDisplayBase displayBase, bool newLog) {
-            // todo: assert this is valid
-            
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
+            Assert.NotNull(featureDisplay, "Invalid VTSDataDisplay");
             featureDisplay.Toggle.SetToggleState(newLog);
             
             var asset = Find.NamedAsset<FeatureDefinition>(featureId);
             featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+        }
+
+        public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {
+            VTSMeterDataDisplay meterDisplay = displayBase as VTSMeterDataDisplay;
+            Assert.NotNull(meterDisplay, "Invalid VTSDataDisplay");
+            MeterUtility.SetMeterValue(meterDisplay.Meter, newLog);
         }
     }
 }

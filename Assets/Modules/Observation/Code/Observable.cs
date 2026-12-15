@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Airborne.Building;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scenes;
@@ -12,15 +13,20 @@ namespace Airborne.Observation {
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
             if (featureInstance) {
-                View.FeatureIndex = featureInstance.Index;
-                View.DataId = featureInstance.Id;
-                View.PageCategory = PageCategoryId.Feature;
+                var featureView = View as FeatureObservationView;
+                Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
+                
+                featureView.FeatureIndex = featureInstance.Index;
+                featureView.DataId = featureInstance.Id;
+                featureView.PageCategory = PageCategoryId.Feature;
             }
             else {
                 MeterInstance meter = GetComponent<MeterInstance>();
                 if (meter) {
                     // todo: meter identification (index?)
                     View.PageCategory = PageCategoryId.Meter;
+                    //featureView.DataId = featureInstance.Id;  ??
+                    //featureView.PageCategory = PageCategoryId.Feature;
                 }
             }
             return null;
@@ -29,8 +35,12 @@ namespace Airborne.Observation {
         // todo: on interact, enable this view
         public void OnInteract() {
             Find.State(out ObservationState state);
-            // todo: feature vs meter
-            ObservationUtility.OpenFeatureObservation(state, View);
+            if (View is FeatureObservationView featureView) {
+                ObservationUtility.OpenFeatureObservation(state, featureView);
+            }
+            else if (View is MeterObservationView meterView) {
+                ObservationUtility.OpenMeterObservation(state, meterView);
+            }
         }
     }
 }

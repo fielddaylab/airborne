@@ -156,6 +156,9 @@ namespace Airborne
                         // TODO: get data from specifierId lookup
                         // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
+                        meterData.MeterId = specifierId;
+                        meterData.Measurement = 0;
+                        // todo: get logged meter data and load it here (and other values)
                         // -- /TEMP --
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
@@ -172,8 +175,6 @@ namespace Airborne
         
         #region Observation Logging
         public static void UpdateFeatureVTS(StringHash32 featureId, bool newLog, int hourIndex) {
-            // the data already had to be pulled before this, so instead of grabbing it again, use provided details
-            
             Find.State(out Notebook notebook);
             TimelineSlotUtility.UpdateFeatureToggle(featureId, notebook.CurrFeatureDataAllocations[hourIndex], newLog);
         }
@@ -182,6 +183,17 @@ namespace Airborne
             Find.State(out Notebook notebook);
             var slot = notebook.VerticalTimeline.Slots[hourIndex];
             TimelineSlotUtility.SetDisplayVisibleCommon(slot, notebook.CurrFeatureDataAllocations[hourIndex], true);
+        }
+        
+        public static void UpdateMeterVTS(StringHash32 meterId, int newLog, int hourIndex) {
+            Find.State(out Notebook notebook);
+            TimelineSlotUtility.UpdateMeter(meterId, notebook.CurrMeterDataAllocations[hourIndex], newLog);
+        }
+        
+        public static void TryRevealMeterVTS(int hourIndex) {
+            Find.State(out Notebook notebook);
+            var slot = notebook.VerticalTimeline.Slots[hourIndex];
+            TimelineSlotUtility.SetDisplayVisibleCommon(slot, notebook.CurrMeterDataAllocations[hourIndex], true);
         }
         #endregion
     }

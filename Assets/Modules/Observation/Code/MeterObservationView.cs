@@ -1,0 +1,24 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Airborne.Pollutants;
+using BeauUtil;
+using FieldDay.Assets;
+using FieldDay.UI.Widgets;
+using UnityEngine;
+
+namespace Airborne.Observation
+{
+    public class MeterObservationView : ObservationView
+    {
+        public Meter Meter;
+        
+        [NonSerialized] public StringHash32 Pollutant;
+        
+        public void SetPollutantLevelView(int level) {  // 0-4 inclusive
+            // todo: this will likely be more complicated with animation/sfx
+            
+            MeterUtility.SetMeterValue(Meter, level);
+        }
+    }
+}

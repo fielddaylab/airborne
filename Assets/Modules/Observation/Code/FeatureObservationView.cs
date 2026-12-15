@@ -8,13 +8,10 @@ using FieldDay.UI.Widgets;
 using UnityEngine;
 
 namespace Airborne.Observation {
-    public class ObservationView : BatchedComponent, IScenePreload {
+    public abstract class ObservationView : BatchedComponent, IScenePreload {
         public GuiButton CloseButton;
-        public GameObject EnabledView;
-        public GameObject DisabledView;
         
         [NonSerialized] public StringHash32 DataId;
-        [NonSerialized] public int FeatureIndex = -1;
         [NonSerialized] public PageCategoryId PageCategory;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
@@ -23,11 +20,11 @@ namespace Airborne.Observation {
             return null;
         }
         
-        public void OpenView() {
+        public virtual void OpenView() {
             // Enabled/Disabled should be set before this (ObservationUtility)
             gameObject.SetActive(true);
         }
-
+        
         public void CloseView() {
             gameObject.SetActive(false);
         }
@@ -37,6 +34,14 @@ namespace Airborne.Observation {
             ObservationUtility.CloseObservation(obState);
             // CloseView() called in CloseObservation()
         }
+    }
+    
+    public class FeatureObservationView : ObservationView {
+        
+        public GameObject EnabledView;
+        public GameObject DisabledView;
+        
+        [NonSerialized] public int FeatureIndex = -1;
         
         public void SetEnabledView() {
             // todo: this will likely be more complicated with animation/sfx

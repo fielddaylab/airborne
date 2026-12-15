@@ -11,17 +11,27 @@ namespace Airborne.Observation {
     public class ObservationState : SharedStateComponent {
         [NonSerialized] public ObservationView ActiveView;
         
-        public void UpdateViewCallback(int hourIndex) {
+        public void UpdateFeatureViewCallback(int hourIndex) {
             Assert.NotNullOrDestroyed(ActiveView, "No ActiveView found!");
             ObservationUtility.UpdateFeatureObservationView(this, hourIndex);
             
             NotebookUtility.TryRevealFeatureVTS(hourIndex);
             ObservationUtility.UpdateFeatureToggle(this, hourIndex);
         }
+        
+        public void UpdateMeterViewCallback(int hourIndex) {
+            Assert.NotNullOrDestroyed(ActiveView, "No ActiveView found!");
+            ObservationUtility.UpdateMeterObservationView(this, hourIndex);
+            
+            NotebookUtility.TryRevealMeterVTS(hourIndex);
+            ObservationUtility.UpdateMeter(this, hourIndex);
+        }
     }
     
     public static partial class ObservationUtility {
-        public static void OpenFeatureObservation(ObservationState obState, ObservationView view) {
+        
+        #region Features
+        public static void OpenFeatureObservation(ObservationState obState, FeatureObservationView view) {
             obState.ActiveView = view;
 
             Find.State(out ScrubbableTimeState scrubState, out TimeState state);
@@ -47,10 +57,72 @@ namespace Airborne.Observation {
             state.PauseFlags |= TimePauseFlags.Observation;
             TimeUtility.StartScrubbing(state, scrubState, panel);
             
-            scrubState.OnHourChange.Register(obState.UpdateViewCallback);
+            scrubState.OnHourChange.Register(obState.UpdateFeatureViewCallback);
             
             obState.ActiveView.OpenView();
         }
+        
+        public static void UpdateFeatureObservationView(ObservationState obState, int timeBlock) {
+            Find.State(out ActorScheduler scheduler);
+            
+            var featureView = obState.ActiveView as FeatureObservationView;
+            Assert.NotNull(featureView, "No FeatureObservationView found!");
+            
+            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[featureView.FeatureIndex], timeBlock)) {
+                featureView.SetEnabledView();
+            }
+            else {
+                featureView.SetDisabledView();
+            }
+        }
+        #endregion
+        
+        #region Meters
+        public static void OpenMeterObservation(ObservationState obState, MeterObservationView view) {
+            obState.ActiveView = view;
+
+            Find.State(out ScrubbableTimeState scrubState, out TimeState state);
+            var panel = Find.Panel<TimelinePanel>();
+            
+            Find.State(out Notebook notebook, out BuildingManifest buildingMan);
+            Find.State(out ActorScheduler scheduler, out InventoryState inventory);
+            Find.State(out ManualObservationState mobState, out BuildingState buildState);
+            
+            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, view.PageCategory, view.DataId);
+            NotebookUtility.TryRevealMeterVTS(scrubState.CurrentHourIndex);
+            
+            // todo: update if this meter has been observed
+            //if (!inventory.FeaturesObserved[view.FeatureIndex]) {
+            //    inventory.FeaturesObserved[view.FeatureIndex] = true;
+            //}
+            
+            EnableManualMeterLogging(mobState);
+            
+            UpdateMeter(obState, scrubState.CurrentHourIndex);
+            UpdateMeterObservationView(obState, scrubState.CurrentHourIndex);
+            
+            state.PauseFlags |= TimePauseFlags.Observation;
+            TimeUtility.StartScrubbing(state, scrubState, panel);
+            
+            scrubState.OnHourChange.Register(obState.UpdateMeterViewCallback);
+            
+            obState.ActiveView.OpenView();
+        }
+        
+        public static void UpdateMeterObservationView(ObservationState obState, int timeBlock) {
+            Find.State(out ActorScheduler scheduler);
+            
+            var featureView = obState.ActiveView as FeatureObservationView;
+            Assert.NotNull(featureView, "No FeatureObservationView found!");
+            
+            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[featureView.FeatureIndex], timeBlock)) {
+                featureView.SetEnabledView();
+            }
+            else {
+                featureView.SetDisabledView();
+            }
+        }
+        #endregion
         
         public static void CloseObservation(ObservationState obState) {
             Find.State(out ScrubbableTimeState scrubState, out TimeState state);
@@ -63,22 +135,16 @@ namespace Airborne.Observation {
             DisableManualLogging(mobState);
             
             // todo: close current notebook state (or go to previous notebook state ?)
-            
-            scrubState.OnHourChange.Deregister(obState.UpdateViewCallback);
+
+            if (obState.ActiveView is FeatureObservationView) {
+                scrubState.OnHourChange.Deregister(obState.UpdateFeatureViewCallback);
+            }
+            else {
+                scrubState.OnHourChange.Deregister(obState.UpdateMeterViewCallback);
+            }
             
             Assert.NotNullOrDestroyed(obState.ActiveView, "No ActiveView found!");
             obState.ActiveView.CloseView();
-        }
-        
-        public static void UpdateFeatureObservationView(ObservationState obState, int timeBlock) {
-            Find.State(out ActorScheduler scheduler);
-            
-            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[obState.ActiveView.FeatureIndex], timeBlock)) {
-                obState.ActiveView.SetEnabledView();
-            }
-            else {
-                obState.ActiveView.SetDisabledView();
-            }
         }
     }
 }

@@ -4,6 +4,7 @@ using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Schedule;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Scenes;
 using FieldDay.SharedState;
@@ -13,10 +14,17 @@ using UnityEngine;
 namespace Airborne.Observation {
     public class ManualObservationState : SharedStateComponent, IScenePreload {
         public GuiButton FeatureToggle;
-        public GameObject MeterGO; // todo: change this to relevant type
+
+        [Space] 
+        public GameObject MeterUI;
+        public Meter Meter;
+        public MeterButton[] MeterButtons;  // 4
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureToggle.OnToggleChanged.Register(OnFeatureToggle);
+            for (int i = 0; i < MeterButtons.Length; i++) {
+                MeterButtons[i].Init(i);
+            }
             
             return null;
         }
@@ -34,13 +42,13 @@ namespace Airborne.Observation {
         }
         
         public static void EnableManualMeterLogging(ManualObservationState mobState) {
-            mobState.MeterGO.SetActive(true);
+            mobState.MeterUI.SetActive(true);
             // todo: tbd
         }
         
         public static void DisableManualLogging(ManualObservationState mobState) {
             mobState.FeatureToggle.gameObject.SetActive(false);
-            mobState.MeterGO.SetActive(false);
+            mobState.MeterUI.SetActive(false);
         }
         
         public static void ApplyFeatureLog(bool newLog) {
@@ -48,14 +56,17 @@ namespace Airborne.Observation {
             Find.State(out ScrubbableTimeState scrubState, out InventoryState inventory);
             Find.State(out ObservationState obState);
             
+            var featureView = obState.ActiveView as FeatureObservationView;
+            Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
+            
             // update data
-            var currentBit = inventory.Features[obState.ActiveView.FeatureIndex].RecordedActivationStates << scrubState.CurrentHourIndex;
+            var currentBit = inventory.Features[featureView.FeatureIndex].RecordedActivationStates << scrubState.CurrentHourIndex;
             if (newLog) {
-                inventory.Features[obState.ActiveView.FeatureIndex].RecordedActivationStates 
+                inventory.Features[featureView.FeatureIndex].RecordedActivationStates 
                     = (byte)(currentBit | (1 << scrubState.CurrentHourIndex));
             }
             else {
-                inventory.Features[obState.ActiveView.FeatureIndex].RecordedActivationStates 
+                inventory.Features[featureView.FeatureIndex].RecordedActivationStates 
                     = (byte)(currentBit & ~(1 << scrubState.CurrentHourIndex));
             }
             
@@ -69,16 +80,22 @@ namespace Airborne.Observation {
         
         public static void UpdateFeatureToggle(ObservationState obState, int hourIndex) {
             Find.State(out ManualObservationState mobState, out InventoryState inventory);
+            var featureView = obState.ActiveView as FeatureObservationView;
+            Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
             
-            var enabled = inventory.Features[obState.ActiveView.FeatureIndex].RecordedActivationStates << hourIndex == 1;
+            var enabled = inventory.Features[featureView.FeatureIndex].RecordedActivationStates << hourIndex == 1;
             
             mobState.FeatureToggle.SetToggleState(enabled, GuiWidgetUpdateFlags.SkipCallbacks);
             // we could not SkipCallbacks here and this could trigger the 'reveal' ...
         }
         
-        public static void UpdateMeterToggle(ManualObservationState mobState) {
-            // on hour change 
-            // todo: rename this to make more sense
+        public static void UpdateMeter(ObservationState obState, int hourIndex) {
+            Find.State(out ManualObservationState mobState);
+            var meterView = obState.ActiveView as MeterObservationView;
+            Assert.NotNull(meterView, "Invalid or no view attached to this Observable!");
+            
+            // todo: query current pollutant level of this meter (will need to know room and pollutant)
+            MeterUtility.SetMeterValue(mobState.Meter, 0);
         }
     }
 }
