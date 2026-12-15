@@ -1,13 +1,16 @@
 using Airborne.Building;
+using BeauUtil;
 using FieldDay;
+using FieldDay.Scenes;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 namespace Airborne
 {
-    public class FilesUi : SharedStateComponent, IRegistrationCallbacks
+    public class FilesUi : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
         public GuiButton CloseBtn;
         public CanvasGroup OpenGroup;
@@ -25,6 +28,10 @@ namespace Airborne
 
         public void OnRegister()
         {
+            
+        }
+
+        public IEnumerator<WorkSlicer.Result?> Preload() {
             IsOpen = false;
             CaseFilesUtility.SyncVisuals(this);
             CloseBtn.OnClick.AddListener(HandleCloseButtonClicked);
@@ -35,12 +42,14 @@ namespace Airborne
             GoalIcon.DataId = "Grandma";
             var buildingManifest = Find.State<BuildingManifest>();
             int roundyIndex = BuildingLookup.GetResidentIndex(buildingManifest, GoalIcon.DataId);
-            GoalIcon.PrimaryImage.sprite = buildingManifest.Residents[roundyIndex].UIIcon;
+            GoalIcon.PrimaryImage.sprite = buildingManifest.Residents[roundyIndex].MapElement.DefaultIcon;
             var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
             var symptomVisualsEntry = symptomVisualsConfig.GetEntry(Pollutants.SymptomType.Fainting);
             GoalIcon.SecondaryImage.sprite = symptomVisualsEntry.Icon;
             GoalText.SetText("Figure out what caused <b>Grandma</b> to <b>Faint</b>.");
             // -- /TEMP --
+
+            return null;
         }
 
         #endregion // IRegistration

@@ -273,11 +273,11 @@ namespace Airborne.Building {
         }
 
         static public void UpdateItemVisuals(ItemInstance instance, bool isEnabled, RuntimeItemState itemState, BuildingManifest manifest) {
-
+            // TODO: Implement
         }
 
         static public void UpdateClueVisuals(ClueInstance instance, bool isEnabled, BuildingManifest manifest) {
-
+            // TODO: Implement
         }
 
         #endregion // Visual Updates

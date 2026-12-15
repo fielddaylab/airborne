@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarbonMonoxide
   m_EditorClassIdentifier: 
   Category: 0
-  Symptoms: 342
+  Symptoms: 4438
   SensorySigns: Air feels "stuffy"
   DisplayName: Carbon Monoxide
   DisplayAbbreviation: CO

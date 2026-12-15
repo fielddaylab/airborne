@@ -47,7 +47,7 @@ namespace FieldDay.UI.Widgets {
             return ToVariant(m_CurrentValue);
         }
 
-        void IGuiDataWidget.SetVariantValue(Variant variant, GuiWidgetUpdateFlags flags = GuiWidgetUpdateFlags.Default) {
+        void IGuiDataWidget.SetVariantValue(Variant variant, GuiWidgetUpdateFlags flags) {
             SetValue(FromVariant(variant), flags);
         }
 
