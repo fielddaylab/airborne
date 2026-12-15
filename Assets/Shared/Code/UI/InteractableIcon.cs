@@ -1,3 +1,5 @@
+using Airborne.Building;
+using Airborne.Inventory;
 using BeauUtil;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,8 +17,49 @@ namespace Airborne
 
         public PageCategoryId PageCategory;
         public StringHash32 DataId;
-        public TheoryDataType TheoryDataType;
+        public BuildingObjectType TheoryDataType;
 
         public UIMeterDisplay SubDisplay;
+    }
+
+    public static class InteractableIconUtility
+    {
+        public static int GetIndexOfInteractable(BuildingManifest manifest, InteractableIcon interactable)
+        {
+            // look up index according to type
+            if ((interactable.TheoryDataType & BuildingObjectType.Room) != 0)
+            {
+                return BuildingLookup.GetRoomIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Resident) != 0)
+            {
+                return BuildingLookup.GetResidentIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Feature) != 0)
+            {
+                return BuildingLookup.GetFeatureIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Passage) != 0)
+            {
+                return BuildingLookup.GetPassageIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Item) != 0)
+            {
+                // NOTE: currently no map objects for items
+                return BuildingLookup.GetItemIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Clue) != 0)
+            {
+                // NOTE: currently no map objects for items
+                return BuildingLookup.GetClueIndex(manifest, interactable.DataId);
+            }
+            if ((interactable.TheoryDataType & BuildingObjectType.Meter) != 0)
+            {
+                // TODO: map Meter id to meter index
+                return -1;
+            }
+
+            return -1;
+        }
     }
 }

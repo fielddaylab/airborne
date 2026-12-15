@@ -1,6 +1,7 @@
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Schedule;
+using Airborne.Theory;
 using BeauUtil;
 using FieldDay;
 using FieldDay.HID;
@@ -30,6 +31,7 @@ namespace Airborne
                     .ReadShared<ScrubbableTimeState>()
                     .ReadShared<MapVisualsLookup>()
                     .ReadShared<MapVisualsState>()
+                    .ReadWriteShared<TheoryState>()
             );
         }
 
@@ -45,10 +47,13 @@ namespace Airborne
             Find.State(out ScrubbableTimeState scrubTimeState);
             Find.State(out MapVisualsLookup visualsLookup);
             Find.State(out MapVisualsState visualsState);
+            Find.State(out TheoryState theoryState);
+
+            int currHour = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
-                ProcessTheoryMode(dragState);
+                ProcessTheoryMode(dragState, theoryState, buildingManifest, currHour);
             }
             else
             {
@@ -109,7 +114,7 @@ namespace Airborne
             }
         }
 
-        static private void ProcessTheoryMode(DragIconState dragState)
+        static private void ProcessTheoryMode(DragIconState dragState, TheoryState theoryState, BuildingManifest manifest, int currHour)
         {
             // on click button
             if (Game.Input.IsMousePressed(MouseButton.Left))
@@ -151,7 +156,7 @@ namespace Airborne
 
                     // generate a pooled icon
                     DragUtility.GeneratePooledIcon(dragState, out var newIcon);
-                    DragUtility.ReplicateIconData(dragState, hitIcon, newIcon);
+                    DragUtility.ReplicateIconData(hitIcon, newIcon);
 
                     // start a new drag
                     DragUtility.RegisterDrag(dragState, newIcon);
@@ -238,7 +243,7 @@ namespace Airborne
                 if (closestReceiver != null)
                 {
                     // request insert into slot
-                    DragUtility.RequestInsertIntoReceiver(closestReceiver, dragState.CurrentDrag);
+                    DragUtility.RequestInsertIntoReceiver(theoryState, manifest, closestReceiver, dragState.CurrentDrag, currHour);
                 }
 
                 // regardless of hit, release

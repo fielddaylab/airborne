@@ -43,7 +43,7 @@ namespace Airborne
             state.CurrentDrag = newDrag;
         }
 
-        public static void ReplicateIconData(DragIconState state, InteractableIcon copyFrom, InteractableIcon copyTo)
+        public static void ReplicateIconData(InteractableIcon copyFrom, InteractableIcon copyTo)
         {
             copyTo.PrimaryImage = copyFrom.PrimaryImage;
             copyTo.SecondaryImage = copyFrom.SecondaryImage;
@@ -62,8 +62,6 @@ namespace Airborne
                 copyTo.SubDisplay.Blocks[i].Img.sprite = copyFrom.SubDisplay.Blocks[i].Img.sprite;
                 copyTo.SubDisplay.Blocks[i].Img.color = copyFrom.SubDisplay.Blocks[i].Img.color;
             }
-
-
         }
     }
 }

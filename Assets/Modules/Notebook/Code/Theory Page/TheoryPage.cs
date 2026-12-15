@@ -6,15 +6,6 @@ using UnityEngine;
 
 namespace Airborne
 {
-    public enum TheoryDataType
-    {
-        None,
-        Source,
-        Pollutant,
-        MinorSymptom,
-        Passage,
-    }
-
     [Flags]
     public enum TheoryVisualUpdateFlags
     {
