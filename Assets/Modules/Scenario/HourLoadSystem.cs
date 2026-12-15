@@ -45,7 +45,7 @@ namespace Airborne.Scenario {
                 Log.Msg("[HourLoadSystem] Resetting loop...");
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
-                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.ForceUpdateVisuals);
                 ScenarioUtility.ExecuteResidentScripts(building);
 
                 bool rewind = FlagSet.Consume(ref timeState.QueuedActions, TimeActionFlags.Option_Rewind);
