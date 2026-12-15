@@ -41,7 +41,7 @@ It's chilly in here. I'm turning on the heat!
 
 :: Ambient.Grandma.Hour13
 #AmbientNode()
-//$if GetPollutantLevel("Kitchen", "NitrogenOxides") > 1
+//$if GetPollutantLevel("Kitchen", "NitrogenOxide") > 1
     Is this pan all smoky??
     $call IndicatePollutant(NitrogenOxide) // NOx
 //$endif
