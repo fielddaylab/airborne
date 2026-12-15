@@ -3,6 +3,7 @@ using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
 using FieldDay;
+using FieldDay.Scenes;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
 using System;
@@ -21,9 +22,9 @@ namespace Airborne
         public TMP_Text SecondaryHeaderText;
         public GameObject HeaderGroup;
 
-        public GuiButton BackButton; // return back from vertical timeline page
-        public GameObject TabGroup;
-        public NotebookTab[] Tabs;
+        //public GuiButton BackButton; // return back from vertical timeline page
+        //public GameObject TabGroup;
+        public NotebookTab[] MitigationTabs;
 
         [NonSerialized] public PageCategoryId DefaultPage;
         [NonSerialized] public bool IsCraftingTheory;
@@ -43,15 +44,41 @@ namespace Airborne
 
         public void OnDeregister()
         {
-
+            foreach(NotebookTab tab in MitigationTabs)
+            {
+                tab.ClickGroup.OnClick.RemoveAllListeners();
+            }
         }
 
         public void OnRegister()
         {
            NotebookUtility.InitPageLookup(this);
+           foreach(NotebookTab tab in MitigationTabs)
+           {
+                tab.ClickGroup.OnClick.AddListener(() => HandleMitigationTabClick(tab));
+                tab.TabContent.SetActive(false);
+           }
+            MitigationTabs[0].TabContent.SetActive(true);
+           
         }
 
         #endregion // IRegistration
+
+        private void HandleMitigationTabClick(NotebookTab tab)
+        {
+            foreach (NotebookTab notebookTab in MitigationTabs)
+            {
+                if (notebookTab == tab)
+                {
+                    notebookTab.TabContent.gameObject.SetActive(true);
+                    break;
+                }
+                else
+                {
+                    notebookTab.TabContent.gameObject.SetActive(false);
+                }
+            }
+        }
     }
 
     public static class NotebookUtility
@@ -209,16 +236,7 @@ namespace Airborne
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
             bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
             notebook.HeaderGroup.SetActive(!isMitigation);
-            notebook.TabGroup.SetActive(isMitigation);
-
-            if (isMitigation)
-            {
-                for (int i = 0; i < notebook.Tabs.Length; i++)
-                {
-                    NotebookTab tab = notebook.Tabs[i];
-                    tab.ActiveIndicator.SetActive(tab.CurrPage == category);
-                }
-            }
+            //notebook.TabGroup.SetActive(isMitigation);
 
             notebook.CurrCategoryId = category;
         }

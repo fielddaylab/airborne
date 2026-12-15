@@ -1,19 +1,19 @@
-using UnityEngine;
 using Airborne.Pollutants;
-using TMPro;
-using UnityEngine.UI;
+using FieldDay;
 using FieldDay.UI.Widgets;
 using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace Airborne
 {
     public class NotebookTab : MonoBehaviour
     {
         public TMP_Text Label;
-        //public Graphic Icon;
-
-        public PageCategoryId CurrPage;
+        public Graphic Icon;
         public GuiButton ClickGroup;
-        [NonSerialized]public GameObject ActiveIndicator;
+
+        public GameObject TabContent;
     }
 }
