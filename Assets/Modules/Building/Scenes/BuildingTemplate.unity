@@ -735,7 +735,6 @@ MonoBehaviour:
     m_Bits: 0
   FeatureMask:
     m_Bits: 0
-  WorldBounds: {fileID: 0}
   CameraBounds: {fileID: 0}
 --- !u!114 &218727053
 MonoBehaviour:
@@ -2913,7 +2912,6 @@ MonoBehaviour:
     m_Bits: 0
   FeatureMask:
     m_Bits: 0
-  WorldBounds: {fileID: 0}
   CameraBounds: {fileID: 0}
 --- !u!114 &1671866408
 MonoBehaviour:
@@ -3624,6 +3622,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041792409}
   m_Mesh: {fileID: 0}
+--- !u!1001 &2112247754
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490082748704042490, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3625717891443615783, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
+      propertyPath: m_Name
+      value: Door (Bedroom To Living Room)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4386dfa215443a4982b1d4e2dfba982, type: 3}
 --- !u!1 &2113222160
 GameObject:
   m_ObjectHideFlags: 0
@@ -3683,7 +3738,6 @@ MonoBehaviour:
     m_Bits: 0
   FeatureMask:
     m_Bits: 0
-  WorldBounds: {fileID: 0}
   CameraBounds: {fileID: 0}
 --- !u!114 &2113222163
 MonoBehaviour:
@@ -4004,3 +4058,4 @@ SceneRoots:
   - {fileID: 1665493236}
   - {fileID: 599317301}
   - {fileID: 6910756}
+  - {fileID: 2112247754}
