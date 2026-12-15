@@ -270,6 +270,7 @@ namespace Airborne.Scenario {
                 ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.DataOnly);
                 ScenarioUtility.ExecuteResidentScripts(building);
                 SimulatorUtility.RecordToCache(cache, sim);
+                SimulatorUtility.DumpPollutantLevels(sim.RoomConditions.Current, manifest.RoomNames, scenario.Pollutants);
                 ResidentDialogueUtility.RecordToCache(dialogueCache, building, 0);
                 yield return null;
 
@@ -280,6 +281,7 @@ namespace Airborne.Scenario {
                     ScenarioUtility.ApplyActorSchedulesToState(i, scheduler, building, ActorScheduleApplyMode.DataOnly);
                     ScenarioUtility.ExecuteResidentScripts(building);
                     ResidentDialogueUtility.RecordToCache(dialogueCache, building, i);
+                    SimulatorUtility.DumpPollutantLevels(sim.RoomConditions.Current, manifest.RoomNames, scenario.Pollutants);
                     yield return null;
                 }
 

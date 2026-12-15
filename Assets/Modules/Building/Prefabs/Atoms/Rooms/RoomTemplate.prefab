@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 315075992673210882}
   - component: {fileID: 5831453833563220228}
   - component: {fileID: 9186874905882923426}
+  - component: {fileID: 5155297683456431161}
   m_Layer: 0
   m_Name: RoomTemplate
   m_TagString: Untagged
@@ -69,6 +70,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   Posts: []
   RenderElements: []
   PassageMask:
@@ -76,6 +78,20 @@ MonoBehaviour:
   FeatureMask:
     m_Bits: 0
   CameraBounds: {fileID: 6826076013482535868}
+--- !u!114 &5155297683456431161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881590945082833799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: Kitchen
 --- !u!1 &4187071136636285219
 GameObject:
   m_ObjectHideFlags: 0

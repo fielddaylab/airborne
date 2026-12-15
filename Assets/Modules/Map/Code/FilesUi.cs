@@ -35,7 +35,7 @@ namespace Airborne
             GoalIcon.DataId = "Grandma";
             var buildingManifest = Find.State<BuildingManifest>();
             int roundyIndex = BuildingLookup.GetResidentIndex(buildingManifest, GoalIcon.DataId);
-            GoalIcon.PrimaryImage.sprite = buildingManifest.Residents[roundyIndex].UIIcon;
+            GoalIcon.PrimaryImage.sprite = buildingManifest.Residents[roundyIndex].MapElement.DefaultIcon;
             var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
             var symptomVisualsEntry = symptomVisualsConfig.GetEntry(Pollutants.SymptomType.Fainting);
             GoalIcon.SecondaryImage.sprite = symptomVisualsEntry.Icon;

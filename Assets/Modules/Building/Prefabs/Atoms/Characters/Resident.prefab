@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 4453478731602680592}
   - component: {fileID: 8452759327637220593}
   - component: {fileID: 3876069707565267630}
+  - component: {fileID: 3288676621567488008}
   m_Layer: 10
   m_Name: Resident
   m_TagString: Untagged
@@ -130,6 +131,7 @@ MonoBehaviour:
   Id:
     m_HashValue: 0
   Index: 0
+  MapElement: {fileID: 0}
   UIIcon: {fileID: 0}
 --- !u!114 &8452759327637220593
 MonoBehaviour:
@@ -158,6 +160,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Anchor: {fileID: 5846974004851018503}
+--- !u!114 &3288676621567488008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2427068690911222002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8887d8bf126853546a896acc2e84a1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultIcon: {fileID: 0}
+  DisplayLabel: Grandma
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &2611579691356216628
 GameObject:
   m_ObjectHideFlags: 0

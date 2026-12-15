@@ -69,7 +69,7 @@ namespace Airborne
                     FeatureTimeline featureTimeline = scheduler.DefaultFeatureTimelines[i];
                     bool isEnabled = ((featureTimeline.EnabledMask >> currHourIndex) & 1) == 1;
                     FeatureInstance featureInstance = buildingManifest.Features[i];
-                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.IconSet);
+                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.MapElement.ActiveStateIcons);
                 }
 
                 // update passages
