@@ -43,8 +43,9 @@ namespace Airborne
             Find.State(out MapVisualsPools visualsPools);
             Find.State(out MapVisualsLookup visualsLookup);
 
+            bool inventoryDirty = inventory.DirtyBits != 0; // TODO: ensure these get cleared in a timely manner
 
-            if (visualsState.VisualsNeedUpdate && filesUi.IsOpen)
+            if ((visualsState.VisualsNeedUpdate || inventoryDirty) && filesUi.IsOpen)
             {
                 // update visuals (pull from BuildingState, InventoryState, and ActorScheduler)
 
