@@ -284,25 +284,23 @@ namespace Airborne
             }
         }
 
-        public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, int pollutantIndex, int pollutantLevel)
+        public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, InventoryState inventory, BuildingManifest buildingManifest, int currHour, int pollutantIndex, int pollutantLevel)
         {
-            // TODO: 
             // update pollutant dispersion
             for (int i = 0; i < visualsState.AllMapRooms.Length; i++)
             {
-                // if reading at time
-                /*
-                if (true)
+                if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
+
+                bool pollutantPresent = (inventory.Rooms[i].ObservedScanaryMask >> currHour & 1) == 1;
+
+                if (pollutantPresent)
                 {
                     visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(true);
-                    // switch on pollutant notebook page open
-                    // visualsState.AllMapRooms[i].ConcentrationOverlayImg.color = visualsLookup.COColor
                 }
                 else
                 {
                     visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(false);
                 }
-                */
             }
         }
 

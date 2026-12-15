@@ -109,7 +109,7 @@ namespace Airborne
                     {
                         meterId = MapVisualsUtility.ConstructMeterId(i, p);
                         MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], i);
-                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, p, currRoomLevel[p]);
+                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, inventory, buildingManifest, currHourIndex, p, currRoomLevel[p]);
                     }
                 }
 
