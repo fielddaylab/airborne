@@ -58,6 +58,10 @@ namespace Airborne.Scenario {
                 ref SimulatedFeature feature = ref simulator.FeatureAdjustmentMap[i];
                 feature.RoomIndex = (byte) manifest.Features[i].ParentRoom.Index;
                 feature.Adjustments = ComputePollutantContributions(scenario, manifest.Features[i]);
+
+                if ((manifest.Features[i].Flags & FeatureFlags.AccelerateDiffusion) != 0) {
+                    simulator.FeatureDiffusionAccelerationMap.Set(i);
+                }
             }
         }
 

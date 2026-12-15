@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace Airborne.Building {
-    public sealed class ResidentAmbientCanvas : SharedPanel, IScenePreload {
+    public sealed class ResidentAmbientCanvas : BaseGuiModule, IScenePreload {
         [Required] public CanvasGroup FadeCanvas;
         [Required] public ResidentAmbientCanvasBlock[] Blocks;
         

@@ -52,3 +52,6 @@ MonoBehaviour:
   - SymptomType: 11
     Icon: {fileID: 21300000, guid: 0ace36e7cf550784ca1b5bfb9aa7781b, type: 3}
     DisplayLabel: Fatigue
+  - SymptomType: 12
+    Icon: {fileID: 21300000, guid: cd4cc323b27a8f842ac25c837f190c65, type: 3}
+    DisplayLabel: Death

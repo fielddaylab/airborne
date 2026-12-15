@@ -23,6 +23,7 @@ namespace Airborne.Pollutants {
         [NonSerialized] public PollutantLevels[] InitialRoomConditions;
         [NonSerialized] public SimulatedConnectionIndexPair[] PassageToConnectionMap;
         [NonSerialized] public SimulatedFeature[] FeatureAdjustmentMap;
+        [NonSerialized] public BitSet64 FeatureDiffusionAccelerationMap;
         [NonSerialized] public int PollutantTypeCount;
 
         [NonSerialized] public SimulatedRoomNode[] Rooms;
@@ -35,6 +36,7 @@ namespace Airborne.Pollutants {
         [NonSerialized] public BitSet64 EnabledConnections;
         [NonSerialized] public WorkList<QueuedAdjustment> AdjustmentQueue;
         [NonSerialized] public DoubleBuffered<PollutantLevels[]> RoomConditions;
+        [NonSerialized] public BitSet32 ExtraDiffusionQueue;
     }
 
     public struct SimulatedRoomNode {
@@ -89,6 +91,7 @@ namespace Airborne.Pollutants {
         public SimulatedConnection[] Connections;
         public byte[] DiffusionOrder;
         public WorkList<QueuedAdjustment> Sources;
+        public BitSet32 ExtraDiffusionQueue;
 
         public BitSet64 EnabledConnections;
         public int RoomCount;
@@ -368,6 +371,7 @@ namespace Airborne.Pollutants {
             Assert.NotNullOrDestroyed(simulator);
 
             simulator.AdjustmentQueue.Clear();
+            simulator.ExtraDiffusionQueue.Clear();
 
             int featureCount = simulator.FeatureAdjustmentMap.Length;
             int pollutantCount = simulator.PollutantTypeCount;
@@ -386,6 +390,10 @@ namespace Airborne.Pollutants {
                             Adjustment = adjust
                         });
                     }
+                }
+
+                if (simulator.FeatureDiffusionAccelerationMap.IsSet(featureIndex)) {
+                    simulator.ExtraDiffusionQueue.Set(feature.RoomIndex);
                 }
             }
         }
@@ -409,6 +417,7 @@ namespace Airborne.Pollutants {
             input.Connections = simulator.Connections;
             input.DiffusionOrder = simulator.DiffusionOrder;
             input.Sources = simulator.AdjustmentQueue;
+            input.ExtraDiffusionQueue = simulator.ExtraDiffusionQueue;
             input.EnabledConnections = simulator.EnabledConnections;
             input.PollutantTypeCount = simulator.PollutantTypeCount;
             input.RoomCount = simulator.Rooms.Length;
@@ -445,47 +454,62 @@ namespace Airborne.Pollutants {
                         continue;
                     }
 
-                    SimulatedConnection connection = graph.Connections[connectionIndex];
+                    DiffuseOverConnection(graph, ref buffers, connectionIndex);
+                }
 
-                    // when transferring, remove from input AND output
-                    // add ONLY to output
-                    // this will keep pollutants from skipping over nodes in one step
+                foreach(var roomIndexBit in graph.ExtraDiffusionQueue) {
+                    SimulatedRoomNode room = graph.Rooms[roomIndexBit];
+                    if (room.ConnectionsLength <= 0) {
+                        continue;
+                    }
 
-                    ref PollutantLevels srcLevels = ref buffers.InputLevels[connection.RoomStart];
-                    ref PollutantLevels srcLevelsOutput = ref buffers.OutputLevels[connection.RoomStart];
+                    for(int i = 0; i < room.ConnectionsLength; i++) {
+                        DiffuseOverConnection(graph, ref buffers, room.ConnectionsOffset + i);
+                    }
+                }
+            }
+        }
 
-                    SimulatedConnectionFlags flags = (SimulatedConnectionFlags) BitPack.Unpack8(connection.PackedFlagsAndPassage, 3, 0);
-                    byte passageIndex = BitPack.Unpack8(connection.PackedFlagsAndPassage, 5, 3);
+        static private unsafe void DiffuseOverConnection(in SimulationInputGraph graph, ref SimulationBuffers buffers, int connectionIndex) {
+            SimulatedConnection connection = graph.Connections[connectionIndex];
 
-                    if ((flags & SimulatedConnectionFlags.DeletePollutants) != 0) {
-                        for (int p = 0; p < graph.PollutantTypeCount; p++) {
-                            if (srcLevels[p] > 0) {
-                                srcLevels[p] -= 1;
+            // when transferring, remove from input AND output
+            // add ONLY to output
+            // this will keep pollutants from skipping over nodes in one step
 
-                                Assert.True(srcLevelsOutput[p] > 0, "Source output levels too low");
-                                srcLevelsOutput[p] -= 1;
+            ref PollutantLevels srcLevels = ref buffers.InputLevels[connection.RoomStart];
+            ref PollutantLevels srcLevelsOutput = ref buffers.OutputLevels[connection.RoomStart];
+
+            SimulatedConnectionFlags flags = (SimulatedConnectionFlags)BitPack.Unpack8(connection.PackedFlagsAndPassage, 3, 0);
+            byte passageIndex = BitPack.Unpack8(connection.PackedFlagsAndPassage, 5, 3);
+
+            if ((flags & SimulatedConnectionFlags.DeletePollutants) != 0) {
+                for (int p = 0; p < graph.PollutantTypeCount; p++) {
+                    if (srcLevels[p] > 0) {
+                        srcLevels[p] -= 1;
+
+                        Assert.True(srcLevelsOutput[p] > 0, "Source output levels too low");
+                        srcLevelsOutput[p] -= 1;
 
 #if SIM_DIFFUSION_DEBUG
-                                Log.Msg("deleting 1 unit of pollutant {0} from room {1}", p, connection.RoomStart);
+                        Log.Msg("deleting 1 unit of pollutant {0} from room {1}", p, connection.RoomStart);
 #endif // SIM_DIFFUSION_DEBUG
-                            }
-                        }
-                    } else {
-                        ref PollutantLevels dstLevelsOutput = ref buffers.OutputLevels[connection.RoomEnd];
+                    }
+                }
+            } else {
+                ref PollutantLevels dstLevelsOutput = ref buffers.OutputLevels[connection.RoomEnd];
 
-                        for (int p = 0; p < graph.PollutantTypeCount; p++) {
-                            if (srcLevels[p] >= dstLevelsOutput[p] + SimulationConsts.DiffusionDifferenceThreshold) {
-                                srcLevels[p] -= 1;
-                                dstLevelsOutput[p] += 1;
-                                
-                                Assert.True(srcLevelsOutput[p] > 0, "Source output levels too low");
-                                srcLevelsOutput[p] -= 1;
+                for (int p = 0; p < graph.PollutantTypeCount; p++) {
+                    if (srcLevels[p] >= dstLevelsOutput[p] + SimulationConsts.DiffusionDifferenceThreshold) {
+                        srcLevels[p] -= 1;
+                        dstLevelsOutput[p] += 1;
+
+                        Assert.True(srcLevelsOutput[p] > 0, "Source output levels too low");
+                        srcLevelsOutput[p] -= 1;
 
 #if SIM_DIFFUSION_DEBUG
-                                Log.Msg("moved 1 unit of pollutant {0} from room {1} to room {2}", p, connection.RoomStart, connection.RoomEnd);
+                        Log.Msg("moved 1 unit of pollutant {0} from room {1} to room {2}", p, connection.RoomStart, connection.RoomEnd);
 #endif // SIM_DIFFUSION_DEBUG
-                            }
-                        }
                     }
                 }
             }
