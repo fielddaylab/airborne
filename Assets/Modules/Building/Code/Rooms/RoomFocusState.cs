@@ -20,7 +20,8 @@ namespace Airborne.Building
 
     [Flags]
     public enum RoomDirtyFlags : uint {
-        ResidentAmbient = 0x01
+        ResidentAmbient = 0x01,
+        PlayerInRoom = 0x02
     }
     
     static public partial class BuildingUtility {
@@ -54,7 +55,9 @@ namespace Airborne.Building
                 state.ActiveRoomIndex = roomIndex;
                 state.CachedActiveRoomInstance = manifest.Rooms[roomIndex];
                 state.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+                state.DirtyFlags |= RoomDirtyFlags.PlayerInRoom;
                 EnableRoom(state.CachedActiveRoomInstance);
+                Log.Msg("[RoomFocusState] Set active room to '{0}'", state.CachedActiveRoomInstance.Id.ToDebugString());
                 return true;
             }
 

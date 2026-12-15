@@ -1,7 +1,9 @@
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
+using FieldDay.Scenes;
 using FieldDay.SharedState;
 using System;
 using System.Collections.Generic;
@@ -9,13 +11,14 @@ using UnityEngine;
 
 namespace Airborne
 {
+    [Serializable]
     public struct FeatureIconSet
     {
         public Sprite On;
         public Sprite Off;
     }
 
-    public class MapVisualsState : SharedStateComponent, IRegistrationCallbacks
+    public class MapVisualsState : SharedStateComponent, IScenePreload
     {
         [HideInInspector] public bool VisualsNeedUpdate;
 
@@ -25,23 +28,32 @@ namespace Airborne
         [HideInInspector] public MapRoom[] AllMapRooms;
         [HideInInspector] public MapPassage[] AllMapPassages;
 
-        public void OnDeregister()
-        {
-        }
+        [Header("Map Movement")]
+        public RectTransform MapContent;
+        public RectTransform MapViewport;
+        public readonly float PanSpeed = 500f;
 
-        public void OnRegister()
-        {
+        public IEnumerator<WorkSlicer.Result?> Preload() {
             ObjectLookup = new Dictionary<StringHash32, InteractableIcon>();
+
+            // find and store rooms by index
+            AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
+            Array.Sort(AllMapRooms, (a, b) => a.RoomIndex.CompareTo(b.RoomIndex)); // ensures AllMapRooms indexing aligns with buildingManifest.Rooms
+
+            // find and store map passages by index
+            AllMapPassages = MapGroup.GetComponentsInChildren<MapPassage>();
+            Array.Sort(AllMapPassages, (a, b) => a.PassageIndex.CompareTo(b.PassageIndex));
 
             // populate objects from pools using building manifest and construct a lookup to map ids to visual instances
             var buildingManifest = Find.State<BuildingManifest>();
             var pools = Find.State<MapVisualsPools>();
+
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
             // also include keys to the baked interactables like passageways
             // and register the appropriate page id
+
             // residents
-            for (int i = 0; i < buildingManifest.Residents.Length; i++)
-            {
+            for (int i = 0; i < buildingManifest.Residents.Length; i++) {
                 var newInteractable = pools.InteractableIconPools.Alloc();
                 newInteractable.PageCategory = PageCategoryId.Resident;
                 newInteractable.DataId = buildingManifest.ResidentNames[i];
@@ -49,54 +61,53 @@ namespace Airborne
                 ObjectLookup.Add(buildingManifest.ResidentNames[i], newInteractable);
 
                 // init visuals
-                newInteractable.PrimaryImage.sprite = buildingManifest.Residents[i].UIIcon;
+                newInteractable.PrimaryImage.sprite = buildingManifest.Residents[i].MapElement.DefaultIcon;
             }
             // features
-            for (int i = 0; i < buildingManifest.Features.Length; i++)
-            {
+            for (int i = 0; i < buildingManifest.Features.Length; i++) {
                 var newInteractable = pools.InteractableIconPools.Alloc();
                 newInteractable.PageCategory = PageCategoryId.Feature;
                 newInteractable.DataId = buildingManifest.FeatureNames[i];
                 newInteractable.CanInitiateDrag = true;
                 ObjectLookup.Add(buildingManifest.FeatureNames[i], newInteractable);
+
+                // save which room this feature goes in so that room can lay them all out
+                int roomIndex = BuildingLookup.GetRoomIndex(buildingManifest, buildingManifest.Features[i].ParentRoom.Id);
+                AllMapRooms[roomIndex].FeaturesToAccommodate.Add(newInteractable.DataId);
             }
             // passages
-            for (int i = 0; i < AllMapPassages.Length; i++)
-            {
+            for (int i = 0; i < AllMapPassages.Length; i++) {
+                if (i >= buildingManifest.Passages.Length) { continue; } // TEMP skip until all passages are defined
+
                 int passageIndex = AllMapPassages[i].PassageIndex;
-                if (buildingManifest.Passages[passageIndex].IsBidirectional)
-                {
+                if (buildingManifest.Passages[passageIndex].IsBidirectional) {
                     ObjectLookup.Add(buildingManifest.PassageNames[passageIndex], AllMapPassages[i].Interactable);
-                }
-                else
-                {
+                } else {
                     // split name into src and target
                     StringHash32 srcId, targetId;
                     MapPassageUtility.SplitPassageIntoUniqueIds(buildingManifest, passageIndex, out srcId, out targetId);
-                    if (AllMapPassages[i].IsSrc)
-                    {
+                    if (AllMapPassages[i].IsSrc) {
                         AllMapPassages[i].Interactable.DataId = srcId;
                         ObjectLookup.Add(srcId, AllMapPassages[i].Interactable);
-                    }
-                    else
-                    {
+                    } else {
                         AllMapPassages[i].Interactable.DataId = targetId;
                         ObjectLookup.Add(targetId, AllMapPassages[i].Interactable);
                     }
                 }
             }
 
-            // store rooms by index
-            AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
-            Array.Sort(AllMapRooms, (a, b) => a.RoomIndex.CompareTo(b.RoomIndex));
-
             // Init rooms with correct names
-            for (int i = 0; i < AllMapRooms.Length; i++)
-            {
+            for (int i = 0; i < AllMapRooms.Length; i++) {
                 if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
 
                 AllMapRooms[i].RoomNameText.SetText(buildingManifest.Rooms[AllMapRooms[i].RoomIndex].name); // TODO: is "name" of obj enough? Or do we need to encode the name in the instance?
+
+                // lay out / accommodate non-transitory objects (features)
+                MapPositionUtility.LayOut(AllMapRooms[i].FeaturePositions, this, AllMapRooms[i].FeaturesToAccommodate);
             }
+
+            VisualsNeedUpdate = true;
+            return null;
         }
     }
 
@@ -108,13 +119,14 @@ namespace Airborne
             visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate.Clear();
         }
 
-        public static void RefreshRoomVisuals(MapVisualsState visualsState, int roomIndex)
+        public static void RefreshRoomVisuals(MapVisualsState visualsState, InventoryState inventory, int roomIndex)
         {
-            // TODO: 
             // show hidden overlay if not discovered yet
+            bool isHidden = ((1 << roomIndex) & inventory.RoomsRevealedBits) == 0;
+            visualsState.AllMapRooms[roomIndex].UnknownOverlayGroup.gameObject.SetActive(isHidden);
 
             // lay out residents this room needs to accommodate
-            // mapRoom.ResidentsToAccommodate
+            MapPositionUtility.LayOut(visualsState.AllMapRooms[roomIndex].ResidentPositions, visualsState, visualsState.AllMapRooms[roomIndex].ResidentsToAccommodate);
         }
 
         public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
@@ -143,10 +155,18 @@ namespace Airborne
 
             // update features on/off
             interactable.PrimaryImage.sprite = isEnabled ? iconSet.On : iconSet.Off;
+
+            // TODO: features don't show up on map until player has observed them
         }
 
         public static void RefreshPassageVisuals(MapVisualsState visualsState, StringHash32 passageId, bool isOpen)
         {
+            if (!visualsState.ObjectLookup.ContainsKey(passageId))
+            {
+                Debug.LogWarning("[MapVisualsState] Passage in the map has no matching instance in the scene!");
+                return;
+            }
+
             var interactable = visualsState.ObjectLookup[passageId];
 
             // update passage open/closed
@@ -187,7 +207,7 @@ namespace Airborne
         public static void RefreshMeterVisuals(MapVisualsState visualsState, StringHash32 meterId, int pollutantIndex, int pollutantLevel)
         {
             // TODO: 
-            var interactable = visualsState.ObjectLookup[meterId];
+            // var interactable = visualsState.ObjectLookup[meterId];
 
             // update meter readings
 

@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 0
   Symptoms: 2316
+  SensorySigns: '-'
   DisplayName: Carbon Dioxide
   DisplayAbbreviation: CO2

@@ -189,7 +189,8 @@ namespace Airborne.Pollutants {
         Confusion,
         Cough,
         AirwayIrritation,
-        Fatigue
+        Fatigue,
+        Death
     }
 
     /// <summary>
@@ -209,7 +210,8 @@ namespace Airborne.Pollutants {
         Confusion = 1 << SymptomType.Confusion,
         Cough = 1 << SymptomType.Cough,
         AirwayIrritation = 1 << SymptomType.AirwayIrritation,
-        Fatigue = 1 << SymptomType.Fatigue
+        Fatigue = 1 << SymptomType.Fatigue,
+        Death = 1 << SymptomType.Death
     }
 
     static public class SymptomNames {
@@ -233,6 +235,7 @@ namespace Airborne.Pollutants {
             StringHash32.CaseInsensitive("Cough"),
             StringHash32.CaseInsensitive("AirwayIrritation"),
             StringHash32.CaseInsensitive("Fatigue"),
+            StringHash32.CaseInsensitive("Death"),
         };
 
         static public readonly StringHash32[] Type_Hashes_Script = new StringHash32[] {
@@ -248,6 +251,7 @@ namespace Airborne.Pollutants {
             "Cough",
             "AirwayIrritation",
             "Fatigue",
+            "Death"
         };
     }
 }

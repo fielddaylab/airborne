@@ -1,19 +1,12 @@
-using Airborne.Pollutants;
 using Airborne.Scenario;
 using BeauUtil;
 using BeauUtil.Debugger;
 using BeauUtil.Tags;
 using FieldDay;
-using FieldDay.Collections;
-using FieldDay.Components;
 using FieldDay.Scripting;
-using FieldDay.SharedState;
 using Leaf;
 using Leaf.Runtime;
-using System;
-using System.Collections;
 using System.Text;
-using UnityEngine;
 
 namespace Airborne.Building {
     static public partial class ResidentDialogueUtility {

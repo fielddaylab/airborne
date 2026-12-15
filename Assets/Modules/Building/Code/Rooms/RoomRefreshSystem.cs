@@ -1,18 +1,11 @@
-using Airborne.Pollutants;
-using BeauUtil;
-using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Collections;
-using FieldDay.Scenes;
 using FieldDay.Systems;
-using FieldDay.UI;
-using System;
-using System.Collections.Generic;
 
 namespace Airborne.Building {
     public sealed class RoomRefreshSystem : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
-            ecs.Register(&Update,
+            ecs.Register(&UpdateAmbientCanvas,
                 new SysUpdate(FieldDay.GameLoopPhase.LateUpdate, -799),
                 new SysPermissions()
                     .ReadWriteShared<RoomFocusState>()
@@ -21,7 +14,7 @@ namespace Airborne.Building {
                     .Read<Resident>());
         }
 
-        static private void Update(float dt) {
+        static private void UpdateAmbientCanvas(float dt) {
             Find.State(out RoomFocusState roomState, out BuildingState buildingState, out BuildingManifest manifest);
             var ambientCanvas = Find.Panel<ResidentAmbientCanvas>();
 

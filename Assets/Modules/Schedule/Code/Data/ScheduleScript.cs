@@ -107,11 +107,11 @@ namespace Airborne.Schedule {
 
             if (time.IsInitializing) {
                 ref ResidentTimeline timeline = ref scheduler.DefaultResidentTimelines[residentIndex];
-                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex);
             } else {
                 Assert.True(state.LoopType == TimeLoopType.Mitigation, "Schedule changes can only happen during initialization or mitigation");
                 ref ResidentTimeline timeline = ref scheduler.LiveResidentTimelines[residentIndex];
-                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex + 1);
+                ScheduleUtility.CopyResidentBlockRange(ref timeline, startHourIndex, endHourIndex - startHourIndex);
 
                 // TODO: check current hour, see if it has changed
             }

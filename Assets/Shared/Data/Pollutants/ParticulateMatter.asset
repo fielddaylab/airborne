@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 1
   Symptoms: 1600
+  SensorySigns: '-'
   DisplayName: Particulate Matter
   DisplayAbbreviation: PM

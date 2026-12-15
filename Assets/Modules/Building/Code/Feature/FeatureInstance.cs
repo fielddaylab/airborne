@@ -1,3 +1,4 @@
+using Airborne.Map;
 using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Schedule;
@@ -12,6 +13,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace Airborne.Building {
+    [RequireComponent(typeof(MapElementDescriptor))]
     public sealed class FeatureInstance : BatchedComponent, IScenePreload, IBaked {
         [Serializable]
         public struct Adjustment {
@@ -21,18 +23,18 @@ namespace Airborne.Building {
         
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+        [HideInInspector] public MapElementDescriptor MapElement;
         [HideInInspector] public RoomInstance ParentRoom;
 
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
-
-        public FeatureIconSet IconSet;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
             if (renderElement) {
                 renderElement.OnStateChange.Register(OnStateChange);
             }
+
             var interactable = GetComponent<Interactable>();
             if (interactable) {
                 interactable.ContextComponent = this;
@@ -76,6 +78,7 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = name;
+            MapElement = GetComponent<MapElementDescriptor>();
             return true;
         }
 
