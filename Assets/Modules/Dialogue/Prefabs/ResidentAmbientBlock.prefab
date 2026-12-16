@@ -117,7 +117,7 @@ MonoBehaviour:
     Local: {x: 0, y: 0, z: 0}
     World: {x: 0, y: 0, z: 0}
   m_LocalOffset: {x: 0, y: 20}
-  m_ClampToParentRect: 1
+  m_ClampToParentRect: 0
   m_ParentRectClampOffset: {x: 0, y: 0}
   m_ClampBehavior: 1
   m_PositionBehavior: 0
@@ -415,8 +415,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Oof, I aint feeling too good...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5af52ea02fae1dc4789b59d3616f422e, type: 2}
+  m_sharedMaterial: {fileID: -2005059592109865995, guid: 5af52ea02fae1dc4789b59d3616f422e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
