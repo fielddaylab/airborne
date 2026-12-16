@@ -36,7 +36,7 @@ namespace Airborne
 
         public SymptomVisualMetadata GetEntry(SymptomType symptom)
         {
-            return m_Entries[(int) symptom];
+            return m_SymptomMap[(int) symptom];
         }
 
         #region IRegistration
