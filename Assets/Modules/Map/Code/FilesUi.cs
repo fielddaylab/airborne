@@ -1,4 +1,5 @@
 using Airborne.Building;
+using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.Scenes;
@@ -72,6 +73,18 @@ namespace Airborne
             filesCanvas.OpenGroup.alpha = filesCanvas.IsOpen ? 1 : 0;
             filesCanvas.OpenGroup.blocksRaycasts = filesCanvas.IsOpen;
             filesCanvas.OpenGroup.interactable = filesCanvas.IsOpen;
+
+            Notebook notebook = Find.State<Notebook>();
+            TimeState timeState = Find.State<TimeState>();
+            NotebookUtility.DisplayPage(notebook, PageCategoryId.Pollutant, timeState);
+
+            if (filesCanvas.IsOpen)
+            {
+                NotebookUtility.DisplayPage(notebook, PageCategoryId.Pollutant, timeState);
+            } else
+            {
+                NotebookUtility.DisplayPage(notebook, PageCategoryId.Goal, timeState);
+            }
         }
 
         public static void Setup(FilesUi filesCanvas, string goalText, Sprite residentSprite, Sprite secondarySprite)

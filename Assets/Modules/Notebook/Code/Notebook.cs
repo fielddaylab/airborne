@@ -58,7 +58,7 @@ namespace Airborne
                 tab.ClickGroup.OnClick.AddListener(() => HandleMitigationTabClick(tab));
                 tab.TabContent.SetActive(false);
            }
-            MitigationTabs[0].TabContent.SetActive(true);
+           //MitigationTabs[0].TabContent.SetActive(true);
            
         }
 
@@ -87,7 +87,7 @@ namespace Airborne
         {
             if (notebook.PageLookup != null) { return; }
             notebook.PageLookup = new Dictionary<PageCategoryId, NotebookPageConfig>();
-            var pageConfigs = notebook.GetComponentsInChildren<NotebookPageConfig>();
+            var pageConfigs = notebook.GetComponentsInChildren<NotebookPageConfig>(true);
 
             for (int i = 0; i < pageConfigs.Length; i++)
             {
@@ -231,11 +231,26 @@ namespace Airborne
                 kvp.Value.gameObject.SetActive(kvp.Key == category);
             }
 
+            if (category == PageCategoryId.Pollutant)
+            {
+                PollutantPage page = config.GetComponentInChildren<PollutantPage>(true);
+
+                if (page != null)
+                {
+                    page.gameObject.SetActive(true);
+                    PollutantPageUtility.InitPollutantPage(page);
+                }
+                else
+                {
+                    Debug.LogError("[Notebook] Pollutant page config is missing a PollutantPage component.");
+                }
+            }
+
             NotebookPageFlags flags = config.Flags;
 
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
             bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
-            notebook.HeaderGroup.SetActive(!isMitigation);
+            notebook.HeaderGroup.SetActive(!isMitigation && category != PageCategoryId.Pollutant);
             //notebook.TabGroup.SetActive(isMitigation);
 
             notebook.CurrCategoryId = category;

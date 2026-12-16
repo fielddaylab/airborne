@@ -4,10 +4,13 @@ using Airborne.Pollutants;
 using TMPro;
 using BeauUtil.Debugger;
 using System;
+using FieldDay;
+using Airborne.Scenario;
+using FieldDay.SharedState;
 
 namespace Airborne
 {
-    public class PollutantPage : MonoBehaviour
+    public class PollutantPage : SharedStateComponent, IRegistrationCallbacks
     {
         public NotebookTab[] Tabs;
         public TMP_Text NameText;
@@ -32,6 +35,22 @@ namespace Airborne
 
     public static class PollutantPageUtility
     {
+        public static void InitPollutantPage(PollutantPage page)
+        {
+            Find.State(out BuildingScenario scenario);
+
+            for (int i = 0; i < scenario.Pollutants.Length; i++)
+            {
+                if (page.Tabs[i].Icon is Image image)
+                {
+                    PollutantDefinition def = Find.NamedAsset<PollutantDefinition>(scenario.Pollutants[i]);
+                    image.sprite = def.PollutantIcon;
+                }
+            }
+
+
+        }
+        
         public static void LayoutTabs(PollutantPage page)
         {
             int count = page.ActiveTabCount;
@@ -56,6 +75,7 @@ namespace Airborne
         {
             page.NameText.SetText(definition.DisplayName);
             page.SensorySignsText.SetText(definition.SensorySigns);
+            InitPollutantPage(page);
             // TODO: PopulateSources(page, definition.Sources);
             PopulateSymptoms(page, definition.Symptoms);
         }

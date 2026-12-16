@@ -17,3 +17,4 @@ MonoBehaviour:
   SensorySigns: Air feels "stuffy"
   DisplayName: Carbon Monoxide
   DisplayAbbreviation: CO
+  PollutantIcon: {fileID: 21300000, guid: 89861fa1d97e59d4cabf5586b0104f9d, type: 3}
