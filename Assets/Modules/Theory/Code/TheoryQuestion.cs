@@ -50,5 +50,28 @@ namespace Airborne.Theory {
         static private readonly TheoryQuestionSlot ActiveSource = new TheoryQuestionSlot(BuildingObjectType.Feature, TheoryQuestionSlotFlags.FeatureIsSource | TheoryQuestionSlotFlags.FeatureIsActive);
         static private readonly TheoryQuestionSlot ResidentMinorSymptom = new TheoryQuestionSlot(BuildingObjectType.Resident, TheoryQuestionSlotFlags.HasMinorSymptom);
         static private readonly TheoryQuestionSlot ResidentMajorSymptom = new TheoryQuestionSlot(BuildingObjectType.Resident, TheoryQuestionSlotFlags.HasMajorSymptom);
+
+        static private TheoryQuestionSlot[][] TheoryQuestionSlots;
+
+        [InvokeOnBoot]
+        static private void InitializeSlots() {
+            var meterInSourceRoom = new TheoryQuestionSlot(BuildingObjectType.Meter,
+                TheoryQuestionSlotFlags.MeterIsPositive | TheoryQuestionSlotFlags.IsInSameRoomAsSource);
+            var passageFromSource = new TheoryQuestionSlot(BuildingObjectType.Passage,
+                TheoryQuestionSlotFlags.IsConnectedToSource);
+            var meterInSymptomRoom = new TheoryQuestionSlot(BuildingObjectType.Meter,
+                TheoryQuestionSlotFlags.MeterIsPositive | TheoryQuestionSlotFlags.IsInSameRoomAsMajorSymptom);
+
+            TheoryQuestionSlots = new TheoryQuestionSlot[][] {
+                new[] { PositiveMeterReading, ActiveSource },
+                new[] { PositiveMeterReading, ResidentMinorSymptom },
+                new[] { PositiveMeterReading, ResidentMajorSymptom },
+                new[] { meterInSourceRoom, passageFromSource, meterInSymptomRoom }
+            };
+        }
+
+        public static TheoryQuestionSlot[] GetSlots(TheoryQuestionType type) {
+            return TheoryQuestionSlots[(int) type];
+        }
     }
 }
