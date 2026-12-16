@@ -6,6 +6,7 @@ using FieldDay;
 using FieldDay.SharedState;
 using System.Collections.Generic;
 using System.Linq;
+using Airborne.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -75,6 +76,8 @@ namespace Airborne
             if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
             if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
+            // todo: close current page
+            
             var pageConfig = notebook.PageLookup[pageCategoryId];
 
             // TODO: lookup Notebook header for asset
@@ -118,6 +121,8 @@ namespace Airborne
                     // create new allocations of the correct category
                     VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
+                
+                Find.State(out InventoryState inventory);
 
                 // populate the allocations with relevant data
                 for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
@@ -141,10 +146,9 @@ namespace Airborne
                         var feature = buildingManifest.Features[featureIndex];
                         VTSFeatureData featureData = new VTSFeatureData();
                         featureData.FeatureId = specifierId;
-                        featureData.IsEnabled = buildingState.EnabledFeatures.IsSet(featureIndex);
+                        featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
                         featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
-                        featureData.IsHiddenOrNotDefined = false;
-                        // TODO: set all toggles off by default, but only show blank slots the very first time opening the page
+                        featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
                         TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
@@ -152,6 +156,9 @@ namespace Airborne
                         // TODO: get data from specifierId lookup
                         // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
+                        meterData.MeterId = specifierId;
+                        meterData.Measurement = 0;
+                        // todo: get logged meter data and load it here (and other values)
                         // -- /TEMP --
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
@@ -165,5 +172,29 @@ namespace Airborne
             notebook.CurrCategoryId = pageCategoryId;
             notebook.CurrSpecifierId = specifierId;
         }
+        
+        #region Observation Logging
+        public static void UpdateFeatureVTS(StringHash32 featureId, bool newLog, int hourIndex) {
+            Find.State(out Notebook notebook);
+            TimelineSlotUtility.UpdateFeatureToggle(featureId, notebook.CurrFeatureDataAllocations[hourIndex], newLog);
+        }
+        
+        public static void TryRevealFeatureVTS(int hourIndex) {
+            Find.State(out Notebook notebook);
+            var slot = notebook.VerticalTimeline.Slots[hourIndex];
+            TimelineSlotUtility.SetDisplayVisibleCommon(slot, notebook.CurrFeatureDataAllocations[hourIndex], true);
+        }
+        
+        public static void UpdateMeterVTS(StringHash32 meterId, int newLog, int hourIndex) {
+            Find.State(out Notebook notebook);
+            TimelineSlotUtility.UpdateMeter(meterId, notebook.CurrMeterDataAllocations[hourIndex], newLog);
+        }
+        
+        public static void TryRevealMeterVTS(int hourIndex) {
+            Find.State(out Notebook notebook);
+            var slot = notebook.VerticalTimeline.Slots[hourIndex];
+            TimelineSlotUtility.SetDisplayVisibleCommon(slot, notebook.CurrMeterDataAllocations[hourIndex], true);
+        }
+        #endregion
     }
 }

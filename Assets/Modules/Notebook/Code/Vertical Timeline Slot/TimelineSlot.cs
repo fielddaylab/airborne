@@ -1,6 +1,8 @@
 using Airborne.Building;
 using Airborne.Features;
 using Airborne.Schedule;
+using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,11 +38,11 @@ namespace Airborne
 
             if (isVisible) 
             {
-                VTSDataDisplayUtility.HideDisplay(displayBase);
+                VTSDataDisplayUtility.ShowDisplay(displayBase);
             }
             else 
             { 
-                VTSDataDisplayUtility.ShowDisplay(displayBase); 
+                VTSDataDisplayUtility.HideDisplay(displayBase); 
             }
         }
 
@@ -108,6 +110,21 @@ namespace Airborne
             // TODO: set room icon (wait for RoomInstance to be fully defined)
             RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
             slot.RightIcon.sprite = null;
+        }
+
+        public static void UpdateFeatureToggle(StringHash32 featureId, VTSDataDisplayBase displayBase, bool newLog) {
+            VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
+            Assert.NotNull(featureDisplay, "Invalid VTSDataDisplay");
+            featureDisplay.Toggle.SetToggleState(newLog);
+            
+            var asset = Find.NamedAsset<FeatureDefinition>(featureId);
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+        }
+
+        public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {
+            VTSMeterDataDisplay meterDisplay = displayBase as VTSMeterDataDisplay;
+            Assert.NotNull(meterDisplay, "Invalid VTSDataDisplay");
+            MeterUtility.SetMeterValue(meterDisplay.Meter, newLog);
         }
     }
 }
