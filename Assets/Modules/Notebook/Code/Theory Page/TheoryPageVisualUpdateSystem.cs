@@ -58,6 +58,12 @@ namespace Airborne
                         DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
                     }
                 }
+
+                // TODO: fill slots according to question data
+
+                // TODO: hide/reveal game objects
+                int numSlots = 0;
+                TheoryPageUtility.RebuildEvidenceLayout(theoryPage, numSlots);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Question) != 0)
             {
@@ -76,6 +82,10 @@ namespace Airborne
                         theoryPage.QuestionSelectionBtns[theoryState.SelectedQuestionIndex].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
                     }
                 }
+
+                // TODO: hide/reveal game objects
+                int numQuestions = 0;
+                TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
             }
 
             // clear update flags
