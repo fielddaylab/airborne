@@ -1,3 +1,4 @@
+using Airborne.Theory;
 using FieldDay;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
@@ -58,7 +59,19 @@ namespace Airborne
             theoryPage.DiscardGroup.blocksRaycasts = false;
             theoryPage.DiscardGroup.interactable = false;
 
-            // TODO: actually discard theory data and refresh visuals
+            // actually discard theory data and refresh visuals
+            var theoryState = Find.State<TheoryState>();
+            theoryState.SelectedPollutantIndex = -1;
+            theoryState.SelectedSourceIndex = -1;
+            theoryState.ConfirmedTheoryQuestionsMask = 0;
+            for (int i = 0; i < theoryState.TheoryQuestions.Length; i++)
+            {
+                for (int j = 0; j < TheoryConsts.MaxEvidenceSlots; j++)
+                {
+                    theoryState.TheoryQuestions[i][j] = TheoryEvidence.Create(Building.BuildingObjectType.None, -1, -1);
+                }
+            }
+            theoryState.SelectedQuestionIndex = 0;
 
             theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Pollutant | TheoryVisualUpdateFlags.Source | TheoryVisualUpdateFlags.Evidence;
         }
