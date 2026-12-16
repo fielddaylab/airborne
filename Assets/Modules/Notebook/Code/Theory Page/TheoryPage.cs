@@ -1,4 +1,5 @@
 using Airborne.Theory;
+using BeauUtil;
 using FieldDay;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
@@ -16,6 +17,7 @@ namespace Airborne
         Pollutant = 1,
         Source = 1 << 1,
         Evidence = 1 << 2,
+        Question = 1 << 3,
     }
 
     public class TheoryPage : SharedStateComponent, IRegistrationCallbacks
@@ -29,8 +31,28 @@ namespace Airborne
         public GuiButton ConfirmDiscardBtn;
         public GuiButton CancelDiscardBtn;
 
+        public SimpleLayoutGroup QuestionLayout;
+        public GuiButton[] QuestionSelectionBtns;
+
+        public SimpleLayoutGroup EvidenceLayout;
+        public DragReceiver[] EvidenceSlots;
+        public GameObject[] PlusSigns;
+
+        public GuiButton CheckEvidenceBtn;
+
         public void OnDeregister()
         {
+            DiscardBtn.OnClick.RemoveAllListeners();
+            ConfirmDiscardBtn.OnClick.RemoveAllListeners();
+            CancelDiscardBtn.OnClick.RemoveAllListeners();
+
+            for (int i = 0; i < QuestionSelectionBtns.Length; i++)
+            {
+                int iLocal = i;
+                QuestionSelectionBtns[i].OnClick.RemoveAllListeners();
+            }
+
+            CheckEvidenceBtn.OnClick.RemoveAllListeners();
         }
 
         public void OnRegister()
@@ -38,6 +60,14 @@ namespace Airborne
             DiscardBtn.OnClick.AddListener(TheoryPageUtility.HandleDiscardBtnClicked);
             ConfirmDiscardBtn.OnClick.AddListener(TheoryPageUtility.HandleConfirmDiscardBtnClicked);
             CancelDiscardBtn.OnClick.AddListener(TheoryPageUtility.HandleCancelDiscardBtnClicked);
+
+            for (int i = 0; i < QuestionSelectionBtns.Length; i++)
+            {
+                int iLocal = i;
+                QuestionSelectionBtns[i].OnClick.AddListener(() => { TheoryPageUtility.HandleQuestionSelectionBtnClicked(iLocal); });
+            }
+
+            CheckEvidenceBtn.OnClick.AddListener(TheoryPageUtility.HandleCheckEvidenceClicked);
         }
     }
 
@@ -73,7 +103,7 @@ namespace Airborne
             }
             theoryState.SelectedQuestionIndex = 0;
 
-            theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Pollutant | TheoryVisualUpdateFlags.Source | TheoryVisualUpdateFlags.Evidence;
+            theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Pollutant | TheoryVisualUpdateFlags.Source | TheoryVisualUpdateFlags.Evidence | TheoryVisualUpdateFlags.Question;
         }
 
         public static void HandleCancelDiscardBtnClicked()
@@ -83,6 +113,69 @@ namespace Airborne
             theoryPage.DiscardGroup.alpha = 0;
             theoryPage.DiscardGroup.blocksRaycasts = false;
             theoryPage.DiscardGroup.interactable = false;
+        }
+
+        public static void HandleQuestionSelectionBtnClicked(int index)
+        {
+            TheoryState theoryState = Find.State<TheoryState>();
+            theoryState.SelectedQuestionIndex = index;
+
+            TheoryPage theoryPage = Find.State<TheoryPage>();
+            theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Question | TheoryVisualUpdateFlags.Evidence;
+        }
+
+        public static void HandleCheckEvidenceClicked()
+        {
+            var notebookVisualsConfig = Find.GlobalAsset<NotebookUiConfig>();
+            TheoryPage theoryPage = Find.State<TheoryPage>();
+            TheoryState theoryState = Find.State<TheoryState>();
+
+            // TODO: check evidence
+            bool correct = true;
+
+            theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Question | TheoryVisualUpdateFlags.Evidence;
+
+            theoryState.ConfirmedTheoryQuestionsMask = (byte)Bits.Set((uint)theoryState.ConfirmedTheoryQuestionsMask, theoryState.SelectedQuestionIndex, correct);
+        }
+
+        public static void ResetQuestionsAndEvidenceToDefault(TheoryPage theoryPage, NotebookUiConfig notebookVisualsConfig)
+        {
+            for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
+            {
+                theoryPage.QuestionSelectionBtns[i].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
+            }
+
+            for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
+            {
+                DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
+            }
+        }
+
+        public static void RebuildQuestionLayout(TheoryPage theoryPage, int activeQuestions)
+        {
+            for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
+            {
+                theoryPage.QuestionSelectionBtns[i].gameObject.SetActive(i < activeQuestions);
+            }
+
+            // rebuild layout with active objects
+            theoryPage.QuestionLayout.RebuildLayout();
+        }
+
+        public static void RebuildEvidenceLayout(TheoryPage theoryPage, int activeEvidenceSlots)
+        {
+            for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
+            {
+                theoryPage.EvidenceSlots[i].gameObject.SetActive(i < activeEvidenceSlots);
+            }
+
+            for (int i = 0; i < theoryPage.PlusSigns.Length; i++)
+            {
+                theoryPage.PlusSigns[i].SetActive(i < activeEvidenceSlots + 1);
+            }
+
+            // rebuild layout with active objects
+            theoryPage.EvidenceLayout.RebuildLayout();
         }
     }
 }

@@ -27,6 +27,7 @@ namespace Airborne
         {
             Find.State(out TheoryState theoryState);
             Find.State(out TheoryPage theoryPage);
+            var notebookVisualsConfig = Find.GlobalAsset<NotebookUiConfig>();
 
             if (theoryPage.UpdateFlags == 0) { return; }
 
@@ -44,7 +45,37 @@ namespace Airborne
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
             {
                 // refresh evidence
+                bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> theoryState.SelectedQuestionIndex) & 1) == 1;
 
+                for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
+                {
+                    if (confirmed)
+                    {
+                        DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotSubmittedColor);
+                    }
+                    else
+                    {
+                        DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
+                    }
+                }
+            }
+            if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Question) != 0)
+            {
+                // refresh questions
+                for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
+                {
+                    // check confirmed mask flags
+                    bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> i) & 1) == 1;
+
+                    if (confirmed)
+                    {
+                        theoryPage.QuestionSelectionBtns[theoryState.SelectedQuestionIndex].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionSubmittedColor;
+                    }
+                    else
+                    {
+                        theoryPage.QuestionSelectionBtns[theoryState.SelectedQuestionIndex].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
+                    }
+                }
             }
 
             // clear update flags

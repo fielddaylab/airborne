@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ToggleOn: {fileID: 21300000, guid: acdfdbaf6bcd70f41916f93463bc323c, type: 3}
   ToggleOff: {fileID: 21300000, guid: b67504155e1c014479da41c1f31f74e9, type: 3}
+  TheoryQuestionDefaultColor: {r: 1, g: 1, b: 1, a: 1}
+  TheoryQuestionSubmittedColor: {r: 0.16078432, g: 0.5764706, b: 0.69411767, a: 1}
+  TheoryEvidenceSlotDefaultColor: {r: 1, g: 1, b: 1, a: 1}
+  TheoryEvidenceSlotSubmittedColor: {r: 0.16078432, g: 0.5764706, b: 0.69411767, a: 1}

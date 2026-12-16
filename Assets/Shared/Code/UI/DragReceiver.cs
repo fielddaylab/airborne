@@ -3,6 +3,7 @@ using Airborne.Theory;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Airborne
 {
@@ -13,6 +14,8 @@ namespace Airborne
         public int SlotIndex;
 
         [HideInInspector] public bool IsLocked;
+
+        public Image SlotBG;
 
         public InteractableIcon Display;
     }
@@ -42,6 +45,11 @@ namespace Airborne
         public static void SetAcceptedDataType(DragReceiver receiver, BuildingObjectType dataType)
         {
             receiver.AcceptedDataType = dataType;
+        }
+
+        public static void SetReceiverBGColor(DragReceiver receiver, Color color)
+        {
+            receiver.SlotBG.color = color;
         }
     }
 }

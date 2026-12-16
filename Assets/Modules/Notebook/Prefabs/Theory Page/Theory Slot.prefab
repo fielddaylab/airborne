@@ -91,7 +91,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Rect: {fileID: 7938105230700264063}
   AcceptedDataType: 0
+  SlotIndex: 0
   IsLocked: 0
+  SlotBG: {fileID: 6620628197037041112}
   Display: {fileID: 8112951368977998214}
 --- !u!1001 &6593167922926102726
 PrefabInstance:

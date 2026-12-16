@@ -10,5 +10,10 @@ namespace Airborne
     {
         public Sprite ToggleOn;
         public Sprite ToggleOff;
+
+        public Color TheoryQuestionDefaultColor;
+        public Color TheoryQuestionSubmittedColor;
+        public Color TheoryEvidenceSlotDefaultColor;
+        public Color TheoryEvidenceSlotSubmittedColor;
     }
 }
