@@ -32,12 +32,12 @@ namespace Airborne.Player {
                     .ReadShared<TimeState>()
                 );
 
-            if (Game.IsDevBuild) {
-                ecs.Register(&DisplayInteractionDebugInfo,
-                    new SysUpdate(GameLoopPhase.DebugUpdate, 100),
-                    new SysPermissions()
-                        .Read<PlayerInteractor>());
-            }
+            //if (Game.IsDevBuild) {
+            //    ecs.Register(&DisplayInteractionDebugInfo,
+            //        new SysUpdate(GameLoopPhase.DebugUpdate, 100),
+            //        new SysPermissions()
+            //            .Read<PlayerInteractor>());
+            //}
         }
 
         static private unsafe void UpdateClosestInteractable(float dt) {

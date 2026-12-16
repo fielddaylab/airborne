@@ -15,6 +15,8 @@ namespace Airborne.Building {
         [HideInInspector] public int Index;
 
         public ActionPostType Type;
+        public ActionPostFlags Flags;
+        public CharacterFacingDirection Facing;
 
 #if UNITY_EDITOR
 
@@ -60,6 +62,6 @@ namespace Airborne.Building {
 
     [Flags]
     public enum ActionPostFlags : uint {
-        
+        PrioritizeForMeters = 0x01
     }
 }

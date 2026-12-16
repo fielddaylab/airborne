@@ -15,6 +15,7 @@ MonoBehaviour:
   m_IncludeMode: 0
   m_FilterSearch: 
   m_GlobalAssets:
+  - {fileID: 11400000, guid: f139c6991f6cb654e81b3b10fdf5fc32, type: 2}
   - {fileID: 11400000, guid: 249b7d6525c4ff24ea39361e41a6b398, type: 2}
   m_NamedAssets: []
   m_LiteAssets: []
