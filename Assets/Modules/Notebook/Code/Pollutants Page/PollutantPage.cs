@@ -7,6 +7,7 @@ using System;
 using FieldDay;
 using Airborne.Scenario;
 using FieldDay.SharedState;
+using UnityEngine.Events;
 
 namespace Airborne
 {
@@ -21,12 +22,24 @@ namespace Airborne
         [NonSerialized] public PollutantDefinition[] PollutantDefinitions;
         [NonSerialized] public int ActiveTabCount;
         [NonSerialized] public int CurrentTabIndex;
+        private Action[] m_TabClickHandlers;
 
         public void OnRegister()
         {
             // Ensure maximum number of items
             Assert.True(Tabs.Length == 4);
             Assert.True(SymptomIcons.Length == 7);
+
+            m_TabClickHandlers = new Action[Tabs.Length];
+
+            for (int i = 0; i < Tabs.Length; i++)
+            {
+                int tabIndex = i;
+                Action handler = () => PollutantPageUtility.SelectTab(this, tabIndex);
+
+                m_TabClickHandlers[i] = handler;
+                Tabs[i].ClickGroup.OnClick.AddListener(handler);
+            }
 
             foreach (var slot in SymptomIcons)
             {
@@ -36,7 +49,13 @@ namespace Airborne
 
         public void OnDeregister()
         {
-            
+            if (m_TabClickHandlers == null) return;
+
+            for (int i = 0; i < m_TabClickHandlers.Length; i++) {
+                Tabs[i].ClickGroup.OnClick.RemoveListener(m_TabClickHandlers[i]);
+            }
+
+            m_TabClickHandlers = null;
         }
     }
 
@@ -58,7 +77,15 @@ namespace Airborne
                 }
             }
 
+            LayoutTabs(page);
+
             Show(page, page.PollutantDefinitions[0]);
+        }
+
+        public static void SelectTab(PollutantPage page, int index)
+        {
+            page.CurrentTabIndex = index;
+            Show(page, page.PollutantDefinitions[index]);
         }
         
         public static void LayoutTabs(PollutantPage page)
@@ -83,6 +110,11 @@ namespace Airborne
 
         public static void Show(PollutantPage page, PollutantDefinition definition)
         {
+            foreach (var slot in page.SymptomIcons)
+            {
+                slot.gameObject.SetActive(false);
+            }
+            
             page.NameText.SetText(definition.DisplayName);
             page.SensorySignsText.SetText(definition.SensorySigns);
             // TODO: PopulateSources(page, definition.Sources);
