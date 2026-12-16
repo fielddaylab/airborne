@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b976973923003114594505460ac49aad, type: 3}
+  m_Name: InteractionIcons
+  m_EditorClassIdentifier: 
+  m_Entries:
+  - Verb: 1
+    DefaultIcon: {fileID: 21300000, guid: cfc5307c1df7de240bb85cd4c84f0e8b, type: 3}
+  - Verb: 2
+    DefaultIcon: {fileID: 21300000, guid: cfc5307c1df7de240bb85cd4c84f0e8b, type: 3}
+  - Verb: 3
+    DefaultIcon: {fileID: 21300000, guid: cfc5307c1df7de240bb85cd4c84f0e8b, type: 3}
+  - Verb: 4
+    DefaultIcon: {fileID: 21300000, guid: 119f2018398285d4abe76badfcc78227, type: 3}
+  - Verb: 5
+    DefaultIcon: {fileID: 21300000, guid: 82439cba635d3644583919957b1edb90, type: 3}
+  - Verb: 6
+    DefaultIcon: {fileID: 21300000, guid: ebd7a24a3d65e644e85830608dda6fdc, type: 3}
+  - Verb: 7
+    DefaultIcon: {fileID: 21300000, guid: 8fa48888b70c0d641886d450feb52b52, type: 3}
+  - Verb: 8
+    DefaultIcon: {fileID: 21300000, guid: be7202379f40bee4ab000710be15f9e3, type: 3}
+  - Verb: 9
+    DefaultIcon: {fileID: 21300000, guid: cfc5307c1df7de240bb85cd4c84f0e8b, type: 3}

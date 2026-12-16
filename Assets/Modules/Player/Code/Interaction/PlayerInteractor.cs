@@ -9,6 +9,12 @@ using UnityEngine;
 
 namespace Airborne.Player {
     public sealed class PlayerInteractor : ScriptActorComponent {
+        [Flags]
+        public enum QueuedInteractionFlags {
+            Primary = 0x01,
+            Secondary = 0x02,
+        }
+
         [Header("Interactions")]
         public Collider2D InteractionVolume;
         public LayerMask InteractionMask;
@@ -16,6 +22,7 @@ namespace Airborne.Player {
         [NonSerialized] public Interactable ClosestInteractable;
         [NonSerialized] public PotentialInteraction PrimaryAction;
         [NonSerialized] public PotentialInteraction SecondaryAction;
+        [NonSerialized] public QueuedInteractionFlags QueuedActions;
     }
 
     public struct PotentialInteraction {

@@ -58,6 +58,10 @@ namespace Airborne.Scenario {
                 ref SimulatedFeature feature = ref simulator.FeatureAdjustmentMap[i];
                 feature.RoomIndex = (byte) manifest.Features[i].ParentRoom.Index;
                 feature.Adjustments = ComputePollutantContributions(scenario, manifest.Features[i]);
+
+                if ((manifest.Features[i].Flags & FeatureFlags.AccelerateDiffusion) != 0) {
+                    simulator.FeatureDiffusionAccelerationMap.Set(i);
+                }
             }
         }
 
@@ -124,6 +128,13 @@ namespace Airborne.Scenario {
 
                     BuildingUtility.ChangeResidentRoomRegistration(state, i, prevRoom, block.RoomIndex);
                 }
+            }
+
+            if (applyMode == ActorScheduleApplyMode.ForceUpdateVisuals) {
+                state.QueuedResidentVisualUpdates.Overwrite((1u << actorSchedule.LiveResidentTimelines.Length) - 1);
+                state.QueuedResidentAmbientUpdates.Overwrite((1u << actorSchedule.LiveResidentTimelines.Length) - 1);
+                state.QueuedPassageVisualUpdates.Overwrite((1u << actorSchedule.LivePassageTimelines.Length) - 1);
+                state.QueuedFeatureVisualUpdates.Overwrite((1u << actorSchedule.LiveFeatureTimelines.Length) - 1);
             }
 
             Log.Msg("[ScenarioUtility] Applied actor states for hour {0}", hourIndex);
@@ -288,7 +299,7 @@ namespace Airborne.Scenario {
                 Log.Msg("[ScenarioUtility] Simulation cache generated!");
 
                 ScenarioUtility.WriteInitialDataForLoop(scheduler, sim, inv, timeState, building);
-                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.UpdateVisuals);
+                ScenarioUtility.ApplyActorSchedulesToState(0, scheduler, building, ActorScheduleApplyMode.ForceUpdateVisuals);
                 ResidentDialogueUtility.UnpackFromCache(dialogueCache, building, 0);
             }
         }
@@ -384,7 +395,8 @@ namespace Airborne.Scenario {
 
     public enum ActorScheduleApplyMode : byte {
         DataOnly,
-        UpdateVisuals
+        UpdateVisuals,
+        ForceUpdateVisuals
     }
 
     public enum ScheduleStartupType {

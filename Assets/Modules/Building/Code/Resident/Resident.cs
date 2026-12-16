@@ -1,16 +1,57 @@
 using Airborne.Map;
+using Airborne.Player;
+using Airborne.Schedule;
 using BeauUtil;
+using BeauUtil.Debugger;
+using FieldDay;
 using FieldDay.Components;
+using FieldDay.Scenes;
 using FieldDay.Scripting;
 using ScriptableBake;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Airborne.Building {
     [RequireComponent(typeof(MapElementDescriptor))]
-    public sealed class Resident : ScriptActorComponent, IBaked {
+    public sealed class Resident : ScriptActorComponent, IBaked, IScenePreload {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
         [HideInInspector] public MapElementDescriptor MapElement;
+
+        IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
+            if (TryGetComponent(out Interactable interactable)) {
+                interactable.ContextComponent = this;
+                interactable.ActionQuery = QueryInteractions;
+                interactable.PostInteract = PostInteract;
+            }
+            return null;
+        }
+
+        #region Interactable
+
+        static private void QueryInteractions(Interactable interactable, TimeLoopType loopType) {
+            Resident resident = (Resident)interactable.ContextComponent;
+            if (loopType == TimeLoopType.Investigation) {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Observe);
+                InteractionQuery.SetSecondaryAction(InteractVerb.None);
+            } else {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Talk);
+            }
+        }
+
+        static private void PostInteract(Interactable interactable, InteractVerb verb, StringHash32 context) {
+            Resident resident = (Resident)interactable.ContextComponent;
+
+            switch (verb) {
+                case InteractVerb.Observe: {
+                    Assert.True(ScheduleScript.IsInvestigationPhase(), "Cannot observe during investigation phase");
+                    
+                    break;
+                }
+            }
+        }
+
+        #endregion // Interactable
 
 #if UNITY_EDITOR
 

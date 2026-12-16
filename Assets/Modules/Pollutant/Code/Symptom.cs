@@ -129,6 +129,17 @@ namespace Airborne.Pollutants {
             return new Variant(symptom.m_PackedValue);
         }
 
+        static public bool IsConscious(SymptomType symptomType) {
+            switch(symptomType) {
+                case SymptomType.Death:
+                case SymptomType.Fainting:
+                    return false;
+
+                default:
+                    return true;
+            }
+        }
+
         #endregion // Utilities
 
         #region Overrides

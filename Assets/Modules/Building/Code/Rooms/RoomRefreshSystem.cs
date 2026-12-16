@@ -16,7 +16,7 @@ namespace Airborne.Building {
 
         static private void UpdateAmbientCanvas(float dt) {
             Find.State(out RoomFocusState roomState, out BuildingState buildingState, out BuildingManifest manifest);
-            var ambientCanvas = Find.Panel<ResidentAmbientCanvas>();
+            var ambientCanvas = Find.GuiModule<ResidentAmbientCanvas>();
 
             if (FlagSet.Consume(ref roomState.DirtyFlags, RoomDirtyFlags.ResidentAmbient)) {
                 ResidentDialogueUtility.ClearAllCanvasBlocks(ambientCanvas);

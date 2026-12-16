@@ -34,6 +34,8 @@ namespace Airborne.Player {
     }
 
     static public partial class InteractionUtility {
+        public const int MaxVerbs = 10;
+
 
         #region Parsing
 

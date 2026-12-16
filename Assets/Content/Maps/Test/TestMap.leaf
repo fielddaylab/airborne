@@ -15,6 +15,14 @@
 
 $call DefineHourRange(10, 18) // 10am-6pm
 
+// Features
+$call ScheduleFeatureChange(11, "Spraycan", true)
+$call ScheduleFeatureChange(14, "Spraycan", false)
+$call ScheduleFeatureChange(12, "Stove", true)
+$call ScheduleFeatureChange(15, "Stove", false)
+$call ScheduleFeatureChange(13, "Furnace", true)
+
+// Grandma
 $call ScheduleResidentLocation(10, "Grandma", "Kitchen", "GrandmaPost")
 $call CopyResidentScheduleRange(10, 17, "Grandma")
 $call ScheduleResidentScript(11, "Grandma", LevelAlpha.Ambient.Grandma.Hour11)
@@ -24,12 +32,21 @@ $call ScheduleResidentSymptom(14, "Grandma", AirwayIrritation)
 $call ScheduleResidentSymptom(16, "Grandma", Dizziness)
 $call ScheduleResidentSymptom(17, "Grandma", Fainting)
 
+// Older sister
 $call ScheduleResidentLocation(10, "OlderSister", "Bedroom", "OlderSisterPost")
-$call CopyResidentScheduleRange(10, 17, "OlderSister")
+$call CopyResidentScheduleRange(10, 15, "OlderSister")
+$call ScheduleResidentSymptom(14, "OlderSister", Headache)
 
-$call ScheduleFeatureChange(13, "Furnace", true)
+$call ScheduleResidentLocation(15, "OlderSister", "LivingRoom", "OlderSisterPost")
+$call ScheduleResidentScript(15, "OlderSister", LevelAlpha.Ambient.OlderSister.Hour15)
 
-// region Grandma
+$call ScheduleResidentLocation(16, "OlderSister", "Kitchen", "OlderSisterPost")
+$call CopyResidentSchedule(16, 17, "OlderSister")
+$call ScheduleResidentScript(16, "OlderSister", LevelAlpha.Ambient.OlderSister.Hour16)
+
+// Passages
+$call SchedulePassageChange(15, "Passage.LToBed", true)
+$call SchedulePassageChange(16, "Passage.LToBed", true)
 
 // Dialogues
 :: Ambient.Grandma.Hour11
@@ -42,9 +59,16 @@ It's chilly in here. I'm turning on the heat!
 
 :: Ambient.Grandma.Hour13
 #AmbientNode()
-$if GetPollutantLevel("Kitchen", "NitrogenOxide") > 1
+$if GetPollutantLevel("Kitchen", "NitrogenOxide") >= 1
     Is this pan all smoky??
     $call IndicatePollutant(NitrogenOxide) // NOx
 $endif
 
-// endregion Grandma
+:: Ambient.OlderSister.Hour15
+#AmbientNode()
+Whew, no more paint smell in here.
+$call IndicatePollutant(VOCs)
+
+:: Ambient.OlderSister.Hour16
+#AmbientNode()
+Hey, you okay Grandma?

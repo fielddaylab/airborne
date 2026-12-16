@@ -110,13 +110,15 @@ namespace Airborne.Player {
 
             if (PlayerUtility.CanPlayerInteract(player, time)) {
                 if (playerInteractor.ClosestInteractable != null) {
-                    if (playerInteractor.PrimaryAction.Verb != InteractVerb.None && input.ActionKeys.ConsumePress(ActionKeys.Interact)) {
+                    if (playerInteractor.PrimaryAction.Verb != InteractVerb.None && (input.ActionKeys.ConsumePress(ActionKeys.Interact) || FlagSet.Consume(ref playerInteractor.QueuedActions, PlayerInteractor.QueuedInteractionFlags.Primary))) {
                         InteractionUtility.RequestInteractionFromPotential(playerInteractor.ClosestInteractable, playerInteractor.PrimaryAction);
-                    } else if (playerInteractor.SecondaryAction.Verb != InteractVerb.None && input.ActionKeys.ConsumePress(ActionKeys.SecondaryInteract)) {
+                    } else if (playerInteractor.SecondaryAction.Verb != InteractVerb.None && (input.ActionKeys.ConsumePress(ActionKeys.SecondaryInteract) || FlagSet.Consume(ref playerInteractor.QueuedActions, PlayerInteractor.QueuedInteractionFlags.Secondary))) {
                         InteractionUtility.RequestInteractionFromPotential(playerInteractor.ClosestInteractable, playerInteractor.SecondaryAction);
                     }
                 }
             }
+
+            playerInteractor.QueuedActions = default;
         }
 
         static private unsafe void DisplayInteractionDebugInfo(float dt) {
