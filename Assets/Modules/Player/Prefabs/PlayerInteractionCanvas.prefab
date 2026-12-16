@@ -442,7 +442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5781032122312787688, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6497400902658598213, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
       propertyPath: m_Enabled
@@ -459,6 +459,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7207224796500472131}
   m_SourcePrefab: {fileID: 100100000, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+--- !u!114 &582398794413426672 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8069465627239898809, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
+  m_PrefabInstance: {fileID: 7487683693213587785}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022772969480167329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 886b476264187574db00f73724000bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &2925801601330725215 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5724938980926773270, guid: d5fc7914d77758c4e81e60dfe04f50ac, type: 3}
@@ -487,6 +498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Canvas: {fileID: 3129115062502110144}
+  Input: {fileID: 582398794413426672}
   FadeGroup: {fileID: 6814884009493973192}
   InteractablePin: {fileID: 4600711079248221490}
   PrimaryInteractionButton: {fileID: 2611071224833225910}

@@ -17,4 +17,11 @@ namespace Airborne.Building {
             this.CacheComponent(ref Transform);
         }
     }
+
+    public enum CharacterFacingDirection : byte {
+        Right,
+        Up,
+        Left,
+        Down
+    }
 }
