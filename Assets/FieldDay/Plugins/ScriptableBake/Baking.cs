@@ -80,7 +80,7 @@ namespace ScriptableBake {
             }
 
             BakeContext context = new BakeContext();
-            context.Scene = SceneManager.GetActiveScene();
+            context.Scene = scene;
             context.MainCamera = FindMainCamera();
             context.HasFog = RenderSettings.fog;
             if (context.HasFog) {

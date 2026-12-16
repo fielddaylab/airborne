@@ -65,7 +65,7 @@ namespace FieldDay.Mathematics {
         [Il2CppSetOption(Option.NullChecks, false)]
         static public int ComputeClosestIndex(RectExtents[] extents, float x, float y) {
             int count = extents.Length;
-            if (count < 0) {
+            if (count <= 0) {
                 return -1;
             }
 
