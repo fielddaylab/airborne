@@ -17,7 +17,7 @@ namespace Airborne.Observation {
 
         [Space] 
         public GameObject MeterUI;
-        public Meter Meter;
+        public UIMeterDisplay Meter;
         public MeterButton[] MeterButtons;  // 4
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
@@ -95,7 +95,7 @@ namespace Airborne.Observation {
             Assert.NotNull(meterView, "Invalid or no view attached to this Observable!");
             
             // todo: query current pollutant level of this meter (will need to know room and pollutant)
-            MeterUtility.SetMeterValue(mobState.Meter, 0);
+            UIMeterUtility.SetMeterValue(mobState.Meter, 0);
         }
     }
 }

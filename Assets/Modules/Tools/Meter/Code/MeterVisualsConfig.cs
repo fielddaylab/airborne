@@ -11,5 +11,7 @@ namespace Airborne
     {
         public Sprite MeterEmpty;
         public Sprite MeterFilled;
+
+        public Sprite UnknownMeterIcon;
     }
 }

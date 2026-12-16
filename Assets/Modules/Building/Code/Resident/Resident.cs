@@ -1,3 +1,4 @@
+using Airborne.Inventory;
 using Airborne.Map;
 using Airborne.Player;
 using Airborne.Schedule;
@@ -45,7 +46,10 @@ namespace Airborne.Building {
             switch (verb) {
                 case InteractVerb.Observe: {
                     Assert.True(ScheduleScript.IsInvestigationPhase(), "Cannot observe during investigation phase");
-                    
+                    Find.State(out Notebook notebook, out BuildingManifest buildingMan, out ActorScheduler scheduler, out TimeState state);
+                    Find.State(out BuildingState buildState, out InventoryState inventory, out ScrubbableTimeState scrubState);
+                    Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
+                    NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, PageCategoryId.Resident, resident.Id);
                     break;
                 }
             }

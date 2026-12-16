@@ -30,4 +30,51 @@ namespace Airborne
         public Color VOCColor;
         public Color NOXColor;
     }
+
+    public static class MapVisualsLookupUtility
+    {
+        public static Color GetColorFromPollutantIndex(MapVisualsLookup lookup, int pollutantIndex)
+        {
+            if (pollutantIndex == 0)
+            {
+                return lookup.COColor;
+            }
+            else if (pollutantIndex == 1)
+            {
+                return lookup.O3Color;
+            }
+            else if (pollutantIndex == 2)
+            {
+                return lookup.VOCColor;
+            }
+            else if (pollutantIndex == 3)
+            {
+                return lookup.NOXColor;
+            }
+
+            return Color.white;
+        }
+
+        public static string GetLabelFromPollutantIndex(MapVisualsLookup lookup, int pollutantIndex)
+        {
+            if (pollutantIndex == 0)
+            {
+                return "CO";
+            }
+            else if (pollutantIndex == 1)
+            {
+                return "O3";
+            }
+            else if (pollutantIndex == 2)
+            {
+                return "VO"; ;
+            }
+            else if (pollutantIndex == 3)
+            {
+                return "NOX";
+            }
+
+            return string.Empty;
+        }
+    }
 }

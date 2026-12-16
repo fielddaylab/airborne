@@ -1,15 +1,19 @@
 using Airborne.Building;
+using Airborne.Inventory;
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauPools;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.SharedState;
 using System.Collections.Generic;
-using System.Linq;
-using Airborne.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using FieldDay.UI.Widgets;
+using BeauRoutine;
+using System.Collections;
 
 namespace Airborne
 {
@@ -18,6 +22,9 @@ namespace Airborne
         public Image HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
+
+        public RectTransform Rect;
+        public GuiButton ToggleButton;
 
         public VerticalTimeline VerticalTimeline;
 
@@ -33,15 +40,46 @@ namespace Airborne
 
         public void OnDeregister()
         {
-
+            ToggleButton.OnClick.RemoveListener(HandleToggleClick);
         }
 
         public void OnRegister()
         {
-           NotebookUtility.InitPageLookup(this);
+            NotebookUtility.InitPageLookup(this);
+            Assert.NotNull(ToggleButton);
+            ToggleButton.OnClick.AddListener(HandleToggleClick);
         }
 
         #endregion // IRegistration
+
+        private void HandleToggleClick()
+        {
+            bool isShowing = ToggleButton.GetToggleState();
+            float x = isShowing ? 200f : -8f;
+            
+            var config = Find.GlobalAsset<NotebookUiConfig>();
+            ToggleButton.ImageGraphic.sprite = isShowing ? config.ToggleOn : config.ToggleOff;
+
+            StartCoroutine(SlideTo(new Vector2(x, 0f), 1f));
+        }
+
+        private IEnumerator SlideTo(Vector2 targetPos, float duration)
+        {
+            ToggleButton.Interactable = false;
+            Vector2 startPos = Rect.anchoredPosition;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                Rect.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
+                yield return null;
+            }
+
+            Rect.anchoredPosition = targetPos;
+            ToggleButton.Interactable = true;
+        }
     }
 
     public static class NotebookUtility
@@ -70,22 +108,24 @@ namespace Airborne
                                     ActorScheduler actorScheduler,
                                     TimeState timeState,
                                     BuildingState buildingState,
+                                    InventoryState inventory,
+                                    ScrubbableTimeState scrubTimeState,
+                                    MapVisualsLookup visualsLookup,
+                                    MapVisualsState visualsState,
                                     PageCategoryId pageCategoryId,
                                     StringHash32 specifierId)
         {
             if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
             if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
-            // todo: close current page
-            
             var pageConfig = notebook.PageLookup[pageCategoryId];
 
             // TODO: lookup Notebook header for asset
             // -- TEMP --
             NotebookHeader headerData = new NotebookHeader();
             headerData.Sprite = null;
-            headerData.PrimaryHeader = "CO Meter";
-            headerData.SecondaryHeader = "Kitchen";
+            headerData.PrimaryHeader = pageConfig.PrimaryHeader;
+            headerData.SecondaryHeader = pageConfig.SecondaryHeader;
             // -- /TEMP --
 
             // populate header
@@ -121,8 +161,6 @@ namespace Airborne
                     // create new allocations of the correct category
                     VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
-                
-                Find.State(out InventoryState inventory);
 
                 // populate the allocations with relevant data
                 for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
@@ -154,12 +192,18 @@ namespace Airborne
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
                         // TODO: get data from specifierId lookup
-                        // -- TEMP --
                         VTSMeterData meterData = new VTSMeterData();
+                        int currHourIndex = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
                         meterData.MeterId = specifierId;
-                        meterData.Measurement = 0;
-                        // todo: get logged meter data and load it here (and other values)
-                        // -- /TEMP --
+                        var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
+                        int pollutantIndex = meterContext.PollutantIndex;
+                        meterData.RoomIndex = meterContext.RoomIndex;
+                        RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
+                        var currRoomLevel = roomLevels[currHourIndex];
+                        meterData.Measurement = currRoomLevel[pollutantIndex];
+                        meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
+                        // meterData.IsHiddenOrNotDefined = false; // TODO
+
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
 

@@ -40,8 +40,9 @@ namespace Airborne.Observation {
             Find.State(out Notebook notebook, out BuildingManifest buildingMan);
             Find.State(out ActorScheduler scheduler, out InventoryState inventory);
             Find.State(out ManualObservationState mobState, out BuildingState buildState);
+            Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
             
-            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, view.PageCategory, view.DataId);
+            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, view.PageCategory, view.DataId);
             NotebookUtility.TryRevealFeatureVTS(scrubState.CurrentHourIndex);
             
             // update has seen now (if we haven't yet seen)
@@ -87,8 +88,9 @@ namespace Airborne.Observation {
             Find.State(out Notebook notebook, out BuildingManifest buildingMan);
             Find.State(out ActorScheduler scheduler, out InventoryState inventory);
             Find.State(out ManualObservationState mobState, out BuildingState buildState);
-            
-            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, view.PageCategory, view.DataId);
+            Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
+
+            NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, view.PageCategory, view.DataId);
             NotebookUtility.TryRevealMeterVTS(scrubState.CurrentHourIndex);
             
             // todo: update if this meter has been observed

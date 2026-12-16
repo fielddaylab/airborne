@@ -13,11 +13,15 @@ namespace Airborne
 
     public static partial class MeterUtility
     {
-        public static void SetMeterBlock(MeterBlock block, bool filled)
+        public static void SetMeterBlock(MeterBlock block, bool filled, Color color)
         {
             var visualsDB = Find.GlobalAsset<MeterVisualsConfig>();
 
             block.Img.sprite = filled ? visualsDB.MeterFilled : visualsDB.MeterEmpty;
+            if (filled)
+            {
+                block.Img.color = color;
+            }
         }
     }
 }

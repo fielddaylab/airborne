@@ -11,14 +11,14 @@ namespace Airborne.Observation
 {
     public class MeterObservationView : ObservationView
     {
-        public Meter Meter;
+        public UIMeterDisplay Meter;
         
         [NonSerialized] public StringHash32 Pollutant;
         
         public void SetPollutantLevelView(int level) {  // 0-4 inclusive
-            // todo: this will likely be more complicated with animation/sfx
-            
-            MeterUtility.SetMeterValue(Meter, level);
+                                                        // todo: this will likely be more complicated with animation/sfx
+
+            UIMeterUtility.SetMeterValue(Meter, level);
         }
     }
 }

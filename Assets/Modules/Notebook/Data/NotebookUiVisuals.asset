@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1976e44f7bae114478541f87a219c8f9, type: 3}
+  m_Name: NotebookUiVisuals
+  m_EditorClassIdentifier: 
+  ToggleOn: {fileID: 21300000, guid: acdfdbaf6bcd70f41916f93463bc323c, type: 3}
+  ToggleOff: {fileID: 21300000, guid: b67504155e1c014479da41c1f31f74e9, type: 3}
+  TheoryQuestionDefaultColor: {r: 1, g: 1, b: 1, a: 1}
+  TheoryQuestionSubmittedColor: {r: 0.16078432, g: 0.5764706, b: 0.69411767, a: 1}
+  TheoryEvidenceSlotDefaultColor: {r: 1, g: 1, b: 1, a: 1}
+  TheoryEvidenceSlotSubmittedColor: {r: 0.16078432, g: 0.5764706, b: 0.69411767, a: 1}

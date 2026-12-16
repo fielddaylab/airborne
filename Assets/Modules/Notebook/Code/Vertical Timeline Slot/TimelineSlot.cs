@@ -101,7 +101,7 @@ namespace Airborne
 
             for (int i = 0; i < meterDisplay.Meter.Blocks.Length; i++)
             {
-                MeterUtility.SetMeterBlock(meterDisplay.Meter.Blocks[i], i < data.Measurement);
+                MeterUtility.SetMeterBlock(meterDisplay.Meter.Blocks[i], i < data.Measurement, data.Color);
             }
 
             // hide by default, only show if player has recorded data / been at location at that time
@@ -124,7 +124,7 @@ namespace Airborne
         public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {
             VTSMeterDataDisplay meterDisplay = displayBase as VTSMeterDataDisplay;
             Assert.NotNull(meterDisplay, "Invalid VTSDataDisplay");
-            MeterUtility.SetMeterValue(meterDisplay.Meter, newLog);
+            UIMeterUtility.SetMeterValue(meterDisplay.Meter, newLog);
         }
     }
 }
