@@ -2740,6 +2740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PageCategoryId: 5
   Flags: 0
+  Visuals: {fileID: 0}
   PrimaryHeader: Theory
   SecondaryHeader: 
 --- !u!114 &8289080394536475632
@@ -2785,6 +2786,10 @@ PrefabInstance:
     - target: {fileID: 4207805625636023339, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Name
       value: Slot 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
+      propertyPath: SlotType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7938105230700264063, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Pivot.x
@@ -2898,6 +2903,10 @@ PrefabInstance:
     - target: {fileID: 4207805625636023339, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Name
       value: Source Slot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
+      propertyPath: SlotType
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: SlotIndex
@@ -3118,6 +3127,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pollutant Slot
       objectReference: {fileID: 0}
+    - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
+      propertyPath: SlotType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7938105230700264063, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3219,6 +3232,10 @@ PrefabInstance:
     - target: {fileID: 4207805625636023339, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Name
       value: Slot 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
+      propertyPath: SlotType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: SlotIndex
@@ -3336,6 +3353,10 @@ PrefabInstance:
     - target: {fileID: 4207805625636023339, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: m_Name
       value: Slot 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
+      propertyPath: SlotType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6817182082735571271, guid: 5e190bdabd041694fad6a3d2dee6db57, type: 3}
       propertyPath: SlotIndex

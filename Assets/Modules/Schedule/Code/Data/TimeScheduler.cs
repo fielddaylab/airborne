@@ -65,29 +65,54 @@ namespace Airborne.Schedule {
         /// </summary>
         static public int GetHour12(int hourClock, out bool isPM) {
             isPM = hourClock >= 12;
-            return 1 + ((hourClock - (1 + 12)) % 12);
+            return 1 + ((hourClock - 1 + 12) % 12);
         }
 
         /// <summary>
         /// Formats a 24-hour clock time into 12-hour time, and writes to a StringBuilder.
         /// </summary>
-        static public void FormatTime12(StringBuilder stringBuilder, int hourClock, int minutesClock) {
+        static public void FormatTime12(StringBuilder stringBuilder, int hourClock, int minutesClock, TimeFormatFlags formatFlags) {
             int wrappedHour = GetHour12(hourClock, out bool pm);
             stringBuilder.AppendNoAlloc(wrappedHour, 2)
                 .Append(':')
-                .AppendNoAlloc(minutesClock % 60, 2)
-                .Append(pm ? " PM" : " AM");
+                .AppendNoAlloc(minutesClock % 60, 2);
+            if ((formatFlags & TimeFormatFlags.NoSpace) == 0) {
+                stringBuilder.Append(' ');
+            }
+            if ((formatFlags & TimeFormatFlags.Lowercase) != 0) {
+                stringBuilder.Append(pm ? "pm" : "am");
+            } else {
+                stringBuilder.Append(pm ? "PM" : "AM");
+            }
+                
         }
 
         /// <summary>
         /// Formats a 24-hour clock time into 12-hour time, and writes to a StringBuilder.
         /// </summary>
-        static public void FormatTime12(StringBuilder stringBuilder, int hourClock) {
+        static public void FormatTime12(StringBuilder stringBuilder, int hourClock, TimeFormatFlags formatFlags) {
             int wrappedHour = GetHour12(hourClock, out bool pm);
-            stringBuilder.AppendNoAlloc(wrappedHour, 2)
-                .Append(pm ? " PM" : " AM");
+            stringBuilder.AppendNoAlloc(wrappedHour, 2);
+            if ((formatFlags & TimeFormatFlags.IncludeMinutes) != 0) {
+                stringBuilder.Append(":00");
+            }
+            if ((formatFlags & TimeFormatFlags.NoSpace) == 0) {
+                stringBuilder.Append(' ');
+            }
+            if ((formatFlags & TimeFormatFlags.Lowercase) != 0) {
+                stringBuilder.Append(pm ? "pm" : "am");
+            } else {
+                stringBuilder.Append(pm ? "PM" : "AM");
+            }
         }
 
         #endregion // Formatting
+    }
+
+    [Flags]
+    public enum TimeFormatFlags : byte {
+        Lowercase = 0x01,
+        NoSpace = 0x02,
+        IncludeMinutes = 0x04
     }
 }

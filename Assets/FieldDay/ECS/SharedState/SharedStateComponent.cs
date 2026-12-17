@@ -12,11 +12,11 @@ namespace FieldDay.SharedState {
     public abstract class SharedStateComponent : MonoBehaviour, ISharedState {
         public const int DefaultExecutionOrder = -20000;
 
-        protected virtual void OnEnable() {
+        protected virtual void Awake() {
             Game.SharedState.Register(this);
         }
 
-        protected virtual void OnDisable() {
+        protected virtual void OnDestroy() {
             if (!Game.IsShuttingDown) {
                 Game.SharedState.Deregister(this);
             }

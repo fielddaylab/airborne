@@ -1,4 +1,3 @@
-using Airborne.Features;
 using BeauUtil;
 using FieldDay;
 using FieldDay.UI.Widgets;
@@ -28,12 +27,12 @@ namespace Airborne
 
         #endregion // GuiButton.Style
 
-        public void InitVisuals(GuiButton button, ref Color onColor, ref Color offColor)
+        public void InitVisuals(GuiButton button, Color onColor, Color offColor)
         {
-            ReflectToggleState(button, ref onColor, ref offColor);
+            ReflectToggleState(button, onColor, offColor);
         }
 
-        public void ReflectToggleState(GuiButton button, ref Color onColor, ref Color offColor)
+        public void ReflectToggleState(GuiButton button, Color onColor, Color offColor)
         {
             if (button.GetToggleState())
             {

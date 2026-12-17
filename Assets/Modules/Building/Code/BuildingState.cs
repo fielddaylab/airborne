@@ -33,6 +33,10 @@ namespace Airborne.Building {
         [NonSerialized] public BitSet64 DisruptedFeatures;
         [NonSerialized] public BitSet32 DisruptedPassages;
 
+        // Lock trackers. Reset on loop start, modified by script.
+        [NonSerialized] public BitSet32 LockedFeatures;
+        [NonSerialized] public BitSet32 LockedPassages;
+
         // Visual update queue
         [NonSerialized] public bool PauseVisualUpdates = false;
         [NonSerialized] public BitSet32 QueuedResidentVisualUpdates;

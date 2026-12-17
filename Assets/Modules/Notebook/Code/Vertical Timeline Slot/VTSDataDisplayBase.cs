@@ -1,3 +1,4 @@
+using Airborne.Schedule;
 using BeauUtil;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,6 +12,14 @@ namespace Airborne
         public bool IsEnabled;
         public int RoomIndex;
         public bool IsHiddenOrNotDefined;
+    }
+
+    public struct VTSResidentData
+    {
+        public StringHash32 ResidentId;
+        public int RoomIndex;
+        public bool IsHiddenOrNotDefined;
+        public bool HasObservedDetails;
     }
 
     public struct VTSMeterData

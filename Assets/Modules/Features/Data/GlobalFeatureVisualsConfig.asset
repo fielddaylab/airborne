@@ -10,11 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4be90a9d33d3784caac2e5eb4b5636c, type: 3}
+<<<<<<<< HEAD:Assets/Modules/Features/Data/GlobalFeatureVisualsConfig.asset
   m_Name: GlobalFeatureVisualsConfig
+========
+  m_Name: NotebookConfigPack
+>>>>>>>> develop:Assets/Modules/Notebook/Data/NotebookConfigPack.asset
   m_EditorClassIdentifier: 
   m_IncludeMode: 0
   m_FilterSearch: 
   m_GlobalAssets:
+<<<<<<<< HEAD:Assets/Modules/Features/Data/GlobalFeatureVisualsConfig.asset
   - {fileID: 11400000, guid: 57b2aaeb1c2bf794c9b22b955083a67c, type: 2}
+========
+  - {fileID: 11400000, guid: f139c6991f6cb654e81b3b10fdf5fc32, type: 2}
+  - {fileID: 11400000, guid: d831edd812ab764459f14401d2469703, type: 2}
+  - {fileID: 11400000, guid: 249b7d6525c4ff24ea39361e41a6b398, type: 2}
+>>>>>>>> develop:Assets/Modules/Notebook/Data/NotebookConfigPack.asset
   m_NamedAssets: []
   m_LiteAssets: []

@@ -7,5 +7,6 @@ namespace Airborne.Map {
         public string DisplayLabel;
 
         public FeatureIconSet ActiveStateIcons;
+        public FeatureColorSet ActiveStateColors;
     }
 }

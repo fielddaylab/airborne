@@ -213,8 +213,8 @@ namespace Airborne
                     {
                         // get data from specifierId lookup
                         int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
-                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
-                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData);
+                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][i];
+                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData, residentIndex, i);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
                     {
@@ -223,31 +223,27 @@ namespace Airborne
                         var feature = buildingManifest.Features[featureIndex];
                         VTSFeatureData featureData = new VTSFeatureData();
                         featureData.FeatureId = specifierId;
-                        featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
+                        featureData.IsEnabled = (inventory.Features[featureIndex].RecordedActivationStates & (1 << i)) != 0;
                         featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
                         featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
                         TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
-                        // TODO: get data from specifierId lookup
+                        // get data from specifierId lookup
                         VTSMeterData meterData = new VTSMeterData();
-                        int currHourIndex = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
                         meterData.MeterId = specifierId;
                         var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
                         int pollutantIndex = meterContext.PollutantIndex;
                         meterData.RoomIndex = meterContext.RoomIndex;
                         RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
-                        var currRoomLevel = roomLevels[currHourIndex];
+                        var currRoomLevel = roomLevels[i];
                         meterData.Measurement = currRoomLevel[pollutantIndex];
                         meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
                         // meterData.IsHiddenOrNotDefined = false; // TODO
 
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
-
-                    // TODO: reset location icons based on inventory state
-
                 }
             }
 

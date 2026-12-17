@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Modules/Features/Data/FeatureVisualsConfig.asset.meta
+guid: c23f54a30b13d1d45b48db86953435fb
+========
+guid: b073acc0be81a9547bd1139bb42b616e
+>>>>>>>> develop:Assets/Modules/Building/Prefabs/Building Prefabs.asset.meta
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -34,8 +34,7 @@ namespace Airborne
         [FormerlySerializedAs("Entries"), SerializeField] private SymptomVisualMetadata[] m_Entries;
         [NonSerialized] private SymptomVisualMetadata[] m_SymptomMap = new SymptomVisualMetadata[Symptom.MaxTypes];
 
-        public SymptomVisualMetadata GetEntry(SymptomType symptom)
-        {
+        public SymptomVisualMetadata GetEntry(SymptomType symptom) {
             return m_SymptomMap[(int) symptom];
         }
 

@@ -92,6 +92,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DefaultIcon: {fileID: 0}
   DisplayLabel: Kitchen
+  ActiveStateIcons:
+    On: {fileID: 0}
+    Off: {fileID: 0}
 --- !u!1 &4187071136636285219
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +167,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1480876561
   m_SortingLayer: -3
-  m_SortingOrder: 0
+  m_SortingOrder: -10
   m_Sprite: {fileID: 21300000, guid: 57c3abcc272b84f439845aa9a2df7429, type: 3}
   m_Color: {r: 0.41037738, g: 1, b: 0.77651775, a: 1}
   m_FlipX: 0
