@@ -278,6 +278,8 @@ namespace Airborne
 
             bool onHomePage = GetDefaultPage(notebook, notebook.LastLoopType) == notebook.CurrCategoryId;
             notebook.ReturnButton.gameObject.SetActive(!onHomePage);
+
+            NotebookUtility.SetNotebookVisibility(notebook, true, false);
         }
 
         public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
