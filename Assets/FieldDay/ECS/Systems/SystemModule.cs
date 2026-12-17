@@ -40,7 +40,7 @@ namespace FieldDay.Systems {
     }
 
     /// <summary>
-    /// System registration table.
+    /// System registration table. Supports up to 127 systems.
     /// </summary>
     public struct SystemRegistrationTable {
         public const int Capacity = SystemsMgr.MaxSystems - 1;
@@ -55,6 +55,27 @@ namespace FieldDay.Systems {
 
         public unsafe void Reset() {
             while(m_Count-- > 0) {
+                Game.Systems.Deregister(new UniqueId16(m_Packed[m_Count]));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Smaller system registration table. Supports up to 31 systems.
+    /// </summary>
+    public struct SmallSystemRegistrationTable {
+        public const int Capacity = (SystemsMgr.MaxSystems / 4) - 1;
+
+        private short m_Count;
+        private unsafe fixed ushort m_Packed[Capacity];
+
+        public unsafe void Register(delegate*<float, void> systemFunction, in SysUpdate update, in SysPermissions permissions) {
+            Assert.True(m_Count < Capacity, "SmallSystemRegistrationTable has reached capacity " + Capacity);
+            m_Packed[m_Count++] = Game.Systems.Register(systemFunction, in update, in permissions).Id;
+        }
+
+        public unsafe void Reset() {
+            while (m_Count-- > 0) {
                 Game.Systems.Deregister(new UniqueId16(m_Packed[m_Count]));
             }
         }

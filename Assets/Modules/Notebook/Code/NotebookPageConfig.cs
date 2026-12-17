@@ -37,5 +37,8 @@ namespace Airborne
     {
         public PageCategoryId PageCategoryId;
         public NotebookPageFlags Flags;
+
+        public string PrimaryHeader;
+        public string SecondaryHeader;
     }
 }

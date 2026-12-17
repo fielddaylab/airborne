@@ -1,4 +1,5 @@
-﻿using Airborne.Building;
+﻿using System.Linq;
+using Airborne.Building;
 using Airborne.Observation;
 using FieldDay;
 using FieldDay.Debugging;
@@ -13,16 +14,33 @@ namespace Airborne {
         
         static private void Update(float dt) {
             if (DebugInput.IsPressed(KeyCode.F)) {
-                ToggleDebugObservation();
+                ToggleDebugFeatureObservation();
+            }
+            if (DebugInput.IsPressed(KeyCode.G)) {
+                ToggleDebugMeterObservation();
             }
         }
         
-        private static void ToggleDebugObservation() {
-            var observable = Find.FirstComponent<Observable>();
-            if (observable) {
-                observable.OnInteract();
+        private static void ToggleDebugFeatureObservation() {
+            var observables = Find.Components<Observable>();
+            var featureOb = observables.First(o => o.GetComponent<FeatureInstance>() != null);
+            if (featureOb) {
+                featureOb.OnInteract();
             }
-            // else none found !
+            else {
+                Debug.LogWarning("No observables found!");
+            }
+        }
+        
+        private static void ToggleDebugMeterObservation() {
+            var observables = Find.Components<Observable>();
+            var meterOb = observables.First(o => o.GetComponent<MeterInstance>() != null);
+            if (meterOb) {
+                meterOb.OnInteract();
+            }
+            else {
+                Debug.LogWarning("No observables found!");
+            }
         }
     }
 }

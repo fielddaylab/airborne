@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1331753118866028165}
   - component: {fileID: 2780482588093814827}
   m_Layer: 5
-  m_Name: Observation Canvas
+  m_Name: FeatureObservationCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

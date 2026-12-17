@@ -19,6 +19,7 @@ namespace Airborne
         public int Measurement; // -1 sentinel value for none recorded
         public int RoomIndex;
         public bool IsHiddenOrNotDefined;
+        public Color Color;
     }
 
     public class VTSDataDisplayBase : MonoBehaviour

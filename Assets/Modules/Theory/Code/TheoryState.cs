@@ -19,5 +19,7 @@ namespace Airborne.Theory {
 
         [NonSerialized] public TheoryQuestionData[] TheoryQuestions;
         [NonSerialized] public byte ConfirmedTheoryQuestionsMask;
+
+        public int SelectedQuestionIndex;
     }
 }

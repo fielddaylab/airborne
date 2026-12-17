@@ -21,6 +21,7 @@ namespace Airborne.Building {
 
         [NonSerialized] public byte TargetRoomIndex;
         [NonSerialized] public int PassageIndex;
+        [NonSerialized] public InteractionIconOverride MoveIconOverride;
 
         IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
             Find.State(out BuildingManifest manifest);
@@ -29,10 +30,14 @@ namespace Airborne.Building {
                 PassageIndex = LinkedPassage.Index;
             }
 
+            Vector2 movedDirectionVector = (TargetPosition.position - transform.position).normalized;
+            MoveIconOverride = InteractionUtility.GetIconOverrideForDirection(movedDirectionVector);
+
             TryGetComponent(out Interactable interactable);
 
             interactable.ContextComponent = this;
             interactable.ActionQuery = QueryInteractions;
+            interactable.IconQuery = QueryIcon;
             interactable.PostInteract = PostInteract;
             return null;
         }
@@ -47,6 +52,21 @@ namespace Airborne.Building {
                 Find.State(out BuildingState buildingState);
                 bool isActive = buildingState.EnabledPassages.IsSet(door.PassageIndex);
                 InteractionQuery.SetSecondaryAction(isActive ? InteractVerb.Close : InteractVerb.Open);
+            }
+        }
+
+        static private InteractionIconOverride QueryIcon(Interactable interactable, InteractVerb verb, StringHash32 context) {
+            Doorway door = (Doorway) interactable.ContextComponent;
+
+            switch (verb) {
+                case InteractVerb.Enter:
+                    return door.MoveIconOverride;
+                case InteractVerb.Open:
+                    return InteractionIconOverride.ClosedDoor;
+                case InteractVerb.Close:
+                    return InteractionIconOverride.OpenDoor;
+                default:
+                    return InteractionIconOverride.Inherit;
             }
         }
 

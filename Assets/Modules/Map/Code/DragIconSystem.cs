@@ -1,5 +1,7 @@
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Schedule;
+using Airborne.Theory;
 using BeauUtil;
 using FieldDay;
 using FieldDay.HID;
@@ -25,6 +27,11 @@ namespace Airborne
                     .ReadShared<ActorScheduler>()
                     .ReadShared<TimeState>()
                     .ReadShared<BuildingState>()
+                    .ReadShared<InventoryState>()
+                    .ReadShared<ScrubbableTimeState>()
+                    .ReadShared<MapVisualsLookup>()
+                    .ReadShared<MapVisualsState>()
+                    .ReadWriteShared<TheoryState>()
             );
         }
 
@@ -36,14 +43,21 @@ namespace Airborne
             Find.State(out ActorScheduler actorScheduler);
             Find.State(out TimeState timeState);
             Find.State(out BuildingState buildingState);
+            Find.State(out InventoryState inventory);
+            Find.State(out ScrubbableTimeState scrubTimeState);
+            Find.State(out MapVisualsLookup visualsLookup);
+            Find.State(out MapVisualsState visualsState);
+            Find.State(out TheoryState theoryState);
+
+            int currHour = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
-                ProcessTheoryMode(dragState);
+                ProcessTheoryMode(dragState, theoryState, buildingManifest, currHour);
             }
             else
             {
-                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState);
+                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState);
             }
         }
 
@@ -52,7 +66,11 @@ namespace Airborne
                                                BuildingManifest buildingManifest,
                                                ActorScheduler actorScheduler,
                                                TimeState timeState,
-                                               BuildingState buildingState)
+                                               BuildingState buildingState,
+                                               InventoryState inventory,
+                                               ScrubbableTimeState scrubTimeState,
+                                               MapVisualsLookup visualsLookup,
+                                               MapVisualsState visualsState)
         {
             // click opens relevant page with vertical timeline
             // on click button
@@ -91,12 +109,12 @@ namespace Airborne
                     PageCategoryId id = hitIcon.PageCategory;
                     StringHash32 specifier = hitIcon.DataId;
 
-                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, id, specifier);
+                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState, id, specifier);
                 }
             }
         }
 
-        static private void ProcessTheoryMode(DragIconState dragState)
+        static private void ProcessTheoryMode(DragIconState dragState, TheoryState theoryState, BuildingManifest manifest, int currHour)
         {
             // on click button
             if (Game.Input.IsMousePressed(MouseButton.Left))
@@ -138,11 +156,7 @@ namespace Airborne
 
                     // generate a pooled icon
                     DragUtility.GeneratePooledIcon(dragState, out var newIcon);
-                    newIcon.PrimaryImage = hitIcon.PrimaryImage;
-                    newIcon.SecondaryImage = hitIcon.SecondaryImage;
-                    newIcon.CanInitiateDrag = false;
-                    newIcon.PageCategory = hitIcon.PageCategory;
-                    newIcon.DataId = hitIcon.DataId;
+                    DragUtility.ReplicateIconData(hitIcon, newIcon);
 
                     // start a new drag
                     DragUtility.RegisterDrag(dragState, newIcon);
@@ -229,7 +243,7 @@ namespace Airborne
                 if (closestReceiver != null)
                 {
                     // request insert into slot
-                    DragUtility.RequestInsertIntoReceiver(closestReceiver, dragState.CurrentDrag);
+                    DragUtility.RequestInsertIntoReceiver(theoryState, manifest, closestReceiver, dragState.CurrentDrag, currHour);
                 }
 
                 // regardless of hit, release

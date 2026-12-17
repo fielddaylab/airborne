@@ -70,10 +70,18 @@ MonoBehaviour:
     Types:
     - TypeName: Airborne.Schedule.TimeState+Config
       Self: 0
-      MemberCount: 3
+      MemberCount: 7
       OverloadCount: 0
     Members:
     - MemberName: FastForwardTimeScale
+      Type: 4
+    - MemberName: FastForwardTimeScaleFastest
+      Type: 4
+    - MemberName: FastForwardHoldDuration
+      Type: 4
+    - MemberName: FastForwardStartHoldThreshold
+      Type: 4
+    - MemberName: ScrubMultiplier
       Type: 4
     - MemberName: InvestigationSecondsPerHour
       Type: 4

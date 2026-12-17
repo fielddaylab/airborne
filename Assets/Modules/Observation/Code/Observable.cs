@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Airborne.Building;
 using BeauUtil;
+using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scenes;
@@ -8,19 +9,38 @@ using FieldDay.Scenes;
 namespace Airborne.Observation {
     public class Observable : BatchedComponent, IScenePreload {
         public ObservationView View;
-        public int FeatureIndex;
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
-            if (featureInstance) FeatureIndex = featureInstance.Index;
+            if (featureInstance) {
+                var featureView = View as FeatureObservationView;
+                Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
+                
+                featureView.FeatureIndex = featureInstance.Index;
+                featureView.DataId = featureInstance.Id;
+                featureView.PageCategory = PageCategoryId.Feature;
+            }
+            else {
+                MeterInstance meter = GetComponent<MeterInstance>();
+                if (meter) {
+                    // todo: meter identification (index?)
+                    View.PageCategory = PageCategoryId.Meter;
+                    //featureView.DataId = featureInstance.Id;  ??
+                    //featureView.PageCategory = PageCategoryId.Feature;
+                }
+            }
             return null;
         }
         
         // todo: on interact, enable this view
         public void OnInteract() {
-            // todo: I don't think this should be in a state...
             Find.State(out ObservationState state);
-            ObservationUtility.SetAndEnableObservation(state, View, FeatureIndex);
+            if (View is FeatureObservationView featureView) {
+                ObservationUtility.OpenFeatureObservation(state, featureView);
+            }
+            else if (View is MeterObservationView meterView) {
+                ObservationUtility.OpenMeterObservation(state, meterView);
+            }
         }
     }
 }
