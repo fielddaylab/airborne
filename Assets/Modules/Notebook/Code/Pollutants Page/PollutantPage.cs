@@ -8,6 +8,7 @@ using FieldDay;
 using Airborne.Scenario;
 using FieldDay.SharedState;
 using UnityEngine.Events;
+using Airborne.Features;
 
 namespace Airborne
 {
@@ -42,6 +43,11 @@ namespace Airborne
             }
 
             foreach (var slot in SymptomIcons)
+            {
+                slot.gameObject.SetActive(false);
+            }
+
+            foreach (var slot in SourceIcons)
             {
                 slot.gameObject.SetActive(false);
             }
@@ -114,11 +120,34 @@ namespace Airborne
             {
                 slot.gameObject.SetActive(false);
             }
+
+            foreach (var slot in page.SourceIcons)
+            {
+                slot.gameObject.SetActive(false);
+            }
             
             page.NameText.SetText(definition.DisplayName);
             page.SensorySignsText.SetText(definition.SensorySigns);
-            // TODO: PopulateSources(page, definition.Sources);
+            PopulateSources(page, definition.FeatureSources);
             PopulateSymptoms(page, definition.Symptoms);
+        }
+
+        private static void PopulateSources(PollutantPage page, FeatureMask mask)
+        {
+            int slot = 0;
+            uint bits = (uint) mask;
+
+            for (int i = 0; bits != 0 && slot < page.SourceIcons.Length; i++, bits >>= 1)
+            {
+                if ((bits & 1) == 0) { continue; }
+
+                FeatureType feature = (FeatureType)i;
+                page.SourceIcons[slot].Populate(feature);
+                page.SourceIcons[slot].gameObject.SetActive(true);
+
+                slot++;
+            }
+
         }
 
         private static void PopulateSymptoms(PollutantPage page, SymptomMask mask)

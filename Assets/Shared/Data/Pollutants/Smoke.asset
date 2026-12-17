@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 1
   Symptoms: 1600
+  FeatureSources: 2112
   SensorySigns: '-'
   DisplayName: Smoke
   DisplayAbbreviation: Smoke
+  PollutantIcon: {fileID: 0}

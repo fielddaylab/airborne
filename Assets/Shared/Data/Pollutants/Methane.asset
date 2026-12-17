@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 2
   Symptoms: 3260
+  FeatureSources: 6
   SensorySigns: Methanethiol additive smells sulphorous, like rotten eggs
   DisplayName: Methane
   DisplayAbbreviation: Gas
+  PollutantIcon: {fileID: 0}

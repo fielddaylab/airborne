@@ -83,7 +83,7 @@ namespace Airborne
             PopulateDataCommon(slot, displayBase);
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
 
-            Debug.LogWarning("Fix me before commit!");
+            // TODO: Update to use new feature system
             //var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
             //featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
             //featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
@@ -118,7 +118,7 @@ namespace Airborne
             Assert.NotNull(featureDisplay, "Invalid VTSDataDisplay");
             featureDisplay.Toggle.SetToggleState(newLog);
 
-            Debug.LogWarning("Fix me before commit!");
+            // TODO: update to use new feature system
             //var asset = Find.NamedAsset<FeatureDefinition>(featureId);
             //featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
         }

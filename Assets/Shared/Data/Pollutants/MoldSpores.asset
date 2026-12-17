@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Category: 1
   Symptoms: 1600
+  FeatureSources: 32
   SensorySigns: '-'
   DisplayName: Mold Spores
   DisplayAbbreviation: Mold
+  PollutantIcon: {fileID: 0}

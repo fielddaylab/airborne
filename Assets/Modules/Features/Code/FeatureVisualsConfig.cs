@@ -38,6 +38,11 @@ namespace Airborne.Features
         [SerializeField] private FeatureVisualMetadata[] m_Entries;
         [NonSerialized] private FeatureVisualMetadata[] m_FeatureMap = new FeatureVisualMetadata[Feature.MaxTypes];
 
+        public FeatureVisualMetadata GetEntry(FeatureType feature)
+        {
+            return m_FeatureMap[(int)feature];
+        }
+
         #region IRegistration
 
         public void OnDeregister()

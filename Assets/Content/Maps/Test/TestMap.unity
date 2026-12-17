@@ -2390,18 +2390,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4235826350605359772, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
-      propertyPath: m_GlobalAssetPacks.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4235826350605359772, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
-      propertyPath: m_GlobalAssetPacks.Array.data[2]
-      value: 
-      objectReference: {fileID: 11400000, guid: a46c53ea4186ca14ab589e4437306f0f, type: 2}
-    - target: {fileID: 4235826350605359772, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
-      propertyPath: m_GlobalAssetPacks.Array.data[3]
-      value: 
-      objectReference: {fileID: 11400000, guid: 3e6272947ad87df4ba0cf2509e3bfc6b, type: 2}
     - target: {fileID: 4236485282841110096, guid: 156081abb00c5c24684c6b6cdf778da4, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0

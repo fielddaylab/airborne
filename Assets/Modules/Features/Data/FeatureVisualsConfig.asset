@@ -12,10 +12,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50399ec3dc1a4f04bb2377558b3b9e69, type: 3}
   m_Name: FeatureVisualsConfig
   m_EditorClassIdentifier: 
-  SolidBackground: {fileID: 0}
-  FadeBackground: {fileID: 0}
-  EmptyBackground: {fileID: 0}
-  InvalidMark: {fileID: 0}
-  UnknownMark: {fileID: 0}
-  ConfirmedMark: {fileID: 0}
-  m_Entries: []
+  SolidBackground: {fileID: 21300000, guid: f437562457003fe4d8e4c9bbe0e8778b, type: 3}
+  FadeBackground: {fileID: 21300000, guid: 844358039d885264eaa89a20c2bd033f, type: 3}
+  EmptyBackground: {fileID: 21300000, guid: f727a4a584fa6284da2b0e4dfae9a69a, type: 3}
+  InvalidMark: {fileID: 21300000, guid: dd0a7ae2dbe686c4ba6f76e97315e576, type: 3}
+  UnknownMark: {fileID: 21300000, guid: 589a4fe4a08112d4c90dd5bc118680a3, type: 3}
+  ConfirmedMark: {fileID: 21300000, guid: c0ba18f23ba715e4cbe35031d7231a03, type: 3}
+  m_Entries:
+  - FeatureType: 1
+    OnIcon: {fileID: 21300000, guid: 60f8f80641f399846baec3941783b8cf, type: 3}
+    OffIcon: {fileID: 21300000, guid: 2b4a5d1b60bdb3d4088ceee1d4c3f374, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: c3787980fa0446c42a647fbf898c9c3e, type: 3}
+    DisplayLabel: Furnace
+  - FeatureType: 2
+    OnIcon: {fileID: 21300000, guid: 1c708322232887944bf293aa996e068c, type: 3}
+    OffIcon: {fileID: 21300000, guid: 89cd64c1d228f7e4598ceb25e154b18c, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: a0d1af92594385c4b883b94ad4fec75d, type: 3}
+    DisplayLabel: Stove
+  - FeatureType: 3
+    OnIcon: {fileID: 21300000, guid: 4a9e62e2fb042da4eb764803bb8338b7, type: 3}
+    OffIcon: {fileID: 21300000, guid: 5060395151a5f104391c03333b0aa08c, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 6f94e55b33806974a8e4ba8a073655b2, type: 3}
+    DisplayLabel: Electricity
+  - FeatureType: 4
+    OnIcon: {fileID: 21300000, guid: ab1a54ab8bf729d469bc88e2d26d6403, type: 3}
+    OffIcon: {fileID: 21300000, guid: bdde70f96d09c0f4d814c9e3bd4a5832, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: b0a0375d64c7e6146b10368a586b7bf0, type: 3}
+    DisplayLabel: Spray Can
+  - FeatureType: 5
+    OnIcon: {fileID: 21300000, guid: 17ec0846d1519c04fb176f2fbf596cb0, type: 3}
+    OffIcon: {fileID: 21300000, guid: ed8b3f10e351c4d4ba6f53a3066ea103, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 2a171309ebd3de34988a5ddcda90de3a, type: 3}
+    DisplayLabel: Mold
+  - FeatureType: 7
+    OnIcon: {fileID: 21300000, guid: 7367869f71ac34d47b0be7181ffd3edf, type: 3}
+    OffIcon: {fileID: 21300000, guid: bb9bfcd5d2ea51c4689f4b7db08be7d3, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 2f1e88e704f084f46925b5b73aa91578, type: 3}
+    DisplayLabel: Fan
+  - FeatureType: 8
+    OnIcon: {fileID: 21300000, guid: a0686fe3ab6cef3478a7e5a0dcb04051, type: 3}
+    OffIcon: {fileID: 21300000, guid: a6c91166d186791488f298e38325fe05, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 4ac1e8dd310feed4ab68ea187c0b9b44, type: 3}
+    DisplayLabel: Purifier
+  - FeatureType: 9
+    OnIcon: {fileID: 21300000, guid: 72f78395306498245928795200e3882f, type: 3}
+    OffIcon: {fileID: 21300000, guid: aeae5988e65f0c945b723c9ab6a4331d, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 12574220c81c53d43bba451595ca798d, type: 3}
+    DisplayLabel: Heat Pump
+  - FeatureType: 10
+    OnIcon: {fileID: 21300000, guid: 0f173c41d781c9145b8f73542ac640cf, type: 3}
+    OffIcon: {fileID: 21300000, guid: e41d532db59147d49b12781980702e9d, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: c1b92b374097cef47a40bc94f7c10c6b, type: 3}
+    DisplayLabel: Sink Cabinet
+  - FeatureType: 11
+    OnIcon: {fileID: 21300000, guid: 17096b0d579b13d42a404f6fbbb19ef8, type: 3}
+    OffIcon: {fileID: 21300000, guid: f6d2582b18cc1574a8675b1fc0b7dffc, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: f85a7e771dec5334ea3b4be829ec817c, type: 3}
+    DisplayLabel: Smoke Vent
+  - FeatureType: 12
+    OnIcon: {fileID: 21300000, guid: 4a30c681258e0ab44853570970353c40, type: 3}
+    OffIcon: {fileID: 21300000, guid: bd9ed39f7c6c1934593158fdeb757092, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 3b0f02f45177fb94eb3823f793de4469, type: 3}
+    DisplayLabel: Incense
+  - FeatureType: 13
+    OnIcon: {fileID: 21300000, guid: 7f30fefa9e7aefb49afdfb73def1a36e, type: 3}
+    OffIcon: {fileID: 21300000, guid: f0486cd1550c50c488e69a8f5069ce23, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 0b797e395d0a10d4c8eb9a5a297fbf4e, type: 3}
+    DisplayLabel: 3D Printer
+  - FeatureType: 14
+    OnIcon: {fileID: 21300000, guid: cd837f7af0c43e14d96593ece29c212d, type: 3}
+    OffIcon: {fileID: 21300000, guid: 75cbaf806eef375489bed34f5517ad04, type: 3}
+    UnknownIcon: {fileID: 21300000, guid: 0859c4a2c3e60a549bafb056e6fdc415, type: 3}
+    DisplayLabel: Fresh Paint

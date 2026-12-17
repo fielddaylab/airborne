@@ -78,6 +78,10 @@ PrefabInstance:
       propertyPath: m_Packs.Array.data[0]
       value: 
       objectReference: {fileID: 11400000, guid: 9be87199161d08245afc793f6b769f9a, type: 2}
+    - target: {fileID: 1638103207417179515, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      propertyPath: m_Packs.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9be87199161d08245afc793f6b769f9a, type: 2}
     - target: {fileID: 3249297617352869597, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       propertyPath: m_Name
       value: BuildingScene
