@@ -1,9 +1,14 @@
 using System;
+using BeauPools;
 using BeauUtil;
 using FieldDay.Components;
 using FieldDay.Scripting;
 using ScriptableBake;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif // UNITY_EDITOR
 
 namespace Airborne.Building {
     /// <summary>
@@ -41,6 +46,11 @@ namespace Airborne.Building {
                     Gizmos.DrawSphere(default, 0.2f);
                     break;
             }
+
+            Handles.color = ColorBank.Black;
+            Handles.matrix = Gizmos.matrix;
+            Handles.zTest = UnityEngine.Rendering.CompareFunction.Always;
+            Handles.Label(new Vector3(0, 0.5f, -1), name, EditorStyles.boldLabel);
         }
 
         int IBaked.Order { get { return -1001; } }

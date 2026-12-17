@@ -47,6 +47,7 @@ $call ScheduleResidentScript(16, "OlderSister", LevelAlpha.Ambient.OlderSister.H
 // Passages
 $call SchedulePassageChange(15, "Passage.LToBed", true)
 $call SchedulePassageChange(16, "Passage.LToBed", true)
+$call SchedulePassageChange(10, "Passage.BaseToK", true)
 
 // Dialogues
 :: Ambient.Grandma.Hour11
@@ -72,3 +73,31 @@ $call IndicatePollutant(VOCs)
 :: Ambient.OlderSister.Hour16
 #AmbientNode()
 Hey, you okay Grandma?
+
+// Look Responses
+
+:: Thermostat.LookAt
+@trigger    OnLook
+@who        Thermostat
+{@Player}   This is Grandma's thermostat.
+            I think it controls something in the basement.
+
+:: KitchenWindow.LookAt
+@trigger    OnLook
+@who        Window.K
+{@Player}   I can see Grandma's backyard from here!
+
+:: LivingRoomWindow.LookAt
+@trigger    OnLook
+@who        Window.L
+{@Player}   I can see Grandma's backyard from here!
+
+:: KitchenForcedVent.LookAt
+@trigger    OnLook
+@who        Vent.KToBase
+{@Player}   I can feel some air coming from here...
+
+:: BasementForcedVent.LookAt
+@trigger    OnLook
+@who        Vent.BaseToK
+{@Player}   Feels like some air is flowing into here...

@@ -26,8 +26,9 @@ namespace Airborne.Building
         IEnumerator<WorkSlicer.Result?> IScenePreload.Preload()
         {
             Find.State(out BuildingManifest manifest);
-            //TargetRoomIndex = (byte)BuildingLookup.GetRoomIndexClosestToPoint(manifest, TargetPosition.position);
-            if (LinkedPassage) PassageIndex = LinkedPassage.Index;
+            if (LinkedPassage) {
+                PassageIndex = LinkedPassage.Index;
+            }
 
             TryGetComponent(out Interactable interactable);
 
@@ -41,23 +42,16 @@ namespace Airborne.Building
         static private void QueryInteractions(Interactable interactable, TimeLoopType loopType)
         {
             ForcedVent forcedVent = (ForcedVent)interactable.ContextComponent;
-            if (loopType == TimeLoopType.Mitigation)
-            {
-                Find.State(out BuildingState buildingState);
-                bool isActive = buildingState.EnabledPassages.IsSet(forcedVent.PassageIndex);
-                InteractionQuery.SetSecondaryAction(isActive ? InteractVerb.Close : InteractVerb.Open);
+            if (loopType == TimeLoopType.Mitigation && forcedVent.LinkedPassage) {
+                PassageUtility.GenerateMitigationActions(forcedVent.LinkedPassage);
             }
         }
 
         static private void PostInteract(Interactable interactable, InteractVerb verb, StringHash32 context)
         {
             ForcedVent forcedVent = (ForcedVent)interactable.ContextComponent;
-            switch (verb)
-            {
-                case InteractVerb.Close:
-                case InteractVerb.Open:
-                    ScheduleScript.OverridePassageState(forcedVent.LinkedPassage.Id, verb == InteractVerb.Open);
-                    break;
+            if (forcedVent.LinkedPassage && PassageUtility.HandleActions(forcedVent.LinkedPassage, verb, context)) {
+                return;
             }
         }
     }

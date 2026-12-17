@@ -44,6 +44,10 @@ namespace Airborne.Schedule {
                     TimelineUtility.SetTimelineMinutes(panel, state.CurrentMinuteAccumulator);
                 }
             }
+
+            if (state.LoopCount != panel.LastKnownLoopCount) {
+                TimelineUtility.SetLoopCount(panel, state.LoopCount);
+            }
         }
     }
 }

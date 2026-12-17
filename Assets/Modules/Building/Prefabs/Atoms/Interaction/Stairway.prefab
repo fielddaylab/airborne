@@ -48,9 +48,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2887562464599630323, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d0756b3757104af4b803b151d830d66f, type: 3}
+    - target: {fileID: 5462674969555594194, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5462674969555594194, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5462674969555594194, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5462674969555594194, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5924332658749161242, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Name
-      value: Doorway
+      value: Stairway
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Size.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8705007501122612177, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.46
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

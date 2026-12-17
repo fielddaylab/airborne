@@ -44,6 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2256fb8c0d98d4ca0110f89c77957c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ClipHeight: 10
-  PointA: {x: -1, y: 0}
-  PointB: {x: 1, y: 0}
+  ClipHeight: 12
+  PointA: {x: -0.25, y: 0}
+  PointB: {x: 0.25, y: 0}

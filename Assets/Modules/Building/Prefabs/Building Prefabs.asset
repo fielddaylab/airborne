@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8d4ce805ac1ac4581172e8e407b18f, type: 3}
+  m_Name: Building Prefabs
+  m_EditorClassIdentifier: 
+  SortOrder: 0
+  IsLocked: 0
+  ShowDuringContexts: 
+  HideDuringContexts: 
+  ReadMe: 
+  Items:
+  - Object: {fileID: 2427068690911222002, guid: 55212022a4dca794daf3678def631c25, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 5924332658749161242, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 1715068951440490137, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 643393641151509673, guid: 034b7d3d8f1334f49904364575eaf31c, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 3428660552872440009, guid: 4c58f72a5a2987d43a1e63e72738b7af, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 2450817784084024664, guid: 7e2a202cc73423e4daa15b641800cf6c, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 1881590945082833799, guid: 63148810c6627424c829167633614500, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  - Object: {fileID: 4207428481179045751, guid: 29c0d3524d6d0a24f87a98eb6d2c5d65, type: 3}
+    URL: 
+    MenuPath: 
+    CustomName: 
+  ProjectSearchFilter: 

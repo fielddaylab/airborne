@@ -46,6 +46,7 @@ namespace Airborne.Building {
             switch (verb) {
                 case InteractVerb.Observe: {
                     Assert.True(ScheduleScript.IsInvestigationPhase(), "Cannot observe during investigation phase");
+                    ResidentUtility.MarkObservationForCurrentHour(resident, Find.State<InventoryState>(), Find.State<TimeState>());
                     Find.State(out Notebook notebook, out BuildingManifest buildingMan, out ActorScheduler scheduler, out TimeState state);
                     Find.State(out BuildingState buildState, out InventoryState inventory, out ScrubbableTimeState scrubState);
                     Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
@@ -68,5 +69,22 @@ namespace Airborne.Building {
         }
 
 #endif // UNITY_EDITOR
+    }
+
+    static public partial class ResidentUtility {
+        /// <summary>
+        /// Marks a resident as observed.
+        /// </summary>
+        static public bool MarkObservationForCurrentHour(Resident resident, InventoryState inventoryState, TimeState timeState) {
+            ref byte hourBits = ref inventoryState.Residents[resident.Index].ObservedSymptomOrDialogueMask;
+            byte currentHourMask = (byte)(1u << timeState.CurrentHourIndex);
+            if ((hourBits & currentHourMask) == 0) {
+                hourBits |= currentHourMask;
+                inventoryState.DirtyBits |= InventoryDirtyFlags.Residents;
+                return true;
+            }
+
+            return false;
+        }
     }
 }

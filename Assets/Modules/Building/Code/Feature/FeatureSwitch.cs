@@ -1,4 +1,5 @@
 using Airborne.Map;
+using Airborne.Observation;
 using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Schedule;
@@ -15,6 +16,8 @@ using UnityEngine;
 namespace Airborne.Building {
     [RequireComponent(typeof(Interactable))]
     public sealed class FeatureSwitch : BatchedComponent, IScenePreload {
+        [Required] public FeatureInstance Target;
+
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var interactable = GetComponent<Interactable>();
             interactable.ContextComponent = this;
@@ -26,27 +29,17 @@ namespace Airborne.Building {
         #region Interactions
 
         static private void QueryFeatureInteractions(Interactable interactable, TimeLoopType loopType) {
-            FeatureInstance feature = (FeatureInstance) interactable.ContextComponent;
+            FeatureSwitch feature = (FeatureSwitch) interactable.ContextComponent;
             if (loopType == TimeLoopType.Mitigation) {
-                bool isEnabled = Find.State<BuildingState>().EnabledFeatures[feature.Index];
-                if (isEnabled) {
-                    InteractionQuery.SetPrimaryAction(InteractVerb.Close);
-                } else {
-                    InteractionQuery.SetPrimaryAction(InteractVerb.Open);
-                }
+                FeatureUtility.GenerateMitigationActions(feature.Target);
             } else {
-                InteractionQuery.SetPrimaryAction(InteractVerb.Observe);
+                InteractionQuery.SetPrimaryAction(InteractVerb.Look);
             }
         }
 
         static private void CompleteFeatureInteraction(Interactable interactable, InteractVerb verb, StringHash32 contextId) {
-            FeatureInstance feature = (FeatureInstance)interactable.ContextComponent;
-            if (verb == InteractVerb.Observe) {
-                // TODO: open observation view
-            } else if (verb == InteractVerb.Open || verb == InteractVerb.Close) {
-                Find.State(out BuildingState building, out ActorScheduler scheduler, out TimeState time);
-                ScheduleScript.OverrideFeatureState(feature.Id, verb == InteractVerb.Open);
-            }
+            FeatureSwitch feature = (FeatureSwitch)interactable.ContextComponent;
+            FeatureUtility.HandleInteractions(feature.Target, verb, contextId);
         }
 
         #endregion // Interactions

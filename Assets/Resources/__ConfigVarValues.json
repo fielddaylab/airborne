@@ -1,3 +1,4 @@
 {
+    "Airborne.Schedule.TimeState+Config::InvestigationSecondsPerHour": 15,
     "Airborne.Schedule.TimeState+Config::MitigationSecondsPerHour": 30
 }

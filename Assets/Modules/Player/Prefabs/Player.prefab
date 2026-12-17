@@ -417,7 +417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Input: {fileID: 7600116988314981101}
   Body: {fileID: 5694736020383850338}
-  MoveSpeed: 2
+  MoveSpeed: 3.5
   SolidMask:
     serializedVersion: 2
     m_Bits: 1152
@@ -463,7 +463,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 53
+  m_SortingOrder: 28
   m_SortAtRoot: 0
 --- !u!114 &1436348848045965434
 MonoBehaviour:
@@ -581,7 +581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7751952967862008927, guid: 8e896239ef8b2f14bb5b00600753e582, type: 3}
       propertyPath: m_SortingOrder
-      value: 53
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
