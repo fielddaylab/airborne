@@ -85,15 +85,25 @@ namespace Airborne
         public static void HandleConfirmDiscardBtnClicked()
         {
             TheoryPage theoryPage = Find.State<TheoryPage>();
+            TheoryState theoryState = Find.State<TheoryState>();
+            BuildingScenario scenario = Find.State<BuildingScenario>();
 
             theoryPage.DiscardGroup.alpha = 0;
             theoryPage.DiscardGroup.blocksRaycasts = false;
             theoryPage.DiscardGroup.interactable = false;
 
-            // TODO: use TheoryCreationUtility for ClearEvidence
+            // discard theory data and refresh visuals
+            for (int q = 0; q < scenario.TheoryQuestions.Length; q++)
+            {
+                var evidenceSlots = TheoryQuestions.GetSlots(scenario.TheoryQuestions[q]);
+                int numEvidenceSlots = evidenceSlots.Length;
 
-            // actually discard theory data and refresh visuals
-            var theoryState = Find.State<TheoryState>();
+                for (int e = 0; e < numEvidenceSlots; e++)
+                {
+                    TheoryCreationUtility.ClearEvidence(theoryState, scenario, q, e);
+                }
+            }
+
             theoryState.SelectedPollutantIndex = -1;
             theoryState.SelectedSourceIndex = -1;
             theoryState.ConfirmedTheoryQuestionsMask = 0;

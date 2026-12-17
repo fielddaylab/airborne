@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
 using BeauUtil;
@@ -32,6 +33,8 @@ namespace Airborne
                     .ReadShared<MapVisualsLookup>()
                     .ReadShared<MapVisualsState>()
                     .ReadWriteShared<TheoryState>()
+                    .ReadWriteShared<BuildingScenario>()
+                    .ReadWriteShared<TimeScheduler>()
             );
         }
 
@@ -48,12 +51,14 @@ namespace Airborne
             Find.State(out MapVisualsLookup visualsLookup);
             Find.State(out MapVisualsState visualsState);
             Find.State(out TheoryState theoryState);
+            Find.State(out BuildingScenario scenario);
+            Find.State(out TimeScheduler timeRange);
 
             int currHour = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
 
             if (notebookState.CurrCategoryId == PageCategoryId.Theory)
             {
-                ProcessTheoryMode(dragState, theoryState, buildingManifest, currHour);
+                ProcessTheoryMode(dragState, theoryState, buildingManifest, inventory, scenario, timeRange, currHour);
             }
             else
             {
@@ -114,7 +119,13 @@ namespace Airborne
             }
         }
 
-        static private void ProcessTheoryMode(DragIconState dragState, TheoryState theoryState, BuildingManifest manifest, int currHour)
+        static private void ProcessTheoryMode(DragIconState dragState,
+                                              TheoryState theoryState,
+                                              BuildingManifest manifest,
+                                              InventoryState inventory,
+                                              BuildingScenario scenario,
+                                              TimeScheduler timeRange,
+                                              int currHour)
         {
             // on click button
             if (Game.Input.IsMousePressed(MouseButton.Left))
@@ -243,7 +254,7 @@ namespace Airborne
                 if (closestReceiver != null)
                 {
                     // request insert into slot
-                    DragUtility.RequestInsertIntoReceiver(theoryState, manifest, closestReceiver, dragState.CurrentDrag, currHour);
+                    DragUtility.RequestInsertIntoReceiver(theoryState, manifest, inventory, scenario, timeRange, closestReceiver, dragState.CurrentDrag, currHour);
                 }
 
                 // regardless of hit, release
