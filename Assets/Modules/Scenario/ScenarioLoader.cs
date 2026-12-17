@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Airborne.Building;
 using Airborne.Inventory;
@@ -41,7 +42,7 @@ namespace Airborne.Scenario {
 
             // wait for scripts to finish loading
             while(ScriptDBUtility.IsLoading()) {
-                yield return null;
+                yield return WorkSlicer.Result.HaltForFrame;
             }
 
             // run initialization script
@@ -72,6 +73,17 @@ namespace Airborne.Scenario {
                     PlayerUtility.SnapPlayerToLocation(player, roomFocus, manifest, scheduler.SpawnLocation.RoomIndex, scheduler.SpawnLocation.PostIndex);
                 }
             }
+        }
+
+        protected override void OnSceneReady() {
+            Routine.Start(this, StartLevelSequence()).TryManuallyUpdate(0);
+        }
+
+        static private IEnumerator StartLevelSequence() {
+            Game.Input.PauseAll();
+            yield return 1;
+            TimeUtility.QueueLoopStart(Find.State<TimeState>());
+            Game.Input.ResumeAll();
         }
     }
 }

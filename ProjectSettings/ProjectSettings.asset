@@ -655,7 +655,7 @@ PlayerSettings:
   webGLPowerPreference: 2
   scriptingDefineSymbols:
     Standalone: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING
-    WebGL: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING
+    WebGL: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING;ENABLE_TEXTMESHPRO
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}

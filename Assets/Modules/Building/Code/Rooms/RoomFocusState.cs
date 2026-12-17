@@ -21,7 +21,8 @@ namespace Airborne.Building
     [Flags]
     public enum RoomDirtyFlags : uint {
         ResidentAmbient = 0x01,
-        PlayerInRoom = 0x02
+        PlayerInRoom = 0x02,
+        TimeChanged = 0x04
     }
     
     static public partial class BuildingUtility {

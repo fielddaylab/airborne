@@ -50,7 +50,9 @@ namespace Airborne
         {
             PopulateDataCommon(slot, displayBase);
             VTSResidentDataDisplay residentDisplay = displayBase as VTSResidentDataDisplay;
+            
             residentDisplay.Icon.enabled = false;
+            residentDisplay.Text.enabled = false;
 
             if (data.HasObservedSymptom)
             {
@@ -58,6 +60,8 @@ namespace Airborne
                 if (data.Symptom.Type != Pollutants.SymptomType.None)
                 {
                     residentDisplay.Icon.enabled = true;
+                    residentDisplay.Text.enabled = true;
+                    residentDisplay.Icon.color = Color.black;
 
                     var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
                     var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
@@ -68,6 +72,8 @@ namespace Airborne
                 else if (!data.ScriptNode.IsEmpty)
                 {
                     residentDisplay.Icon.enabled = true;
+                    residentDisplay.Text.enabled = true;
+                    residentDisplay.Icon.color = Color.white;
 
                     var iconsConfig = Find.GlobalAsset<SharedIconsConfig>();
                     residentDisplay.Icon.sprite = iconsConfig.DialogueBubble;
@@ -75,7 +81,7 @@ namespace Airborne
                     Find.State(out ResidentDialogueCache cache);
                     var cachedDialogueEntry = cache.ResidentTimelines[residentIndex][hourIndex];
                     var dialogue = cache.StringEntries[cachedDialogueEntry.DialogueIndex];
-                    residentDisplay.Text.SetText(dialogue.ToString());
+                    residentDisplay.Text.SetText(dialogue);
                 }
             }
 

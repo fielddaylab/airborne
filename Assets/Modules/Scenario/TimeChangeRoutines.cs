@@ -33,7 +33,7 @@ namespace Airborne.Scenario {
 
             yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
-            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient | RoomDirtyFlags.TimeChanged;
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
@@ -55,7 +55,7 @@ namespace Airborne.Scenario {
 
             yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
-            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient;
+            roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient | RoomDirtyFlags.TimeChanged;
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
