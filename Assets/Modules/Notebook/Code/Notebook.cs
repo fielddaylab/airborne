@@ -201,62 +201,13 @@ namespace Airborne
                     VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
 
-                // populate the allocations with relevant data
-                for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
-                {
-                    var slot = notebook.VerticalTimeline.Slots[i];
+                notebook.CurrCategoryId = pageCategoryId;
+                notebook.CurrSpecifierId = specifierId;
 
-                    // TODO: reset bg based on inventory state
-
-                    // reset data based on page flags
-                    if (pageConfig.PageCategoryId == PageCategoryId.Resident) 
-                    {
-                        // get data from specifierId lookup
-                        int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
-                        ResidentTimeBlock residentTimeBlock = actorScheduler.DefaultResidentTimelines[residentIndex][i];
-                        VTSResidentData residentData = default;
-                        residentData.ResidentId = BuildingLookup.GetResidentId(buildingManifest, residentIndex);
-                        residentData.RoomIndex = residentTimeBlock.RoomIndex;
-                        residentData.HasObservedResident = (inventory.Residents[residentIndex].ObservedPositionMask & (1 << i)) != 0;
-                        residentData.HasObservedSymptom = (inventory.Residents[residentIndex].ObservedSymptomOrDialogueMask & (1 << i)) != 0;
-                        residentData.Symptom = residentTimeBlock.Symptom;
-                        residentData.ScriptNode = residentTimeBlock.ScriptNode;
-                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData, residentIndex, i);
-                    }
-                    else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
-                    {
-                        // get data from specifierId lookup
-                        int featureIndex = BuildingLookup.GetFeatureIndex(buildingManifest, specifierId);
-                        var feature = buildingManifest.Features[featureIndex];
-                        VTSFeatureData featureData = new VTSFeatureData();
-                        featureData.FeatureId = specifierId;
-                        featureData.IsEnabled = (inventory.Features[featureIndex].RecordedActivationStates & (1 << i)) != 0;
-                        featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
-                        featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
-                        TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
-                    }
-                    else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
-                    {
-                        // get data from specifierId lookup
-                        VTSMeterData meterData = new VTSMeterData();
-                        meterData.MeterId = specifierId;
-                        var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
-                        int pollutantIndex = meterContext.PollutantIndex;
-                        meterData.RoomIndex = meterContext.RoomIndex;
-                        RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
-                        var currRoomLevel = roomLevels[i];
-                        meterData.Measurement = currRoomLevel[pollutantIndex];
-                        meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
-                        // meterData.IsHiddenOrNotDefined = false; // TODO
-
-                        TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
-                    }
-                }
+                RefreshTimeline();
             }
 
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (pageConfig.Flags & NotebookPageFlags.Timeline) != 0);
-            notebook.CurrCategoryId = pageCategoryId;
-            notebook.CurrSpecifierId = specifierId;
         }
 
         public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
@@ -318,6 +269,68 @@ namespace Airborne
             notebook.DefaultPage = GetDefaultPage(notebook, notebook.LastLoopType);
             DisplayPage(notebook, notebook.DefaultPage, timeState);
             notebook.CurrSpecifierId = default;
+        }
+
+        public static void RefreshTimeline()
+        {
+            Find.State(out Notebook notebook);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out ActorScheduler actorScheduler);
+            Find.State(out InventoryState inventory);
+            Find.State(out MapVisualsLookup visualsLookup);
+            Find.State(out MapVisualsState visualsState);
+
+            // populate the allocations with relevant data
+            for (int i = 0; i < notebook.VerticalTimeline.Slots.Length; i++)
+            {
+                var slot = notebook.VerticalTimeline.Slots[i];
+
+                // TODO: reset bg based on inventory state
+
+                // reset data based on page flags
+                if (notebook.CurrCategoryId == PageCategoryId.Resident)
+                {
+                    // get data from specifierId lookup
+                    int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, notebook.CurrSpecifierId);
+                    ResidentTimeBlock residentTimeBlock = actorScheduler.DefaultResidentTimelines[residentIndex][i];
+                    VTSResidentData residentData = default;
+                    residentData.ResidentId = BuildingLookup.GetResidentId(buildingManifest, residentIndex);
+                    residentData.RoomIndex = residentTimeBlock.RoomIndex;
+                    residentData.HasObservedResident = (inventory.Residents[residentIndex].ObservedPositionMask & (1 << i)) != 0;
+                    residentData.HasObservedSymptom = (inventory.Residents[residentIndex].ObservedSymptomOrDialogueMask & (1 << i)) != 0;
+                    residentData.Symptom = residentTimeBlock.Symptom;
+                    residentData.ScriptNode = residentTimeBlock.ScriptNode;
+                    TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData, residentIndex, i);
+                }
+                else if (notebook.CurrCategoryId == PageCategoryId.Feature)
+                {
+                    // get data from specifierId lookup
+                    int featureIndex = BuildingLookup.GetFeatureIndex(buildingManifest, notebook.CurrSpecifierId);
+                    var feature = buildingManifest.Features[featureIndex];
+                    VTSFeatureData featureData = new VTSFeatureData();
+                    featureData.FeatureId = notebook.CurrSpecifierId;
+                    featureData.IsEnabled = (inventory.Features[featureIndex].RecordedActivationStates & (1 << i)) != 0;
+                    featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
+                    featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
+                    TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
+                }
+                else if (notebook.CurrCategoryId == PageCategoryId.Meter)
+                {
+                    // get data from specifierId lookup
+                    VTSMeterData meterData = new VTSMeterData();
+                    meterData.MeterId = notebook.CurrSpecifierId;
+                    var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
+                    int pollutantIndex = meterContext.PollutantIndex;
+                    meterData.RoomIndex = meterContext.RoomIndex;
+                    RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
+                    var currRoomLevel = roomLevels[i];
+                    meterData.Measurement = currRoomLevel[pollutantIndex];
+                    meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
+                    // meterData.IsHiddenOrNotDefined = false; // TODO
+
+                    TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
+                }
+            }
         }
         
         #region Observation Logging
