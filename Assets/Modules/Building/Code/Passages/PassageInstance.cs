@@ -1,7 +1,10 @@
 using Airborne.Map;
+using Airborne.Player;
 using Airborne.Pollutants;
+using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scripting;
 using ScriptableBake;
@@ -41,6 +44,31 @@ namespace Airborne.Building {
     }
 
     static public partial class PassageUtility {
+        static public void GenerateMitigationActions(PassageInstance passage) {
+            Find.State(out BuildingState buildingState);
+            if (buildingState.LockedPassages.IsSet(passage.Index)) {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Look);
+                return;
+            }
 
+            bool isEnabled = buildingState.EnabledPassages[passage.Index];
+            if (isEnabled) {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Close);
+            } else {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Open);
+            }
+        }
+
+        static public bool HandleActions(PassageInstance passage, InteractVerb verb, StringHash32 contextId) {
+            if (verb == InteractVerb.Open || verb == InteractVerb.Close) {
+                Find.State(out BuildingState building, out ActorScheduler scheduler, out TimeState time);
+                if (!building.LockedPassages.IsSet(passage.Index)) {
+                    ScheduleScript.OverridePassageState(passage.Id, verb == InteractVerb.Open);
+                }
+                return true;
+            }
+
+            return false;
+        }
     }
 }

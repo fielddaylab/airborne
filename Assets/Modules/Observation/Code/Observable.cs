@@ -31,14 +31,14 @@ namespace Airborne.Observation {
             }
             return null;
         }
-        
-        // todo: on interact, enable this view
-        public void OnInteract() {
+    }
+
+    static public partial class ObservationUtility {
+        static public void OpenObservation(Observable observable) {
             Find.State(out ObservationState state);
-            if (View is FeatureObservationView featureView) {
+            if (observable.View is FeatureObservationView featureView) {
                 ObservationUtility.OpenFeatureObservation(state, featureView);
-            }
-            else if (View is MeterObservationView meterView) {
+            } else if (observable.View is MeterObservationView meterView) {
                 ObservationUtility.OpenMeterObservation(state, meterView);
             }
         }

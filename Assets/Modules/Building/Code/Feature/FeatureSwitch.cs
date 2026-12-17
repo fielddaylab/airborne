@@ -31,7 +31,7 @@ namespace Airborne.Building {
         static private void QueryFeatureInteractions(Interactable interactable, TimeLoopType loopType) {
             FeatureSwitch feature = (FeatureSwitch) interactable.ContextComponent;
             if (loopType == TimeLoopType.Mitigation) {
-                FeatureUtility.GenerateFeatureMitigationActions(feature.Target);
+                FeatureUtility.GenerateMitigationActions(feature.Target);
             } else {
                 InteractionQuery.SetPrimaryAction(InteractVerb.Look);
             }
@@ -39,9 +39,7 @@ namespace Airborne.Building {
 
         static private void CompleteFeatureInteraction(Interactable interactable, InteractVerb verb, StringHash32 contextId) {
             FeatureSwitch feature = (FeatureSwitch)interactable.ContextComponent;
-            if (FeatureUtility.HandleFeatureMitigationActions(feature.Target, verb, contextId)) {
-                return;
-            }
+            FeatureUtility.HandleInteractions(feature.Target, verb, contextId);
         }
 
         #endregion // Interactions

@@ -18,6 +18,12 @@ namespace Airborne
         public Sprite Off;
     }
 
+    [Serializable]
+    public struct FeatureColorSet {
+        public Color32 On;
+        public Color32 Off;
+    }
+
     public struct MeterContext {
         public int PollutantIndex;
         public int RoomIndex;

@@ -81,6 +81,9 @@ namespace Airborne.Scenario {
             building.DisruptedFeatures.Clear();
             building.DisruptedPassages.Clear();
             building.DisruptedResidents.Clear();
+
+            building.LockedFeatures.Clear();
+            building.LockedPassages.Clear();
         }
 
         static public void ApplyActorSchedulesToState(int hourIndex, ActorScheduler actorSchedule, BuildingState state, ActorScheduleApplyMode applyMode) {

@@ -49,9 +49,7 @@ namespace Airborne.Building {
             if (loopType == TimeLoopType.Investigation) {
                 InteractionQuery.SetSecondaryAction(InteractVerb.None);
             } else if (door.PassageIndex >= 0) {
-                Find.State(out BuildingState buildingState);
-                bool isActive = buildingState.EnabledPassages.IsSet(door.PassageIndex);
-                InteractionQuery.SetSecondaryAction(isActive ? InteractVerb.Close : InteractVerb.Open);
+                PassageUtility.GenerateMitigationActions(door.LinkedPassage);
             }
         }
 
@@ -62,9 +60,9 @@ namespace Airborne.Building {
                 case InteractVerb.Enter:
                     return door.MoveIconOverride;
                 case InteractVerb.Open:
-                    return InteractionIconOverride.ClosedDoor;
-                case InteractVerb.Close:
                     return InteractionIconOverride.OpenDoor;
+                case InteractVerb.Close:
+                    return InteractionIconOverride.ClosedDoor;
                 default:
                     return InteractionIconOverride.Inherit;
             }
@@ -72,14 +70,11 @@ namespace Airborne.Building {
 
         static private void PostInteract(Interactable interactable, InteractVerb verb, StringHash32 context) {
             Doorway door = (Doorway)interactable.ContextComponent;
+            if (door.LinkedPassage && PassageUtility.HandleActions(door.LinkedPassage, verb, context)) {
+                return;
+            }
 
             switch(verb) {
-                case InteractVerb.Close:
-                case InteractVerb.Open: {
-                    ScheduleScript.OverridePassageState(door.LinkedPassage.Id, verb == InteractVerb.Open);
-                    break;
-                }
-
                 case InteractVerb.Enter: {
                     BuildingUtility.TransitionActiveRoom(Find.State<RoomFocusState>(), door.TargetRoomIndex, door.TargetPosition);
                     break;

@@ -28,6 +28,7 @@ namespace Airborne.Building {
 
             interactable.ContextComponent = this;
             interactable.ActionQuery = QueryInteractions;
+            interactable.IconQuery = QueryIcon;
             interactable.PostInteract = PostInteract;
             return null;
         }
@@ -35,21 +36,25 @@ namespace Airborne.Building {
         static private void QueryInteractions(Interactable interactable, TimeLoopType loopType) {
             Window window = (Window) interactable.ContextComponent;
             if (loopType == TimeLoopType.Mitigation) {
-                Find.State(out BuildingState buildingState);
-                bool isActive = buildingState.EnabledPassages.IsSet(window.PassageIndex);
-                InteractionQuery.SetSecondaryAction(isActive ? InteractVerb.Close : InteractVerb.Open);
+                PassageUtility.GenerateMitigationActions(window.LinkedPassage);
+            }
+        }
+
+        static private InteractionIconOverride QueryIcon(Interactable interactable, InteractVerb verb, StringHash32 context) {
+            switch (verb) {
+                case InteractVerb.Open:
+                    return InteractionIconOverride.ClosedWindow;
+                case InteractVerb.Close:
+                    return InteractionIconOverride.OpenWindow;
+                default:
+                    return InteractionIconOverride.Inherit;
             }
         }
 
         static private void PostInteract(Interactable interactable, InteractVerb verb, StringHash32 context) {
             Window window = (Window) interactable.ContextComponent;
-
-            switch(verb) {
-                case InteractVerb.Close:
-                case InteractVerb.Open: {
-                    ScheduleScript.OverridePassageState(window.LinkedPassage.Id, verb == InteractVerb.Open);
-                    break;
-                }
+            if (PassageUtility.HandleActions(window.LinkedPassage, verb, context)) {
+                return;
             }
         }
     }

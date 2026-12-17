@@ -213,7 +213,7 @@ namespace Airborne
                     {
                         // get data from specifierId lookup
                         int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
-                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][timeState.CurrentHourIndex];
+                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][i];
                         TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
@@ -223,7 +223,7 @@ namespace Airborne
                         var feature = buildingManifest.Features[featureIndex];
                         VTSFeatureData featureData = new VTSFeatureData();
                         featureData.FeatureId = specifierId;
-                        featureData.IsEnabled = inventory.Features[featureIndex].RecordedActivationStates << i == 1;
+                        featureData.IsEnabled = (inventory.Features[featureIndex].RecordedActivationStates & (1 << i)) != 0;
                         featureData.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, feature.ParentRoom.Id);
                         featureData.IsHiddenOrNotDefined = !inventory.FeaturesObserved[featureIndex];
                         TimelineSlotUtility.PopulateFeatureData(slot, notebook.CurrFeatureDataAllocations[i], featureData);
@@ -232,7 +232,7 @@ namespace Airborne
                     {
                         // TODO: get data from specifierId lookup
                         VTSMeterData meterData = new VTSMeterData();
-                        int currHourIndex = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
+                        int currHourIndex = i;
                         meterData.MeterId = specifierId;
                         var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
                         int pollutantIndex = meterContext.PollutantIndex;

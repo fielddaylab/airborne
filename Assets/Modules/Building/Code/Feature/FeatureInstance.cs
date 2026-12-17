@@ -1,4 +1,6 @@
+using Airborne.Inventory;
 using Airborne.Map;
+using Airborne.Observation;
 using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Schedule;
@@ -28,7 +30,6 @@ namespace Airborne.Building {
 
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
-        public bool DefaultLocked;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
@@ -69,8 +70,17 @@ namespace Airborne.Building {
     }
 
     static public partial class FeatureUtility {
-        static public void GenerateFeatureMitigationActions(FeatureInstance feature) {
-            bool isEnabled = Find.State<BuildingState>().EnabledFeatures[feature.Index];
+        /// <summary>
+        /// Generates actions for mitigation.
+        /// </summary>
+        static public void GenerateMitigationActions(FeatureInstance feature) {
+            Find.State(out BuildingState buildingState);
+            if (buildingState.LockedFeatures.IsSet(feature.Index)) {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Look);
+                return;
+            }
+
+            bool isEnabled = buildingState.EnabledFeatures[feature.Index];
             if (isEnabled) {
                 InteractionQuery.SetPrimaryAction(InteractVerb.Close);
             } else {
@@ -78,10 +88,37 @@ namespace Airborne.Building {
             }
         }
 
-        static public bool HandleFeatureMitigationActions(FeatureInstance feature, InteractVerb verb, StringHash32 contextId) {
+        /// <summary>
+        /// Executes interactions.
+        /// </summary>
+        static public bool HandleInteractions(FeatureInstance feature, InteractVerb verb, StringHash32 contextId) {
             if (verb == InteractVerb.Open || verb == InteractVerb.Close) {
                 Find.State(out BuildingState building, out ActorScheduler scheduler, out TimeState time);
-                ScheduleScript.OverrideFeatureState(feature.Id, verb == InteractVerb.Open);
+                if (!building.LockedFeatures.IsSet(feature.Index)) {
+                    ScheduleScript.OverrideFeatureState(feature.Id, verb == InteractVerb.Open);
+                }
+                return true;
+            }
+
+            if (verb == InteractVerb.Observe) {
+                Find.State(out Notebook notebook, out BuildingManifest buildingMan, out ActorScheduler scheduler, out TimeState state);
+                Find.State(out BuildingState buildState, out InventoryState inventory, out ScrubbableTimeState scrubState);
+                Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
+                NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, PageCategoryId.Feature, feature.Id);
+                ObservationUtility.OpenObservation(feature.GetComponent<Observable>());
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Marks a feature as observed.
+        /// </summary>
+        static public bool MarkObservation(FeatureInstance feature, InventoryState inventoryState) {
+            if (!inventoryState.FeaturesObserved.IsSet(feature.Index)) {
+                inventoryState.FeaturesObserved.Set(feature.Index);
+                inventoryState.DirtyBits |= InventoryDirtyFlags.Features;
                 return true;
             }
 

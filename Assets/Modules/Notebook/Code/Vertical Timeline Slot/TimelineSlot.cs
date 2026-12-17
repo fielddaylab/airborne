@@ -1,6 +1,6 @@
 using Airborne.Building;
-using Airborne.Features;
 using Airborne.Schedule;
+using BeauRoutine;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -83,9 +83,10 @@ namespace Airborne
             PopulateDataCommon(slot, displayBase);
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
 
-            var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
-            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
-            featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
+            Find.State(out BuildingManifest manifest);
+            FeatureInstance feature = BuildingLookup.GetFeatureInstance(manifest, BuildingLookup.GetFeatureIndex(manifest, data.FeatureId));
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, feature.MapElement.ActiveStateColors.On, feature.MapElement.ActiveStateColors.Off);
+            featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? feature.MapElement.ActiveStateIcons.On : feature.MapElement.ActiveStateIcons.Off;
 
             SetDisplayVisibleCommon(slot, displayBase, !data.IsHiddenOrNotDefined);
 
@@ -109,16 +110,17 @@ namespace Airborne
 
             // TODO: set room icon (wait for RoomInstance to be fully defined)
             RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
-            slot.RightIcon.sprite = null;
+            slot.RightIcon.sprite = room.MapElement.DefaultIcon;
         }
 
         public static void UpdateFeatureToggle(StringHash32 featureId, VTSDataDisplayBase displayBase, bool newLog) {
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
             Assert.NotNull(featureDisplay, "Invalid VTSDataDisplay");
             featureDisplay.Toggle.SetToggleState(newLog);
-            
-            var asset = Find.NamedAsset<FeatureDefinition>(featureId);
-            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+
+            Find.State(out BuildingManifest manifest);
+            FeatureInstance feature = BuildingLookup.GetFeatureInstance(manifest, BuildingLookup.GetFeatureIndex(manifest, featureId));
+            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, feature.MapElement.ActiveStateColors.On, feature.MapElement.ActiveStateColors.Off);
         }
 
         public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {

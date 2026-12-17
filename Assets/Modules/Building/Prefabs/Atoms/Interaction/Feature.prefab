@@ -44,7 +44,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 43
+  m_SortingOrder: 563
   m_SortAtRoot: 0
 --- !u!114 &9209759817423668151
 MonoBehaviour:
@@ -339,6 +339,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1321502938249682331}
+    - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1284538369981940163}
+    - targetCorrespondingSourceObject: {fileID: 2219357870296741069, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1332883180853027427}
   m_SourcePrefab: {fileID: 100100000, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}
 --- !u!1 &1715068951440490137 stripped
 GameObject:
@@ -381,7 +387,32 @@ MonoBehaviour:
   ParentRoom: {fileID: 0}
   Flags: 0
   Contributions: []
-  DefaultLocked: 0
+--- !u!114 &1284538369981940163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715068951440490137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018868ce5c724969a40d62effe6a8abd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  View: {fileID: 0}
+--- !u!114 &1332883180853027427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715068951440490137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff3135719b9151f4ba0046cb3eaad876, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CanToggleFromHere: 1
 --- !u!4 &5470975280270350722 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4822606576371979222, guid: b714b3721adc5354a9b1e03dc7c84dff, type: 3}

@@ -929,6 +929,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 910281373}
     m_Modifications:
+    - target: {fileID: 541916702079563071, guid: 3c035ca97374d01469e50c744183a1f5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 541916702079563071, guid: 3c035ca97374d01469e50c744183a1f5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 541916702079563071, guid: 3c035ca97374d01469e50c744183a1f5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.7
+      objectReference: {fileID: 0}
     - target: {fileID: 1715068951440490137, guid: 3c035ca97374d01469e50c744183a1f5, type: 3}
       propertyPath: m_Name
       value: Thermostat
@@ -999,6 +1011,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5470975280270350722, guid: 3c035ca97374d01469e50c744183a1f5, type: 3}
   m_PrefabInstance: {fileID: 442302851}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &470455461 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1222921214353854220, guid: cd49244478c10b646ba9b01b8daa0128, type: 3}
+  m_PrefabInstance: {fileID: 6910756}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7abe19869d34dbd87dd5633840568dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &525175486 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3234015416099954093, guid: 29c0d3524d6d0a24f87a98eb6d2c5d65, type: 3}
@@ -1024,6 +1047,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.32
       objectReference: {fileID: 0}
+    - target: {fileID: 1284538369981940163, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: View
+      value: 
+      objectReference: {fileID: 470455461}
     - target: {fileID: 1321502938249682331, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: Contributions.Array.size
       value: 1
@@ -1528,6 +1555,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.08
       objectReference: {fileID: 0}
+    - target: {fileID: 1284538369981940163, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: View
+      value: 
+      objectReference: {fileID: 470455461}
     - target: {fileID: 1321502938249682331, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: Contributions.Array.size
       value: 1
@@ -2808,6 +2839,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 621810857}
     m_Modifications:
+    - target: {fileID: 1284538369981940163, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: View
+      value: 
+      objectReference: {fileID: 470455461}
     - target: {fileID: 1321502938249682331, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: Contributions.Array.size
       value: 1
