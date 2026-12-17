@@ -214,7 +214,7 @@ namespace Airborne
                         // get data from specifierId lookup
                         int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
                         ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][i];
-                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData);
+                        TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData, residentIndex, i);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)
                     {
@@ -230,24 +230,20 @@ namespace Airborne
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Meter)
                     {
-                        // TODO: get data from specifierId lookup
+                        // get data from specifierId lookup
                         VTSMeterData meterData = new VTSMeterData();
-                        int currHourIndex = i;
                         meterData.MeterId = specifierId;
                         var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
                         int pollutantIndex = meterContext.PollutantIndex;
                         meterData.RoomIndex = meterContext.RoomIndex;
                         RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
-                        var currRoomLevel = roomLevels[currHourIndex];
+                        var currRoomLevel = roomLevels[i];
                         meterData.Measurement = currRoomLevel[pollutantIndex];
                         meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
                         // meterData.IsHiddenOrNotDefined = false; // TODO
 
                         TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);
                     }
-
-                    // TODO: reset location icons based on inventory state
-
                 }
             }
 
