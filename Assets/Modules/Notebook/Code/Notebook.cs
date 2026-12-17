@@ -280,7 +280,9 @@ namespace Airborne
 
             foreach (var kvp in notebook.PageLookup)
             {
-                kvp.Value.gameObject.SetActive(kvp.Key == category);
+                if (kvp.Value.Visuals != null) {
+                    kvp.Value.Visuals.SetActive(kvp.Key == category);
+                }
             }
 
             if (category == PageCategoryId.Pollutant)

@@ -441,6 +441,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PageCategoryId: 1
   Flags: -1
+  Visuals: {fileID: 0}
   PrimaryHeader: 
   SecondaryHeader: 
 --- !u!1 &2794577070517447171
@@ -493,6 +494,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PageCategoryId: 3
   Flags: -1
+  Visuals: {fileID: 0}
   PrimaryHeader: 
   SecondaryHeader: 
 --- !u!1 &4068024652906770441
@@ -545,6 +547,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PageCategoryId: 2
   Flags: -1
+  Visuals: {fileID: 0}
   PrimaryHeader: 
   SecondaryHeader: 
 --- !u!1 &4137403855033420206
@@ -1858,6 +1861,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4908033585298617331}
     m_Modifications:
+    - target: {fileID: 1045152104861292019, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970749463221559625, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
+      propertyPath: Visuals
+      value: 
+      objectReference: {fileID: 2488260866480620817}
     - target: {fileID: 7028107069390572216, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1939,6 +1950,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
+--- !u!1 &2488260866480620817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1045152104861292019, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
+  m_PrefabInstance: {fileID: 3173124992226758882}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &5585007224829827674 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7028107069390572216, guid: 611b2fcabdc3d7444a640b2f771f1556, type: 3}
@@ -2104,6 +2120,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7036050098416461714, guid: 3150de48fa6478d44ac5cdce99a30339, type: 3}
+      propertyPath: Visuals
+      value: 
+      objectReference: {fileID: 5693232914244596696}
     - target: {fileID: 9113763636186837232, guid: 3150de48fa6478d44ac5cdce99a30339, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2128,6 +2148,11 @@ PrefabInstance:
 --- !u!224 &3095386048253553202 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2249287599321443224, guid: 3150de48fa6478d44ac5cdce99a30339, type: 3}
+  m_PrefabInstance: {fileID: 3873682898135843242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5693232914244596696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8845205155566121586, guid: 3150de48fa6478d44ac5cdce99a30339, type: 3}
   m_PrefabInstance: {fileID: 3873682898135843242}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5355774044656042855

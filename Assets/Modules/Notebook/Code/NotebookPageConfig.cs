@@ -38,6 +38,8 @@ namespace Airborne
         public PageCategoryId PageCategoryId;
         public NotebookPageFlags Flags;
 
+        public GameObject Visuals;
+
         public string PrimaryHeader;
         public string SecondaryHeader;
     }
