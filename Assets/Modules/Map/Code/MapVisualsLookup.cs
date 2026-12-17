@@ -29,6 +29,9 @@ namespace Airborne
         public Color O3Color;
         public Color VOCColor;
         public Color NOXColor;
+
+        public Sprite DefaultResidentIcon;
+        public Sprite DefaultPassageIcon;
     }
 
     public static class MapVisualsLookupUtility

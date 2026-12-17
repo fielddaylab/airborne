@@ -18,6 +18,8 @@ namespace Airborne
         public Image SlotBG;
 
         public InteractableIcon Display;
+
+        public CanvasGroup Fader;
     }
 
     public static partial class DragUtility
@@ -28,18 +30,22 @@ namespace Airborne
             if (toInsert.TheoryDataType != receiver.AcceptedDataType) { return; }
             if (receiver.IsLocked) { return; }
 
+            // TODO: use TheoryCreationUtility for SetEvidence, SetSource
+
+            // TODO: differentiate between source slot and evidence slots (currently just works for evidence slots)
+
             // populate receiver
             DragUtility.ReplicateIconData(toInsert, receiver.Display);
 
             // Load data into TheoryState question data at correct slot
-            var questionData = theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex];
+            var questionData = theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex];
 
             // modify question data
             int objIndex = InteractableIconUtility.GetIndexOfInteractable(manifest, toInsert);
             var evidenceData = TheoryEvidence.Create(receiver.AcceptedDataType, objIndex, currHour);
 
             questionData[receiver.SlotIndex] = evidenceData;
-            theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex] = questionData;
+            theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex] = questionData;
         }
 
         public static void SetAcceptedDataType(DragReceiver receiver, BuildingObjectType dataType)

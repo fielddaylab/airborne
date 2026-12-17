@@ -20,6 +20,7 @@ namespace Airborne.Theory {
         [NonSerialized] public TheoryQuestionData[] TheoryQuestions;
         [NonSerialized] public byte ConfirmedTheoryQuestionsMask;
 
+        [NonSerialized] public TheoryQuestionData[] SubmittedTheoryAnswers; // pending or checked (not empty)
         public int SelectedQuestionIndex;
     }
 }

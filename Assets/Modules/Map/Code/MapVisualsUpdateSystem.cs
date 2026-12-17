@@ -26,7 +26,7 @@ namespace Airborne
                     .ReadShared<InventoryState>()
                     .ReadShared<ScrubbableTimeState>()
                     .ReadWriteShared<MapVisualsPools>()
-                    .ReadWriteShared<MapVisualsLookup>()
+                    .ReadShared<MapVisualsLookup>()
             );
         }
 
@@ -99,17 +99,32 @@ namespace Airborne
                     }
                 }
 
-                // update meters and pollutants
-                for (int i = 0; i < inventory.Rooms.Length; i++)
+                // update meters
+                for (int i = 0; i < buildingState.Meters.Length; i++)
                 {
-                    RecordedRoomLevels roomLevels = inventory.Rooms[i].RoomLevels;
+                    int roomIndex = buildingState.Meters[i].RoomIndex;
+
+                    if (roomIndex == BuildingConsts.NullIndex) { continue; }
+
+                    RecordedRoomLevels roomLevels = inventory.Rooms[roomIndex].RoomLevels;
                     var currRoomLevel = roomLevels[currHourIndex];
 
                     StringHash32 meterId;
                     for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
                     {
-                        meterId = MapVisualsUtility.ConstructMeterId(i, p);
-                        MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], i);
+                        meterId = MapVisualsUtility.ConstructMeterId(roomIndex, p);
+                        MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], roomIndex, i);
+                    }
+                }
+
+                // update pollutants
+                for (int i = 0; i < inventory.Rooms.Length; i++)
+                {
+                    RecordedRoomLevels roomLevels = inventory.Rooms[i].RoomLevels;
+                    var currRoomLevel = roomLevels[currHourIndex];
+
+                    for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
+                    {
                         MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, inventory, buildingManifest, currHourIndex, p, currRoomLevel[p]);
                     }
                 }

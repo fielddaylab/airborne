@@ -9,6 +9,7 @@ namespace Airborne
 {
     public class UIMeterDisplay : MonoBehaviour
     {
+        public CanvasGroup Group;
         public Image FrameImg;
         public TMP_Text Label;
         public MeterBlock[] Blocks;

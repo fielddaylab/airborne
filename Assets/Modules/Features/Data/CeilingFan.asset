@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9039bdbe1bd3214480cfef964046ab1, type: 3}
   m_Name: CeilingFan
   m_EditorClassIdentifier: 
-  OnIcon: {fileID: 21300000, guid: 3388360056ff71e4497136da12f49103, type: 3}
-  OffIcon: {fileID: 21300000, guid: 3f61d92b3037a51498c4d59215370b36, type: 3}
+  OnIcon: {fileID: 21300000, guid: 5cf06a9c8bbaec846875c2226a16e555, type: 3}
+  OffIcon: {fileID: 21300000, guid: 1f1a88d23e2c25d439d66e9bfd4f846e, type: 3}
   OnColor: {r: 0.51319313, g: 0.8867924, b: 0.4141153, a: 1}
   OffColor: {r: 0.2735849, g: 0.26713243, b: 0.26713243, a: 1}
