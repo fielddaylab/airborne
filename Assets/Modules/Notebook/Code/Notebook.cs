@@ -79,6 +79,7 @@ namespace Airborne
         public IEnumerator<WorkSlicer.Result?> Preload()
         {
             NotebookUtility.OpenDefaultPage();
+            NotebookUtility.SetNotebookVisibility(this, false, false);
 
             yield return null;
         }
@@ -103,31 +104,7 @@ namespace Airborne
         
         private void HandleToggleClick()
         {
-            bool isShowing = ToggleButton.GetToggleState();
-            float x = isShowing ? 200f : -8f;
-            
-            var config = Find.GlobalAsset<NotebookUiConfig>();
-            ToggleButton.ImageGraphic.sprite = isShowing ? config.ToggleOn : config.ToggleOff;
-
-            StartCoroutine(SlideTo(new Vector2(x, 0f), 1f));
-        }
-
-        private IEnumerator SlideTo(Vector2 targetPos, float duration)
-        {
-            ToggleButton.Interactable = false;
-            Vector2 startPos = Rect.anchoredPosition;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
-                Rect.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
-                yield return null;
-            }
-
-            Rect.anchoredPosition = targetPos;
-            ToggleButton.Interactable = true;
+            NotebookUtility.ToggleNotebookVisibility(this);
         }
     }
 
@@ -150,6 +127,44 @@ namespace Airborne
                     notebook.PageLookup.Add(pageConfigs[i].PageCategoryId, pageConfigs[i]);
                 }
             }
+        }
+
+        public static void ToggleNotebookVisibility(Notebook notebook)
+        {
+            bool isShowing = notebook.ToggleButton.GetToggleState();
+            SetNotebookVisibility(notebook, !isShowing, true);
+        }
+
+        public static void SetNotebookVisibility(Notebook notebook, bool makeVisible, bool fromClick)
+        {
+            if (!fromClick)
+            {
+                notebook.ToggleButton.SetToggleState(makeVisible);
+            }
+            float x = makeVisible ? -8f: 200f;
+
+            var config = Find.GlobalAsset<NotebookUiConfig>();
+            notebook.ToggleButton.ImageGraphic.sprite = makeVisible ? config.ToggleOn : config.ToggleOff;
+
+            notebook.StartCoroutine(SlideTo(notebook, new Vector2(x, 0f), 1f));
+        }
+
+        private static IEnumerator SlideTo(Notebook notebook, Vector2 targetPos, float duration)
+        {
+            notebook.ToggleButton.Interactable = false;
+            Vector2 startPos = notebook.Rect.anchoredPosition;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                notebook.Rect.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
+                yield return null;
+            }
+
+            notebook.Rect.anchoredPosition = targetPos;
+            notebook.ToggleButton.Interactable = true;
         }
 
         public static void HandleReturnClicked()

@@ -163,7 +163,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Standalone: com.DefaultCompany.airborne
+    Standalone: com.Field-Day-Lab.Airborne
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -654,7 +654,7 @@ PlayerSettings:
   webGLMemoryGeometricGrowthCap: 96
   webGLPowerPreference: 2
   scriptingDefineSymbols:
-    Standalone: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING
+    Standalone: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING;ENABLE_TEXTMESHPRO
     WebGL: OGD_SURVEY_CUSTOMTMP;FIELD_DAY_INCLUDE_SCRIPTING;ENABLE_TEXTMESHPRO
   additionalCompilerArguments: {}
   platformArchitecture: {}
