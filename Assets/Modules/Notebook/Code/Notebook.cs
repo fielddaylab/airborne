@@ -14,13 +14,12 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using FieldDay.UI.Widgets;
 using BeauRoutine;
 using System.Collections;
 
 namespace Airborne
 {
-    public class Notebook : SharedStateComponent, IRegistrationCallbacks
+    public class Notebook : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
         public Image HeaderIcon;
         public TMP_Text PrimaryHeaderText;
@@ -37,6 +36,7 @@ namespace Airborne
 
         public RectTransform Rect;
         public GuiButton ToggleButton;
+        public GuiButton ReturnButton;
 
         public VerticalTimeline VerticalTimeline;
 
@@ -57,6 +57,7 @@ namespace Airborne
                 tab.ClickGroup.OnClick.RemoveAllListeners();
             }
             ToggleButton.OnClick.RemoveListener(HandleToggleClick);
+            ReturnButton.OnClick.RemoveAllListeners();
         }
 
         public void OnRegister()
@@ -71,6 +72,15 @@ namespace Airborne
            
             Assert.NotNull(ToggleButton);
             ToggleButton.OnClick.AddListener(HandleToggleClick);
+            ReturnButton.OnClick.AddListener(NotebookUtility.HandleReturnClicked);
+
+        }
+
+        public IEnumerator<WorkSlicer.Result?> Preload()
+        {
+            NotebookUtility.OpenDefaultPage();
+
+            yield return null;
         }
 
         #endregion // IRegistration
@@ -142,6 +152,11 @@ namespace Airborne
             }
         }
 
+        public static void HandleReturnClicked()
+        {
+            OpenDefaultPage();
+        }
+
         public static void OpenPage(Notebook notebook,
                                     BuildingManifest buildingManifest,
                                     ActorScheduler actorScheduler,
@@ -154,6 +169,43 @@ namespace Airborne
                                     PageCategoryId pageCategoryId,
                                     StringHash32 specifierId)
         {
+# region MERGED LOGIC FROM DisplayPage()
+            if (!notebook.PageLookup.TryGetValue(pageCategoryId, out var config))
+            {
+                Debug.LogError("[Notebook] No page config for " + pageCategoryId);
+                return;
+            }
+
+            foreach (var kvp in notebook.PageLookup)
+            {
+                if (kvp.Value.Visuals != null)
+                {
+                    kvp.Value.Visuals.SetActive(kvp.Key == pageCategoryId);
+                }
+            }
+
+            if (pageCategoryId == PageCategoryId.Pollutant)
+            {
+                PollutantPage page = config.GetComponentInChildren<PollutantPage>(true);
+
+                if (page != null)
+                {
+                    page.gameObject.SetActive(true);
+                    PollutantPageUtility.InitPollutantPage(page);
+                }
+                else
+                {
+                    Debug.LogError("[Notebook] Pollutant page config is missing a PollutantPage component.");
+                }
+            }
+
+            NotebookPageFlags flags = config.Flags;
+
+            VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
+            bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
+            notebook.HeaderGroup.SetActive(!isMitigation && pageCategoryId != PageCategoryId.Pollutant);
+# endregion // MERGED LOGIC
+
             if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
             if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
@@ -208,6 +260,9 @@ namespace Airborne
             }
 
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (pageConfig.Flags & NotebookPageFlags.Timeline) != 0);
+
+            bool onHomePage = GetDefaultPage(notebook, notebook.LastLoopType) == notebook.CurrCategoryId;
+            notebook.ReturnButton.gameObject.SetActive(!onHomePage);
         }
 
         public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
@@ -224,51 +279,35 @@ namespace Airborne
             }
         }
 
-        public static void DisplayPage(Notebook notebook, PageCategoryId category, TimeState timeState)
+        public static void OpenDefaultPage()
         {
-            if (!notebook.PageLookup.TryGetValue(category, out var config))
-            {
-                Debug.LogError("[Notebook] No page config for " + category);
-                return;
-            }
+            Find.State(out Notebook notebook);
+            Find.State(out TimeState timeState);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out ActorScheduler actorScheduler);
+            Find.State(out BuildingState buildingState);
+            Find.State(out InventoryState inventory);
+            Find.State(out ScrubbableTimeState scrubTimeState);
+            Find.State(out MapVisualsLookup visualsLookup);
+            Find.State(out MapVisualsState visualsState);
 
-            foreach (var kvp in notebook.PageLookup)
-            {
-                if (kvp.Value.Visuals != null) {
-                    kvp.Value.Visuals.SetActive(kvp.Key == category);
-                }
-            }
-
-            if (category == PageCategoryId.Pollutant)
-            {
-                PollutantPage page = config.GetComponentInChildren<PollutantPage>(true);
-
-                if (page != null)
-                {
-                    page.gameObject.SetActive(true);
-                    PollutantPageUtility.InitPollutantPage(page);
-                }
-                else
-                {
-                    Debug.LogError("[Notebook] Pollutant page config is missing a PollutantPage component.");
-                }
-            }
-
-            NotebookPageFlags flags = config.Flags;
-
-            VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
-            bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
-            notebook.HeaderGroup.SetActive(!isMitigation && category != PageCategoryId.Pollutant);
-            //notebook.TabGroup.SetActive(isMitigation);
-
-            notebook.CurrCategoryId = category;
-        }
-
-        public static void OpenDefaultPage(Notebook notebook, TimeState timeState)
-        {
             notebook.DefaultPage = GetDefaultPage(notebook, notebook.LastLoopType);
-            DisplayPage(notebook, notebook.DefaultPage, timeState);
+            OpenPage(notebook,
+                     buildingManifest,
+                     actorScheduler,
+                     timeState,
+                     buildingState,
+                     inventory,
+                     scrubTimeState,
+                     visualsLookup,
+                     visualsState,
+                     notebook.DefaultPage,
+                     default
+            );
+
             notebook.CurrSpecifierId = default;
+
+            notebook.ReturnButton.gameObject.SetActive(false);
         }
 
         public static void RefreshTimeline()

@@ -1,4 +1,5 @@
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
@@ -74,16 +75,59 @@ namespace Airborne
             filesCanvas.OpenGroup.blocksRaycasts = filesCanvas.IsOpen;
             filesCanvas.OpenGroup.interactable = filesCanvas.IsOpen;
 
-            Notebook notebook = Find.State<Notebook>();
-            TimeState timeState = Find.State<TimeState>();
-            NotebookUtility.DisplayPage(notebook, PageCategoryId.Pollutant, timeState);
+            Find.State(out Notebook notebook);
+            Find.State(out TimeState timeState);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out ActorScheduler actorScheduler);
+            Find.State(out BuildingState buildingState);
+            Find.State(out InventoryState inventory);
+            Find.State(out ScrubbableTimeState scrubTimeState);
+            Find.State(out MapVisualsLookup visualsLookup);
+            Find.State(out MapVisualsState visualsState);
+            
+
+            NotebookUtility.OpenPage(notebook,
+                     buildingManifest,
+                     actorScheduler,
+                     timeState,
+                     buildingState,
+                     inventory,
+                     scrubTimeState,
+                     visualsLookup,
+                     visualsState,
+                     PageCategoryId.Pollutant,
+                     default
+            );
 
             if (filesCanvas.IsOpen)
             {
-                NotebookUtility.DisplayPage(notebook, PageCategoryId.Pollutant, timeState);
-            } else
+                NotebookUtility.OpenPage(notebook,
+                         buildingManifest,
+                         actorScheduler,
+                         timeState,
+                         buildingState,
+                         inventory,
+                         scrubTimeState,
+                         visualsLookup,
+                         visualsState,
+                         PageCategoryId.Pollutant,
+                         default
+                );
+            }
+            else
             {
-                NotebookUtility.DisplayPage(notebook, PageCategoryId.Goal, timeState);
+                NotebookUtility.OpenPage(notebook,
+                         buildingManifest,
+                         actorScheduler,
+                         timeState,
+                         buildingState,
+                         inventory,
+                         scrubTimeState,
+                         visualsLookup,
+                         visualsState,
+                         PageCategoryId.Goal,
+                         default
+                );
             }
         }
 

@@ -7,6 +7,7 @@ using FieldDay.UI.Widgets;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace Airborne
@@ -34,6 +35,8 @@ namespace Airborne
 
         public SimpleLayoutGroup QuestionLayout;
         public GuiButton[] QuestionSelectionBtns;
+
+        public TMP_Text QuestionText;
 
         public SimpleLayoutGroup EvidenceLayout;
         public DragReceiver[] EvidenceSlots;

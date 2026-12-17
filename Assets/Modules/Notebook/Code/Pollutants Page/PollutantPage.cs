@@ -130,6 +130,8 @@ namespace Airborne
             page.SensorySignsText.SetText(definition.SensorySigns);
             PopulateSources(page, definition.FeatureSources);
             PopulateSymptoms(page, definition.Symptoms);
+
+            // TODO: set TheoryCreationUtility.SelectPollutant here or when clicking to start creating a theory
         }
 
         private static void PopulateSources(PollutantPage page, FeatureMask mask)
