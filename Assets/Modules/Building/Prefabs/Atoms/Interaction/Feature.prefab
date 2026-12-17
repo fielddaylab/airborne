@@ -44,7 +44,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 563
+  m_SortingOrder: 43
   m_SortAtRoot: 0
 --- !u!114 &9209759817423668151
 MonoBehaviour:
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Root: {fileID: 6787833016849258476}
-  IsStatic: 0
+  IsStatic: 1
 --- !u!1 &5345907151530898101
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,6 +368,13 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
+  ActiveStateColors:
+    On:
+      serializedVersion: 2
+      rgba: 0
+    Off:
+      serializedVersion: 2
+      rgba: 0
 --- !u!114 &1321502938249682331
 MonoBehaviour:
   m_ObjectHideFlags: 0

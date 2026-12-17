@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1062368449080700003}
   - component: {fileID: 1331753118866028165}
   - component: {fileID: 2780482588093814827}
+  - component: {fileID: 397770220161093518}
   m_Layer: 5
   m_Name: FeatureObservationCanvas
   m_TagString: Untagged
@@ -132,6 +133,21 @@ MonoBehaviour:
     m_HashValue: 0
   m_Raycasters:
   - {fileID: 1331753118866028165}
+--- !u!114 &397770220161093518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249360549732963047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7abe19869d34dbd87dd5633840568dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CloseButton: {fileID: 8638374052867157483}
+  EnabledView: {fileID: 24002128733205757}
+  DisabledView: {fileID: 2667978629283777191}
 --- !u!1001 &8069653167478741673
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229,8 +245,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 26e43efbd1e1f294bb89da251fe6dea8, type: 3}
+--- !u!1 &24002128733205757 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8045802789094551124, guid: 26e43efbd1e1f294bb89da251fe6dea8, type: 3}
+  m_PrefabInstance: {fileID: 8069653167478741673}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2667978629283777191 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5403117376716017678, guid: 26e43efbd1e1f294bb89da251fe6dea8, type: 3}
+  m_PrefabInstance: {fileID: 8069653167478741673}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8061296811033841582 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 9658592223581447, guid: 26e43efbd1e1f294bb89da251fe6dea8, type: 3}
   m_PrefabInstance: {fileID: 8069653167478741673}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8638374052867157483 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1737406096931567426, guid: 26e43efbd1e1f294bb89da251fe6dea8, type: 3}
+  m_PrefabInstance: {fileID: 8069653167478741673}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906fb8621338e4a4aad55f85580e6292, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

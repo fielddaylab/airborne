@@ -24,13 +24,17 @@ namespace Airborne.Building {
             Game.Components?.Deregister(this);
         }
 
-        public IEnumerator<WorkSlicer.Result?> Preload() {
+        public void Refresh() {
             this.CacheComponent(ref CachedSorting);
             if (!Root) {
                 Root = transform;
             }
 
             CachedSorting.sortingOrder = CalculateDepth(Root.position.y);
+        }
+
+        public IEnumerator<WorkSlicer.Result?> Preload() {
+            Refresh();
             if (IsStatic) {
                 enabled = false;
             }

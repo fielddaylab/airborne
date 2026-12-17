@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1942935380562700253
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8752172053255785982}
+  m_Layer: 0
+  m_Name: MeterPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &8752172053255785982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1942935380562700253}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3527068422981750366}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8088925883094147397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -136,6 +167,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5235631265185188941, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2963369876088454284}
+    - targetCorrespondingSourceObject: {fileID: 5235631265185188941, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8752172053255785982}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3249297617352869597, guid: 128dbb9f5d08d20439cb20e59bd602d8, type: 3}
       insertIndex: -1
@@ -558,6 +592,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184f4e0c44c158f4991517d9f54f6670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_MeterPrefab: {fileID: 1506263824743327307, guid: 085a49d4eb7c1e44f8a46e2191cf4213, type: 3}
+  m_MeterRoot: {fileID: 8752172053255785982}
   RoomBounds: []
   RoomNames: []
   ResidentNames: []
@@ -571,6 +607,7 @@ MonoBehaviour:
   Passages: []
   Items: []
   Clues: []
+  Meters: []
   NamesHash: 0
 --- !u!114 &2642148989387065698
 MonoBehaviour:
@@ -626,4 +663,4 @@ MonoBehaviour:
   Pollutants:
   - m_HashValue: 96576166
   MaxMeters: 4
-  TheoryQuestions: 
+  TheoryQuestions: 000203
