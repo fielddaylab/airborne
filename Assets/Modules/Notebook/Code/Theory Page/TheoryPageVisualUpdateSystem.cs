@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Player;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
@@ -70,10 +71,8 @@ namespace Airborne
 
                     // fill slots according to question data
                     bool submitted = theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex][i].Type != BuildingObjectType.None;
-                    theoryPage.EvidenceSlots[i].Display.PrimaryImage = null;
-                    theoryPage.EvidenceSlots[i].Display.SecondaryImage = null;
-                    theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 0;
-                    theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = false;
+                    InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].Display, true);
+                    InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].Display, false);
 
                     if (submitted)
                     {
@@ -101,8 +100,8 @@ namespace Airborne
 
                                 UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].Display.SubDisplay, mapVisualsLookup, meterState.PollutantIndex, measuredPollutantLevel);
 
-                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 1;
-                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = true;
+                                InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].Display, false);
+                                InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].Display, true);
                                 break;
                             default:
                                 break;
@@ -133,8 +132,8 @@ namespace Airborne
 
                                 UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].Display.SubDisplay, mapVisualsLookup, theoryState.SelectedPollutantIndex, measuredPollutantLevel);
 
-                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 1;
-                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = true;
+                                InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].Display, false);
+                                InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].Display, true);
                                 break;
                             default:
                                 break;

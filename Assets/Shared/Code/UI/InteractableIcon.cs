@@ -61,5 +61,22 @@ namespace Airborne
 
             return -1;
         }
+
+        public static void SetMainDisplayActive(InteractableIcon interactable, bool active)
+        {
+            interactable.PrimaryImage.enabled = active;
+            if (interactable.SecondaryImage != null) {
+                interactable.SecondaryImage.enabled = active;
+            }
+        }
+
+        public static void SetSubDisplayActive(InteractableIcon interactable, bool active)
+        {
+            if (interactable.SubDisplay == null) { return; }
+
+            interactable.SubDisplay.Group.alpha = active ? 1 : 0;
+            interactable.SubDisplay.Group.blocksRaycasts = active;
+            interactable.SubDisplay.Group.interactable = active;
+        }
     }
 }

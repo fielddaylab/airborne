@@ -83,6 +83,7 @@ namespace Airborne
             PopulateDataCommon(slot, displayBase);
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
 
+            // TODO: change this line to look up icons / colors from SourceVisualConfig
             var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
             featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
             featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;

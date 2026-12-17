@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Player;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
@@ -154,6 +155,8 @@ namespace Airborne
         public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
         {
             var interactable = visualsState.ObjectLookup[residentId];
+            InteractableIconUtility.SetMainDisplayActive(interactable, true);
+            InteractableIconUtility.SetSubDisplayActive(interactable, false);
 
             // update resident location
             visualsState.AllMapRooms[timeBlock.RoomIndex].ResidentsToAccommodate.Add(residentId);
@@ -167,13 +170,15 @@ namespace Airborne
             }
             else
             {
-                interactable.SecondaryImage = null;
+                interactable.SecondaryImage.enabled = false;
             }
         }
 
         public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled, FeatureIconSet iconSet)
         {
             var interactable = visualsState.ObjectLookup[featureId];
+            InteractableIconUtility.SetMainDisplayActive(interactable, true);
+            InteractableIconUtility.SetSubDisplayActive(interactable, false);
 
             // update features on/off
             interactable.PrimaryImage.sprite = isEnabled ? iconSet.On : iconSet.Off;
@@ -190,6 +195,9 @@ namespace Airborne
             }
 
             var interactable = visualsState.ObjectLookup[passageId];
+
+            InteractableIconUtility.SetMainDisplayActive(interactable, true);
+            InteractableIconUtility.SetSubDisplayActive(interactable, false);
 
             // update passage open/closed
             var passage = interactable.GetComponent<MapPassage>();
@@ -242,6 +250,9 @@ namespace Airborne
             {
                 var interactable = visualsState.ObjectLookup[meterId];
 
+                InteractableIconUtility.SetMainDisplayActive(interactable, false);
+                InteractableIconUtility.SetSubDisplayActive(interactable, true);
+
                 if (meterReadingAtCurrTimeExists)
                 {
                     // update the pooled visual to match this time step reading
@@ -269,6 +280,9 @@ namespace Airborne
                     newContext.RoomIndex = roomIndex;
                     newContext.MeterIndex = meterIndex;
                     visualsState.MeterPollutantLookup.Add(meterId, newContext);
+
+                    InteractableIconUtility.SetMainDisplayActive(newInteractable, false);
+                    InteractableIconUtility.SetSubDisplayActive(newInteractable, true);
 
                     // Populate data and position in scene
                     PopulateMeterDisplay(newInteractable, lookup, visualsState, pollutantIndex, pollutantLevel, roomIndex, meterId);
