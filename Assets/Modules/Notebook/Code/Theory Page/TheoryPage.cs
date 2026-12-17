@@ -90,6 +90,8 @@ namespace Airborne
             theoryPage.DiscardGroup.blocksRaycasts = false;
             theoryPage.DiscardGroup.interactable = false;
 
+            // TODO: use TheoryCreationUtility for ClearEvidence
+
             // actually discard theory data and refresh visuals
             var theoryState = Find.State<TheoryState>();
             theoryState.SelectedPollutantIndex = -1;

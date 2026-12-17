@@ -30,6 +30,10 @@ namespace Airborne
             if (toInsert.TheoryDataType != receiver.AcceptedDataType) { return; }
             if (receiver.IsLocked) { return; }
 
+            // TODO: use TheoryCreationUtility for SetEvidence, SetSource
+
+            // TODO: differentiate between source slot and evidence slots (currently just works for evidence slots)
+
             // populate receiver
             DragUtility.ReplicateIconData(toInsert, receiver.Display);
 
