@@ -1,18 +1,22 @@
 using System;
 using System.Collections.Generic;
+using BeauPools;
 using BeauUtil;
+using BeauUtil.Debugger;
 using BeauUtil.UI;
 using FieldDay;
 using FieldDay.Scenes;
 using FieldDay.UI;
 using FieldDay.UI.Widgets;
 using ScriptableBake;
+using TMPro;
 using UnityEngine;
 
 namespace Airborne.Schedule {
     public sealed class TimelinePanel : SharedPanel, IBaked, IScenePreload, ISceneLateInitialize {
         public TimelineFill TimelineFill;
         [HideInInspector] public TimelineChunk[] TimelineChunks;
+        public TMP_Text LoopCountLabel;
         
         [Space]
         public GuiButton PauseButton;
@@ -29,8 +33,10 @@ namespace Airborne.Schedule {
         [NonSerialized] public bool ScrubGrabbed = false;
         
         [NonSerialized] public int HourCount;
+
         [NonSerialized] public int LastKnownHour = -1;
         [NonSerialized] public float LastKnownMinute = -1F;
+        [NonSerialized] public int LastKnownLoopCount = -1;
         
 #if UNITY_EDITOR
         int IBaked.Order { get { return -1001; } }
@@ -55,6 +61,16 @@ namespace Airborne.Schedule {
         public void LateInitialize() {
             Find.State(out TimeScheduler time);
             HourCount = time.HourCount;
+
+            Assert.True(HourCount == TimelineChunks.Length);
+
+            using (PooledStringBuilder psb = PooledStringBuilder.Create()) {
+                for (int i = 0; i < time.HourCount; i++) {
+                    psb.Builder.Clear();
+                    TimeUtility.FormatTime12(psb, TimeUtility.GetClockHour(time, i), TimeFormatFlags.IncludeMinutes);
+                    TimelineChunks[i].Text.SetText(psb);
+                }
+            }
         }
 
         private void PauseTimeListener() {
@@ -75,6 +91,14 @@ namespace Airborne.Schedule {
     }
     
     public static partial class TimelineUtility {
+        public static void SetLoopCount(TimelinePanel timelinePanel, int loopCount) {
+            using(PooledStringBuilder psb = PooledStringBuilder.Create()) {
+                psb.Builder.Append("Loops: ").AppendNoAlloc(loopCount);
+                timelinePanel.LoopCountLabel.SetText(psb);
+            }
+            timelinePanel.LastKnownLoopCount = loopCount;
+        }
+
         public static void SetTimelineMinutes(TimelinePanel timelinePanel, float minutes) {
             float percentage = (timelinePanel.LastKnownHour + minutes / 60F) / timelinePanel.HourCount;
             timelinePanel.LastKnownMinute = minutes;

@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Airborne {
     public class ObservationDebugger : SystemComponent {
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs) {
-            ecs.Register(&Update, new SysUpdate(GameLoopPhase.DebugUpdate, 0), default);
+            //ecs.Register(&Update, new SysUpdate(GameLoopPhase.DebugUpdate, 0), default);
         }
         
         static private void Update(float dt) {

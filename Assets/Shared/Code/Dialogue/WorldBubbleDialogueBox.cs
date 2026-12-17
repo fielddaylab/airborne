@@ -42,6 +42,7 @@ namespace Airborne {
             m_TextDisplay.maxVisibleCharacters = 0;
             Positioning.ResizeToPreferred(m_TextDisplay);
             m_NextButton.gameObject.SetActive(false);
+            m_LayoutGroup.Sync();
         }
 
         void ITypewriterModule.GetTypewriterParameters(out float delayMultiplier, out TypewriterTimingTable timingTable) {

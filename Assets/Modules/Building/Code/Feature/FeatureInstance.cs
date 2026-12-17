@@ -28,6 +28,7 @@ namespace Airborne.Building {
 
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
+        public bool DefaultLocked;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
@@ -65,5 +66,26 @@ namespace Airborne.Building {
         IsPlayerPlaced = 0x02,
         IsMitigation = 0x04,
         AccelerateDiffusion = 0x08,
+    }
+
+    static public partial class FeatureUtility {
+        static public void GenerateFeatureMitigationActions(FeatureInstance feature) {
+            bool isEnabled = Find.State<BuildingState>().EnabledFeatures[feature.Index];
+            if (isEnabled) {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Close);
+            } else {
+                InteractionQuery.SetPrimaryAction(InteractVerb.Open);
+            }
+        }
+
+        static public bool HandleFeatureMitigationActions(FeatureInstance feature, InteractVerb verb, StringHash32 contextId) {
+            if (verb == InteractVerb.Open || verb == InteractVerb.Close) {
+                Find.State(out BuildingState building, out ActorScheduler scheduler, out TimeState time);
+                ScheduleScript.OverrideFeatureState(feature.Id, verb == InteractVerb.Open);
+                return true;
+            }
+
+            return false;
+        }
     }
 }

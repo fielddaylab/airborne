@@ -40,7 +40,7 @@ namespace Airborne.Building {
 #endif // UNITY_EDITOR
     }
 
-    static public partial class BuildingLookup {
+    static public partial class PassageUtility {
 
     }
 }
