@@ -52,5 +52,9 @@ namespace Airborne.Features
         FreshPaint = 1 << FeatureType.FreshPaint
     }
 
+    static public class FeatureNames
+    {
+
+    }
 
 }

@@ -8,13 +8,14 @@ using FieldDay.Collections;
 using FieldDay.Data;
 using UnityEngine;
 using UnityEngine.UI;
+using Airborne.Features;
 
 namespace Airborne.Pollutants {
     [CreateAssetMenu(menuName = "Airborne/Pollutant Definition")]
     public sealed class PollutantDefinition : NamedAsset {
         public PollutantCategory Category;
         public SymptomMask Symptoms;
-        //public SourceMask Sources;
+        public FeatureMask FeatureSources;
         [TextArea] public string SensorySigns;
 
         [Header("Display")]
