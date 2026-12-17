@@ -1,14 +1,16 @@
-using UnityEngine;
-using UnityEngine.UI;
-using Airborne.Pollutants;
-using TMPro;
-using BeauUtil.Debugger;
-using System;
-using FieldDay;
-using Airborne.Scenario;
-using FieldDay.SharedState;
-using UnityEngine.Events;
 using Airborne.Features;
+using Airborne.Inventory;
+using Airborne.Pollutants;
+using Airborne.Scenario;
+using BeauUtil;
+using BeauUtil.Debugger;
+using FieldDay;
+using FieldDay.SharedState;
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Airborne
 {
@@ -67,6 +69,8 @@ namespace Airborne
 
     public static class PollutantPageUtility
     {
+        static int ObservedItems;
+        
         public static void InitPollutantPage(PollutantPage page)
         {
             Find.State(out BuildingScenario scenario);
@@ -116,6 +120,8 @@ namespace Airborne
 
         public static void Show(PollutantPage page, PollutantDefinition definition)
         {
+            ObservedItems = 0;
+
             foreach (var slot in page.SymptomIcons)
             {
                 slot.gameObject.SetActive(false);
@@ -130,6 +136,7 @@ namespace Airborne
             page.SensorySignsText.SetText(definition.SensorySigns);
             PopulateSources(page, definition.FeatureSources);
             PopulateSymptoms(page, definition.Symptoms);
+            UpdateTheoryStartProgress(page);
         }
 
         private static void PopulateSources(PollutantPage page, FeatureMask mask)
@@ -146,6 +153,10 @@ namespace Airborne
                 page.SourceIcons[slot].gameObject.SetActive(true);
 
                 slot++;
+
+                // TODO: check if the player has observed this specific feature
+                Find.State<InventoryState>(out InventoryState invState);
+
             }
 
         }
@@ -165,7 +176,15 @@ namespace Airborne
 
                 page.SymptomIcons[slot].gameObject.SetActive(true);
                 slot++;
+
+                // TODO: check if symptom is found in any NPC
+                Find.State<InventoryState>(out InventoryState invState);
             }
+        }
+
+        private static void UpdateTheoryStartProgress(PollutantPage page)
+        {
+            // TODO: update UI to display progression
         }
     }
 }
