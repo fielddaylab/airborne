@@ -7,6 +7,7 @@ using FieldDay.Assets;
 using FieldDay.Collections;
 using FieldDay.Data;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Airborne.Pollutants {
     [CreateAssetMenu(menuName = "Airborne/Pollutant Definition")]
@@ -19,6 +20,7 @@ namespace Airborne.Pollutants {
         [Header("Display")]
         public string DisplayName;
         public string DisplayAbbreviation;
+        public Sprite PollutantIcon;
     }
 
     /// <summary>

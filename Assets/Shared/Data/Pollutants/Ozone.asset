@@ -17,3 +17,4 @@ MonoBehaviour:
   SensorySigns: Chlorine-like "metallic" odor
   DisplayName: Ozone
   DisplayAbbreviation: O3
+  PollutantIcon: {fileID: 21300000, guid: b9550848b5ae66e43bafa458a2958d14, type: 3}

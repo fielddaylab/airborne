@@ -4,34 +4,90 @@ using Airborne.Pollutants;
 using TMPro;
 using BeauUtil.Debugger;
 using System;
+using FieldDay;
+using Airborne.Scenario;
+using FieldDay.SharedState;
+using UnityEngine.Events;
 
 namespace Airborne
 {
-    public class PollutantPage : MonoBehaviour
+    public class PollutantPage : SharedStateComponent, IRegistrationCallbacks
     {
         public NotebookTab[] Tabs;
         public TMP_Text NameText;
         public FeatureSlot[] SourceIcons;
         public SymptomIconWidget[] SymptomIcons;
+        public SymptomIconWidgetStyle[] SymptomStyles;
         public TMP_Text SensorySignsText;
+        [NonSerialized] public PollutantDefinition[] PollutantDefinitions;
         [NonSerialized] public int ActiveTabCount;
         [NonSerialized] public int CurrentTabIndex;
+        private Action[] m_TabClickHandlers;
 
         public void OnRegister()
         {
             // Ensure maximum number of items
             Assert.True(Tabs.Length == 4);
             Assert.True(SymptomIcons.Length == 7);
+
+            m_TabClickHandlers = new Action[Tabs.Length];
+
+            for (int i = 0; i < Tabs.Length; i++)
+            {
+                int tabIndex = i;
+                Action handler = () => PollutantPageUtility.SelectTab(this, tabIndex);
+
+                m_TabClickHandlers[i] = handler;
+                Tabs[i].ClickGroup.OnClick.AddListener(handler);
+            }
+
+            foreach (var slot in SymptomIcons)
+            {
+                slot.gameObject.SetActive(false);
+            }
         }
 
         public void OnDeregister()
         {
-            
+            if (m_TabClickHandlers == null) return;
+
+            for (int i = 0; i < m_TabClickHandlers.Length; i++) {
+                Tabs[i].ClickGroup.OnClick.RemoveListener(m_TabClickHandlers[i]);
+            }
+
+            m_TabClickHandlers = null;
         }
     }
 
     public static class PollutantPageUtility
     {
+        public static void InitPollutantPage(PollutantPage page)
+        {
+            Find.State(out BuildingScenario scenario);
+
+            page.PollutantDefinitions = new PollutantDefinition[scenario.Pollutants.Length];
+
+            for (int i = 0; i < scenario.Pollutants.Length; i++)
+            {
+                if (page.Tabs[i].Icon is Image image)
+                {
+                    PollutantDefinition def = Find.NamedAsset<PollutantDefinition>(scenario.Pollutants[i]);
+                    page.PollutantDefinitions[i] = def;
+                    image.sprite = def.PollutantIcon;
+                }
+            }
+
+            LayoutTabs(page);
+
+            Show(page, page.PollutantDefinitions[0]);
+        }
+
+        public static void SelectTab(PollutantPage page, int index)
+        {
+            page.CurrentTabIndex = index;
+            Show(page, page.PollutantDefinitions[index]);
+        }
+        
         public static void LayoutTabs(PollutantPage page)
         {
             int count = page.ActiveTabCount;
@@ -54,6 +110,11 @@ namespace Airborne
 
         public static void Show(PollutantPage page, PollutantDefinition definition)
         {
+            foreach (var slot in page.SymptomIcons)
+            {
+                slot.gameObject.SetActive(false);
+            }
+            
             page.NameText.SetText(definition.DisplayName);
             page.SensorySignsText.SetText(definition.SensorySigns);
             // TODO: PopulateSources(page, definition.Sources);
@@ -62,7 +123,20 @@ namespace Airborne
 
         private static void PopulateSymptoms(PollutantPage page, SymptomMask mask)
         {
-            // TODO
+            int slot = 0;
+            uint bits = (uint) mask;
+
+            for (int i = 0; bits != 0 && slot < page.SymptomIcons.Length; i++, bits >>= 1)
+            {
+                if ((bits & 1) == 0) { continue; }
+
+                SymptomType type = (SymptomType) i;
+                Symptom symptom = new Symptom(type, SymptomSeverity.Minor);
+                page.SymptomStyles[slot].Populate(symptom, null, default);
+
+                page.SymptomIcons[slot].gameObject.SetActive(true);
+                slot++;
+            }
         }
     }
 }

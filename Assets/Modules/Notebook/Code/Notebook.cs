@@ -6,7 +6,10 @@ using BeauPools;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.Scenes;
 using FieldDay.SharedState;
+using FieldDay.UI.Widgets;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -22,6 +25,15 @@ namespace Airborne
         public Image HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
+        public GameObject HeaderGroup;
+
+        //public GuiButton BackButton; // return back from vertical timeline page
+        //public GameObject TabGroup;
+        public NotebookTab[] MitigationTabs;
+
+        [NonSerialized] public PageCategoryId DefaultPage;
+        [NonSerialized] public bool IsCraftingTheory;
+        [NonSerialized] public TimeLoopType LastLoopType;
 
         public RectTransform Rect;
         public GuiButton ToggleButton;
@@ -40,18 +52,45 @@ namespace Airborne
 
         public void OnDeregister()
         {
+            foreach(NotebookTab tab in MitigationTabs)
+            {
+                tab.ClickGroup.OnClick.RemoveAllListeners();
+            }
             ToggleButton.OnClick.RemoveListener(HandleToggleClick);
         }
 
         public void OnRegister()
         {
-            NotebookUtility.InitPageLookup(this);
+           NotebookUtility.InitPageLookup(this);
+           foreach(NotebookTab tab in MitigationTabs)
+           {
+                tab.ClickGroup.OnClick.AddListener(() => HandleMitigationTabClick(tab));
+                tab.TabContent.SetActive(false);
+           }
+           //MitigationTabs[0].TabContent.SetActive(true);
+           
             Assert.NotNull(ToggleButton);
             ToggleButton.OnClick.AddListener(HandleToggleClick);
         }
 
         #endregion // IRegistration
 
+        private void HandleMitigationTabClick(NotebookTab tab)
+        {
+            foreach (NotebookTab notebookTab in MitigationTabs)
+            {
+                if (notebookTab == tab)
+                {
+                    notebookTab.TabContent.gameObject.SetActive(true);
+                    break;
+                }
+                else
+                {
+                    notebookTab.TabContent.gameObject.SetActive(false);
+                }
+            }
+        }
+        
         private void HandleToggleClick()
         {
             bool isShowing = ToggleButton.GetToggleState();
@@ -88,7 +127,7 @@ namespace Airborne
         {
             if (notebook.PageLookup != null) { return; }
             notebook.PageLookup = new Dictionary<PageCategoryId, NotebookPageConfig>();
-            var pageConfigs = notebook.GetComponentsInChildren<NotebookPageConfig>();
+            var pageConfigs = notebook.GetComponentsInChildren<NotebookPageConfig>(true);
 
             for (int i = 0; i < pageConfigs.Length; i++)
             {
@@ -215,6 +254,67 @@ namespace Airborne
             VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (pageConfig.Flags & NotebookPageFlags.Timeline) != 0);
             notebook.CurrCategoryId = pageCategoryId;
             notebook.CurrSpecifierId = specifierId;
+        }
+
+        public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
+        {
+            switch (loopType)
+            {
+                case TimeLoopType.Investigation:
+                    return  notebook.IsCraftingTheory ? PageCategoryId.Theory : PageCategoryId.Pollutant;
+                case TimeLoopType.Mitigation:
+                    return PageCategoryId.Goal;
+                default:
+                    Debug.LogError("[Notebook] Invalid loop type: " + loopType);
+                    return PageCategoryId.None;
+            }
+        }
+
+        public static void DisplayPage(Notebook notebook, PageCategoryId category, TimeState timeState)
+        {
+            if (!notebook.PageLookup.TryGetValue(category, out var config))
+            {
+                Debug.LogError("[Notebook] No page config for " + category);
+                return;
+            }
+
+            foreach (var kvp in notebook.PageLookup)
+            {
+                if (kvp.Value.Visuals != null) {
+                    kvp.Value.Visuals.SetActive(kvp.Key == category);
+                }
+            }
+
+            if (category == PageCategoryId.Pollutant)
+            {
+                PollutantPage page = config.GetComponentInChildren<PollutantPage>(true);
+
+                if (page != null)
+                {
+                    page.gameObject.SetActive(true);
+                    PollutantPageUtility.InitPollutantPage(page);
+                }
+                else
+                {
+                    Debug.LogError("[Notebook] Pollutant page config is missing a PollutantPage component.");
+                }
+            }
+
+            NotebookPageFlags flags = config.Flags;
+
+            VerticalTimelineUtility.SetVisible(notebook.VerticalTimeline, (flags & NotebookPageFlags.Timeline) != 0);
+            bool isMitigation = timeState.LoopType == TimeLoopType.Mitigation;
+            notebook.HeaderGroup.SetActive(!isMitigation && category != PageCategoryId.Pollutant);
+            //notebook.TabGroup.SetActive(isMitigation);
+
+            notebook.CurrCategoryId = category;
+        }
+
+        public static void OpenDefaultPage(Notebook notebook, TimeState timeState)
+        {
+            notebook.DefaultPage = GetDefaultPage(notebook, notebook.LastLoopType);
+            DisplayPage(notebook, notebook.DefaultPage, timeState);
+            notebook.CurrSpecifierId = default;
         }
         
         #region Observation Logging
