@@ -1305,6 +1305,13 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
+  ActiveStateColors:
+    On:
+      serializedVersion: 2
+      rgba: 0
+    Off:
+      serializedVersion: 2
+      rgba: 0
 --- !u!114 &674626886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1763,6 +1770,13 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
+  ActiveStateColors:
+    On:
+      serializedVersion: 2
+      rgba: 0
+    Off:
+      serializedVersion: 2
+      rgba: 0
 --- !u!114 &1074511749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2191,6 +2205,13 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
+  ActiveStateColors:
+    On:
+      serializedVersion: 2
+      rgba: 0
+    Off:
+      serializedVersion: 2
+      rgba: 0
 --- !u!114 &1671663132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2474,6 +2495,13 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
+  ActiveStateColors:
+    On:
+      serializedVersion: 2
+      rgba: 0
+    Off:
+      serializedVersion: 2
+      rgba: 0
 --- !u!1001 &1953587273
 PrefabInstance:
   m_ObjectHideFlags: 0
