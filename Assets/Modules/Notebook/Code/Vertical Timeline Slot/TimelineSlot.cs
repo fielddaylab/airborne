@@ -83,9 +83,10 @@ namespace Airborne
             PopulateDataCommon(slot, displayBase);
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
 
-            var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
-            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
-            featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
+            Debug.LogWarning("Fix me before commit!");
+            //var asset = Find.NamedAsset<FeatureDefinition>(data.FeatureId);
+            //featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+            //featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? asset.OnIcon : asset.OffIcon;
 
             SetDisplayVisibleCommon(slot, displayBase, !data.IsHiddenOrNotDefined);
 
@@ -116,9 +117,10 @@ namespace Airborne
             VTSFeatureDataDisplay featureDisplay = displayBase as VTSFeatureDataDisplay;
             Assert.NotNull(featureDisplay, "Invalid VTSDataDisplay");
             featureDisplay.Toggle.SetToggleState(newLog);
-            
-            var asset = Find.NamedAsset<FeatureDefinition>(featureId);
-            featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
+
+            Debug.LogWarning("Fix me before commit!");
+            //var asset = Find.NamedAsset<FeatureDefinition>(featureId);
+            //featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, ref asset.OnColor, ref asset.OffColor);
         }
 
         public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {
