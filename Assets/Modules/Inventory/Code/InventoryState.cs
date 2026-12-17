@@ -26,6 +26,7 @@ namespace Airborne.Inventory {
         [NonSerialized] public BitSet32 ItemsCollected;
         [NonSerialized] public BitSet32 CluesCollected;
 
+        [NonSerialized] public MeterPlacement[] Meters;
         [NonSerialized] public int MetersUsed;
 
         [NonSerialized] public InventoryDirtyFlags DirtyBits;
@@ -56,6 +57,12 @@ namespace Airborne.Inventory {
         public byte ObservedScanaryMask;
     }
 
+    public struct MeterPlacement {
+        public byte RoomIndex;
+        public byte PostIndex;
+        public byte PollutantIndex;
+    }
+
     [Flags]
     public enum InventoryDirtyFlags {
         Items = 0x01,
@@ -64,7 +71,8 @@ namespace Airborne.Inventory {
         Residents = 0x10,
         Passages = 0x20,
         Features = 0x40,
-        RoomPollutants = 0x80
+        RoomPollutants = 0x80,
+        Meters = 0x100
     }
 
     static public partial class InventoryUtility {
@@ -73,13 +81,14 @@ namespace Airborne.Inventory {
         /// <summary>
         /// Allocates buffers for the player's inventory state.
         /// </summary>
-        static public void AllocateBuffers(InventoryState inv, BuildingManifestCounts counts) {
+        static public void AllocateBuffers(InventoryState inv, BuildingManifestCounts counts, int maxMeters) {
             Assert.NotNullOrDestroyed(inv);
             Assert.True(inv.Rooms == null, "Inventory state already allocated");
 
             inv.Rooms = new RoomInventory[counts.RoomCount];
             inv.Residents = new ResidentInventory[counts.ResidentCount];
             inv.Features = new FeatureInventory[counts.FeatureCount];
+            inv.Meters = new MeterPlacement[maxMeters];
 
             inv.RoomsRevealedBits = 0;
             inv.ItemsCollected = default;

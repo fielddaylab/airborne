@@ -93,7 +93,7 @@ namespace Airborne.Schedule {
     public static partial class TimelineUtility {
         public static void SetLoopCount(TimelinePanel timelinePanel, int loopCount) {
             using(PooledStringBuilder psb = PooledStringBuilder.Create()) {
-                psb.Builder.Append("Loops: ").AppendNoAlloc(loopCount);
+                psb.Builder.Append("Loops: ").AppendNoAlloc(loopCount + 1);
                 timelinePanel.LoopCountLabel.SetText(psb);
             }
             timelinePanel.LastKnownLoopCount = loopCount;

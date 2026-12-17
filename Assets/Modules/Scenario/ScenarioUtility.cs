@@ -19,7 +19,7 @@ namespace Airborne.Scenario {
             ScheduleUtility.AllocateTimelineBuffers(actorScheduler, objectCounts.ResidentCount, objectCounts.FeatureCount, objectCounts.PassageCount);
             SimulatorUtility.AllocatePollutantBuffers(simulator, objectCounts.RoomCount, objectCounts.FeatureCount, scenario.Pollutants.Length);
             SimulatorUtility.AllocateCache(cache, objectCounts.RoomCount);
-            InventoryUtility.AllocateBuffers(inv, objectCounts);
+            InventoryUtility.AllocateBuffers(inv, objectCounts, scenario.MaxMeters);
             ResidentDialogueUtility.AllocateBuffers(dialogueCache, objectCounts.ResidentCount);
         }
 

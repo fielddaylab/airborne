@@ -78,7 +78,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9658592223581447}
-  - component: {fileID: 5353463406198690614}
   m_Layer: 5
   m_Name: Observation
   m_TagString: Untagged
@@ -110,21 +109,6 @@ RectTransform:
   m_AnchoredPosition: {x: 250, y: -20}
   m_SizeDelta: {x: 635.859, y: 434.912}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &5353463406198690614
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2721447353688362559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7abe19869d34dbd87dd5633840568dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CloseButton: {fileID: 1737406096931567426}
-  EnabledView: {fileID: 8045802789094551124}
-  DisabledView: {fileID: 5403117376716017678}
 --- !u!1 &3017966649145556765
 GameObject:
   m_ObjectHideFlags: 0
@@ -1170,3 +1154,5 @@ MonoBehaviour:
   m_Cursor: {fileID: 8922821132820569388}
   m_PrimaryGraphic: {fileID: 7956945252069733965}
   m_Style: {fileID: 0}
+  m_Behavior: 0
+  m_DefaultToggleValue: 0

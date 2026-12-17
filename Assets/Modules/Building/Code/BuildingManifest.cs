@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Airborne.Scenario;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay;
 using FieldDay.Mathematics;
 using FieldDay.SharedState;
 using ScriptableBake;
@@ -17,6 +19,9 @@ namespace Airborne.Building {
     /// </summary>
     [SharedReadOnly]
     public sealed class BuildingManifest : SharedStateComponent, IBaked {
+        [SerializeField, EditModeOnly] private MeterInstance m_MeterPrefab;
+        [SerializeField, EditModeOnly] private Transform m_MeterRoot;
+
         [HideInInspector] public RectExtents[] RoomBounds;
 
         [HideInInspector] public StringHash32[] RoomNames;
@@ -32,6 +37,7 @@ namespace Airborne.Building {
         [HideInInspector] public PassageInstance[] Passages;
         [HideInInspector] public ItemInstance[] Items;
         [HideInInspector] public ClueInstance[] Clues;
+        [HideInInspector] public MeterInstance[] Meters;
 
         // Hash of all name tables.
         // Will be used to validate save data and if content changed between saves.
@@ -48,6 +54,20 @@ namespace Airborne.Building {
             BuildNameTable(context.Scene, BuildingConsts.MaxPassages, out PassageNames, out Passages, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxItems, out ItemNames, out Items, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxClues, out ClueNames, out Clues, (a) => a.Id, (a, i) => a.Index = i);
+
+            BuildingScenario scenario = Find.Any<BuildingScenario>();
+            if (scenario != null) {
+                Meters = new MeterInstance[scenario.MaxMeters];
+                for(int i = 0; i < Meters.Length; i++) {
+                    Meters[i] = Instantiate(m_MeterPrefab, m_MeterRoot);
+                }
+            } else {
+                Log.Error("[BuildingManifest] Could not find a 'BuildingScenario'");
+                Meters = new MeterInstance[0];
+            }
+
+            m_MeterPrefab = null;
+            m_MeterRoot = null;
 
             RoomBounds = new RectExtents[Rooms.Length];
             for(int i = 0; i < Rooms.Length; i++) {
