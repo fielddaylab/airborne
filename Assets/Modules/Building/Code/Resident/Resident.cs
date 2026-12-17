@@ -46,11 +46,12 @@ namespace Airborne.Building {
             switch (verb) {
                 case InteractVerb.Observe: {
                     Assert.True(ScheduleScript.IsInvestigationPhase(), "Cannot observe during investigation phase");
-                    ResidentUtility.MarkObservationForCurrentHour(resident, Find.State<InventoryState>(), Find.State<TimeState>());
+                    ResidentUtility.MarkDetailsObservationForCurrentHour(resident, Find.State<InventoryState>(), Find.State<TimeState>());
                     Find.State(out Notebook notebook, out BuildingManifest buildingMan, out ActorScheduler scheduler, out TimeState state);
                     Find.State(out BuildingState buildState, out InventoryState inventory, out ScrubbableTimeState scrubState);
                     Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
                     NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, PageCategoryId.Resident, resident.Id);
+                    NotebookUtility.RefreshTimeline();
                     break;
                 }
             }
@@ -75,7 +76,7 @@ namespace Airborne.Building {
         /// <summary>
         /// Marks a resident as observed.
         /// </summary>
-        static public bool MarkObservationForCurrentHour(Resident resident, InventoryState inventoryState, TimeState timeState) {
+        static public bool MarkDetailsObservationForCurrentHour(Resident resident, InventoryState inventoryState, TimeState timeState) {
             ref byte hourBits = ref inventoryState.Residents[resident.Index].ObservedSymptomOrDialogueMask;
             byte currentHourMask = (byte)(1u << timeState.CurrentHourIndex);
             if ((hourBits & currentHourMask) == 0) {

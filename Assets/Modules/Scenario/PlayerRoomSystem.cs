@@ -29,8 +29,13 @@ namespace Airborne.Scenario {
             }
 
             if (FlagSet.Consume(ref roomState.DirtyFlags, RoomDirtyFlags.PlayerInRoom)) {
+                FlagSet.Consume(ref roomState.DirtyFlags, RoomDirtyFlags.TimeChanged);
                 ScenarioUtility.CollectAutomaticObservationsInCurrentRoom(buildingState, manifest, inventory, timeState, roomState);
                 TriggerEnteredRoom(timeState, roomState.CachedActiveRoomInstance.Id);
+            }
+
+            if (FlagSet.Consume(ref roomState.DirtyFlags, RoomDirtyFlags.TimeChanged)) {
+                ScenarioUtility.CollectAutomaticObservationsInCurrentRoom(buildingState, manifest, inventory, timeState, roomState);
             }
         }
 
