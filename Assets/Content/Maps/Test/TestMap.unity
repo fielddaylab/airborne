@@ -1676,7 +1676,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 315075992673210882, guid: 63148810c6627424c829167633614500, type: 3}
       insertIndex: -1
       addedObject: {fileID: 743852933}
-      addedObject: {fileID: 1866210567}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63148810c6627424c829167633614500, type: 3}
 --- !u!1001 &1444871808
@@ -2230,11 +2229,6 @@ MonoBehaviour:
   ActiveStateIcons:
     On: {fileID: 0}
     Off: {fileID: 0}
---- !u!4 &1866210567 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5470975280270350722, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
-  m_PrefabInstance: {fileID: 927507034}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1953587273
 PrefabInstance:
   m_ObjectHideFlags: 0

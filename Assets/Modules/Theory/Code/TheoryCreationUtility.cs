@@ -16,6 +16,7 @@ namespace Airborne.Theory {
             Assert.True(questionCount <= TheoryConsts.MaxQuestions, "Too many theory questions");
 
             theory.TheoryQuestions = new TheoryQuestionData[questionCount];
+            theory.SubmittedTheoryAnswers = new TheoryQuestionData[questionCount];
             theory.ConfirmedTheoryQuestionsMask = 0;
         }
 

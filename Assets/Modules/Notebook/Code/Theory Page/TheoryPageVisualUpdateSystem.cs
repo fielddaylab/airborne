@@ -1,13 +1,10 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
 using FieldDay;
 using FieldDay.Systems;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using static BeauUtil.Batch;
 
 namespace Airborne
 {
@@ -20,6 +17,11 @@ namespace Airborne
                 new SysPermissions()
                     .ReadShared<TheoryState>()
                     .ReadWriteShared<TheoryPage>()
+                    .ReadShared<BuildingScenario>()
+                    .ReadShared<BuildingState>()
+                    .ReadShared<InventoryState>()
+                    .ReadShared<BuildingManifest>()
+                    .ReadShared<MapVisualsLookup>()
             );
         }
 
@@ -27,18 +29,24 @@ namespace Airborne
         {
             Find.State(out TheoryState theoryState);
             Find.State(out TheoryPage theoryPage);
+            Find.State(out BuildingScenario scenario);
+            Find.State(out BuildingState buildingState);
+            Find.State(out InventoryState inventory);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out MapVisualsLookup mapVisualsLookup);
+
             var notebookVisualsConfig = Find.GlobalAsset<NotebookUiConfig>();
 
             if (theoryPage.UpdateFlags == 0) { return; }
 
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Pollutant) != 0) {
-                // refresh pollutant
+                // TODO: refresh pollutant
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Source) != 0)
             {
-                // refresh source
+                // TODO: refresh source
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
@@ -46,6 +54,8 @@ namespace Airborne
             {
                 // refresh evidence
                 bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> theoryState.SelectedQuestionIndex) & 1) == 1;
+
+                var theorySlotsData = TheoryQuestions.GetSlots(scenario.TheoryQuestions[theoryState.SelectedQuestionIndex]);
 
                 for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
                 {
@@ -57,12 +67,85 @@ namespace Airborne
                     {
                         DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
                     }
+
+                    // fill slots according to question data
+                    bool submitted = theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex][i].Type != BuildingObjectType.None;
+                    theoryPage.EvidenceSlots[i].Display.PrimaryImage = null;
+                    theoryPage.EvidenceSlots[i].Display.SecondaryImage = null;
+                    theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 0;
+                    theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = false;
+
+                    if (submitted)
+                    {
+                        // if an answer is submitted, populate with submitted answer
+                        TheoryEvidence answer = theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex][i];
+                        switch (answer.Type)
+                        {
+                            case BuildingObjectType.Feature:
+                                // load icon of feature at index
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = buildingManifest.Features[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Resident:
+                                // load icon of resident at index
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = buildingManifest.Residents[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Passage:
+                                // load icon of passage at index
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = buildingManifest.Passages[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Meter:
+                                // load selected pollutant index into meter display with data at index
+                                var meterState = buildingState.Meters[answer.ObjectIndex];
+                                var room = inventory.Rooms[meterState.RoomIndex];
+                                var measuredPollutantLevel = room.RoomLevels[answer.HourIndex][meterState.PollutantIndex];
+
+                                UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].Display.SubDisplay, mapVisualsLookup, meterState.PollutantIndex, measuredPollutantLevel);
+
+                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 1;
+                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = true;
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        // else populate with the default question requirements
+                        TheoryQuestionSlot question = theorySlotsData[i];
+                        switch (question.ObjectType)
+                        {
+                            case BuildingObjectType.Feature:
+                                // load selected source icon
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Resident:
+                                // load default resident icon
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = mapVisualsLookup.DefaultResidentIcon;
+                                break;
+                            case BuildingObjectType.Passage:
+                                // load default passage icon
+                                theoryPage.EvidenceSlots[i].Display.PrimaryImage.sprite = mapVisualsLookup.DefaultPassageIcon;
+                                break;
+                            case BuildingObjectType.Meter:
+                                // load selected pollutant index into meter display
+                                int pollutantIndex = theoryState.SelectedPollutantIndex;
+                                var measuredPollutantLevel = 0;
+
+                                UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].Display.SubDisplay, mapVisualsLookup, theoryState.SelectedPollutantIndex, measuredPollutantLevel);
+
+                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.alpha = 1;
+                                theoryPage.EvidenceSlots[i].Display.SubDisplay.Group.blocksRaycasts = true;
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+
+                    theoryPage.EvidenceSlots[i].Fader.alpha = submitted ? 0 : 1;
                 }
 
-                // TODO: fill slots according to question data
-
-                // TODO: hide/reveal game objects
-                int numSlots = 0;
+                // hide/reveal game objects
+                int numSlots = theorySlotsData.Length;
                 TheoryPageUtility.RebuildEvidenceLayout(theoryPage, numSlots);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Question) != 0)
@@ -83,8 +166,8 @@ namespace Airborne
                     }
                 }
 
-                // TODO: hide/reveal game objects
-                int numQuestions = 0;
+                // hide/reveal game objects
+                int numQuestions = scenario.TheoryQuestions.Length;
                 TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
             }
 

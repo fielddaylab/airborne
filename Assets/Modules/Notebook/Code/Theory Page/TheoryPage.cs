@@ -1,3 +1,4 @@
+using Airborne.Scenario;
 using Airborne.Theory;
 using BeauUtil;
 using FieldDay;
@@ -94,14 +95,8 @@ namespace Airborne
             theoryState.SelectedPollutantIndex = -1;
             theoryState.SelectedSourceIndex = -1;
             theoryState.ConfirmedTheoryQuestionsMask = 0;
-            for (int i = 0; i < theoryState.TheoryQuestions.Length; i++)
-            {
-                for (int j = 0; j < TheoryConsts.MaxEvidenceSlots; j++)
-                {
-                    theoryState.TheoryQuestions[i][j] = TheoryEvidence.Create(Building.BuildingObjectType.None, -1, -1);
-                }
-            }
             theoryState.SelectedQuestionIndex = 0;
+            theoryState.SubmittedTheoryAnswers = new TheoryQuestionData[theoryState.TheoryQuestions.Length];
 
             theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Pollutant | TheoryVisualUpdateFlags.Source | TheoryVisualUpdateFlags.Evidence | TheoryVisualUpdateFlags.Question;
         }
@@ -129,9 +124,21 @@ namespace Airborne
             var notebookVisualsConfig = Find.GlobalAsset<NotebookUiConfig>();
             TheoryPage theoryPage = Find.State<TheoryPage>();
             TheoryState theoryState = Find.State<TheoryState>();
+            BuildingScenario scenario = Find.State<BuildingScenario>();
 
-            // TODO: check evidence
+            // check evidence
             bool correct = true;
+            ref TheoryQuestionData question = ref theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex];
+            var slots = TheoryQuestions.GetSlots(scenario.TheoryQuestions[theoryState.SelectedQuestionIndex]);
+
+            for (int i = 0; i < slots.Length; i++)
+            {
+                // TODO: check TheoryQuestion.cs requirements
+                if (!question[i].Equals(theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex][i]))
+                {
+                    correct = false;
+                }
+            }
 
             theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Question | TheoryVisualUpdateFlags.Evidence;
 

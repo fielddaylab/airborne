@@ -21,6 +21,7 @@ namespace Airborne
     public struct MeterContext {
         public int PollutantIndex;
         public int RoomIndex;
+        public int MeterIndex;
     }
 
 
@@ -231,10 +232,9 @@ namespace Airborne
                                                StringHash32 meterId,
                                                int pollutantIndex,
                                                int pollutantLevel,
-                                               int roomIndex)
+                                               int roomIndex,
+                                               int meterIndex)
         {
-            // TODO: 
-
             // update meter readings
             bool meterReadingAtCurrTimeExists = true; // TODO: check whether ANY reading has been collected at this hour
 
@@ -267,6 +267,7 @@ namespace Airborne
                     MeterContext newContext = new MeterContext();
                     newContext.PollutantIndex = pollutantIndex;
                     newContext.RoomIndex = roomIndex;
+                    newContext.MeterIndex = meterIndex;
                     visualsState.MeterPollutantLookup.Add(meterId, newContext);
 
                     // Populate data and position in scene
