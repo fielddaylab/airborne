@@ -27,13 +27,18 @@ namespace Airborne
         Feature,
         Meter,
         Pollutant,
-        Theory
+        Theory,
+        Goal,
+        Items,
+        Clues
     }
 
     public class NotebookPageConfig : MonoBehaviour
     {
         public PageCategoryId PageCategoryId;
         public NotebookPageFlags Flags;
+
+        public GameObject Visuals;
 
         public string PrimaryHeader;
         public string SecondaryHeader;

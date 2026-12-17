@@ -17,3 +17,4 @@ MonoBehaviour:
   SensorySigns: '-'
   DisplayName: Carbon Dioxide
   DisplayAbbreviation: CO2
+  PollutantIcon: {fileID: 0}

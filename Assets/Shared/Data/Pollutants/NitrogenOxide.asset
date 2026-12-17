@@ -17,3 +17,4 @@ MonoBehaviour:
   SensorySigns: '-'
   DisplayName: Nitrogen Oxides
   DisplayAbbreviation: NOx
+  PollutantIcon: {fileID: 21300000, guid: 76121d7655f625442906b9c3646286c3, type: 3}
