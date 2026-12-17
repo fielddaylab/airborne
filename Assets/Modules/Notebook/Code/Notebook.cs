@@ -213,7 +213,14 @@ namespace Airborne
                     {
                         // get data from specifierId lookup
                         int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, specifierId);
-                        ResidentTimeBlock residentData = actorScheduler.DefaultResidentTimelines[residentIndex][i];
+                        ResidentTimeBlock residentTimeBlock = actorScheduler.DefaultResidentTimelines[residentIndex][i];
+                        VTSResidentData residentData = default;
+                        residentData.ResidentId = BuildingLookup.GetResidentId(buildingManifest, residentIndex);
+                        residentData.RoomIndex = residentTimeBlock.RoomIndex;
+                        residentData.HasObservedResident = (inventory.Residents[residentIndex].ObservedPositionMask & (1 << i)) != 0;
+                        residentData.HasObservedSymptom = (inventory.Residents[residentIndex].ObservedSymptomOrDialogueMask & (1 << i)) != 0;
+                        residentData.Symptom = residentTimeBlock.Symptom;
+                        residentData.ScriptNode = residentTimeBlock.ScriptNode;
                         TimelineSlotUtility.PopulateResidentData(slot, notebook.CurrResidentDataAllocations[i], residentData, residentIndex, i);
                     }
                     else if (pageConfig.PageCategoryId == PageCategoryId.Feature)

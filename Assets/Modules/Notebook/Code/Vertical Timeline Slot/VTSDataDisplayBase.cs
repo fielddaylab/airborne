@@ -1,3 +1,4 @@
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using System.Collections;
@@ -18,8 +19,10 @@ namespace Airborne
     {
         public StringHash32 ResidentId;
         public int RoomIndex;
-        public bool IsHiddenOrNotDefined;
-        public bool HasObservedDetails;
+        public bool HasObservedResident;
+        public bool HasObservedSymptom;
+        public Symptom Symptom;
+        public StringHash32 ScriptNode;
     }
 
     public struct VTSMeterData

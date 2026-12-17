@@ -46,35 +46,41 @@ namespace Airborne
             }
         }
 
-        public static void PopulateResidentData(TimelineSlot slot, VTSDataDisplayBase displayBase, ResidentTimeBlock data, int residentIndex, int hourIndex)
+        public static void PopulateResidentData(TimelineSlot slot, VTSDataDisplayBase displayBase, VTSResidentData data, int residentIndex, int hourIndex)
         {
             PopulateDataCommon(slot, displayBase);
             VTSResidentDataDisplay residentDisplay = displayBase as VTSResidentDataDisplay;
+            residentDisplay.Icon.enabled = false;
 
-            // check for symptom
-            if (data.Symptom.Type != Pollutants.SymptomType.None)
+            if (data.HasObservedSymptom)
             {
-                var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
-                var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
-                residentDisplay.Icon.sprite = symptomVisualsEntry.Icon;
-                residentDisplay.Text.SetText(symptomVisualsEntry.DisplayLabel);
-            }
-            // check for quote
-            else if (!data.ScriptNode.IsEmpty)
-            {
-                var iconsConfig = Find.GlobalAsset<SharedIconsConfig>();
-                residentDisplay.Icon.sprite = iconsConfig.DialogueBubble;
+                // check for symptom
+                if (data.Symptom.Type != Pollutants.SymptomType.None)
+                {
+                    residentDisplay.Icon.enabled = true;
 
-                Find.State(out ResidentDialogueCache cache);
-                var cachedDialogueEntry = cache.ResidentTimelines[residentIndex][hourIndex];
-                var dialogue = cache.StringEntries[cachedDialogueEntry.DialogueIndex];
-                residentDisplay.Text.SetText(dialogue.ToString()); // TODO: find existing overload?
+                    var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+                    var symptomVisualsEntry = symptomVisualsConfig.GetEntry(data.Symptom.Type);
+                    residentDisplay.Icon.sprite = symptomVisualsEntry.Icon;
+                    residentDisplay.Text.SetText(symptomVisualsEntry.DisplayLabel);
+                }
+                // check for quote
+                else if (!data.ScriptNode.IsEmpty)
+                {
+                    residentDisplay.Icon.enabled = true;
+
+                    var iconsConfig = Find.GlobalAsset<SharedIconsConfig>();
+                    residentDisplay.Icon.sprite = iconsConfig.DialogueBubble;
+
+                    Find.State(out ResidentDialogueCache cache);
+                    var cachedDialogueEntry = cache.ResidentTimelines[residentIndex][hourIndex];
+                    var dialogue = cache.StringEntries[cachedDialogueEntry.DialogueIndex];
+                    residentDisplay.Text.SetText(dialogue.ToString());
+                }
             }
 
             // hide by default, only show if player has recorded data / been at location at that time
-            bool isVisible = (data.Flags & ResidentTimeBlockFlags.Hidden) != 0 
-                                || (data.Flags & ResidentTimeBlockFlags.IsDefined) == 0;
-            SetDisplayVisibleCommon(slot, displayBase, isVisible);
+            SetDisplayVisibleCommon(slot, displayBase, data.HasObservedResident);
 
             // set room icon (wait for RoomInstance to be fully defined)
             RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
