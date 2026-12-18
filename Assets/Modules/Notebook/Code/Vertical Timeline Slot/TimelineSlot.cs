@@ -91,6 +91,7 @@ namespace Airborne
             // set room icon (wait for RoomInstance to be fully defined)
             RoomInstance room = Find.State<BuildingManifest>().Rooms[data.RoomIndex];
             slot.RightIcon.sprite = room.MapElement.DefaultIcon;
+            slot.RightIcon.enabled = data.HasObservedResident;
         }
 
         public static void PopulateFeatureData(TimelineSlot slot, VTSDataDisplayBase displayBase, VTSFeatureData data)

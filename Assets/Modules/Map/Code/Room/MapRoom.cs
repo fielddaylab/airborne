@@ -13,6 +13,7 @@ namespace Airborne
         [NonSerialized] public int RoomIndex;
         public SerializedHash32 RoomName;
         public TMP_Text RoomNameText;
+        public Image RoomIcon;
         public MapPositionGroup ResidentPositions;
         public MapPositionGroup FeaturePositions;
         public MapPositionGroup MeterPositions;

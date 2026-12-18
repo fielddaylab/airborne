@@ -16,6 +16,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using BeauRoutine;
 using System.Collections;
+using Airborne.Map;
 
 namespace Airborne
 {
@@ -233,6 +234,27 @@ namespace Airborne
             headerData.Sprite = null;
             headerData.PrimaryHeader = pageConfig.PrimaryHeader;
             headerData.SecondaryHeader = pageConfig.SecondaryHeader;
+
+            MapElementDescriptor headerElement = null;
+
+            switch (pageCategoryId) {
+                case PageCategoryId.Resident: {
+                    Resident resident = BuildingLookup.GetResidentInstance(buildingManifest, BuildingLookup.GetResidentIndex(buildingManifest, specifierId));
+                    headerElement = resident.MapElement;
+                    break;
+                }
+                case PageCategoryId.Feature: {
+                    FeatureInstance feature = BuildingLookup.GetFeatureInstance(buildingManifest, BuildingLookup.GetFeatureIndex(buildingManifest, specifierId));
+                    headerElement = feature.MapElement;
+                    break;
+                }
+            }
+
+            if (headerElement != null) {
+                headerData.Sprite = headerElement.DefaultIcon;
+                headerData.PrimaryHeader = headerElement.DisplayLabel;
+            }
+            
             // -- /TEMP --
 
             // populate header

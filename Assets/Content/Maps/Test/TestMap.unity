@@ -628,6 +628,10 @@ PrefabInstance:
       value: LivingRoom
       objectReference: {fileID: 0}
     - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 2247152344b6bc04a81ba32445808ff4, type: 3}
+    - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
       propertyPath: DisplayLabel
       value: Living Room
       objectReference: {fileID: 0}
@@ -1642,6 +1646,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Basement
       objectReference: {fileID: 0}
+    - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 6b4c172d8f1e1844da595200c713edef, type: 3}
     - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
       propertyPath: DisplayLabel
       value: Basement
@@ -3063,6 +3071,10 @@ PrefabInstance:
       value: Bedroom
       objectReference: {fileID: 0}
     - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 6a1f9e6ff3cbad8449990efc423dc6b3, type: 3}
+    - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
       propertyPath: DisplayLabel
       value: Bedroom
       objectReference: {fileID: 0}
@@ -3915,7 +3927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3288676621567488008, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: DisplayLabel
-      value: OlderSister
+      value: Older Sister
       objectReference: {fileID: 0}
     - target: {fileID: 3647798243766934237, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_SortingOrder
@@ -4941,6 +4953,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kitchen
       objectReference: {fileID: 0}
+    - target: {fileID: 5155297683456431161, guid: 63148810c6627424c829167633614500, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 249064e63af8c5643aaecc56bfc40613, type: 3}
     - target: {fileID: 6826076013482535868, guid: 63148810c6627424c829167633614500, type: 3}
       propertyPath: PointA.x
       value: -2
