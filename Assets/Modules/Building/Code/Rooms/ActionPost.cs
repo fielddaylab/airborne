@@ -18,6 +18,7 @@ namespace Airborne.Building {
     public sealed class ActionPost : BatchedComponent, IBaked {
         [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+        [HideInInspector] public Vector2 Position;
 
         public ActionPostType Type;
         public ActionPostFlags Flags;
@@ -57,6 +58,7 @@ namespace Airborne.Building {
 
         bool IBaked.Bake(BakeFlags flags, BakeContext context) {
             Id = StringHash32.First(ScriptUtility.ActorId(this), name);
+            Position = transform.position;
             return true;
         }
 

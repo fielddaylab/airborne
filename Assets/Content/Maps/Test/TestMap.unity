@@ -1781,6 +1781,7 @@ MonoBehaviour:
   Target: {fileID: 7950968039346649116}
   Rank: 1
   IsBidirectional: 0
+  Flags: -1
 --- !u!114 &674626887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2790,6 +2791,7 @@ MonoBehaviour:
   Target: {fileID: 637746845}
   Rank: 9
   IsBidirectional: 1
+  Flags: 0
 --- !u!114 &1074511750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3860,6 +3862,7 @@ MonoBehaviour:
   Target: {fileID: 266215351}
   Rank: 6
   IsBidirectional: 1
+  Flags: 0
 --- !u!114 &1671663133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4073,6 +4076,7 @@ MonoBehaviour:
   Target: {fileID: 266215351}
   Rank: 5
   IsBidirectional: 1
+  Flags: 0
 --- !u!114 &1855892667
 MonoBehaviour:
   m_ObjectHideFlags: 0

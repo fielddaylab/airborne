@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Airborne.Building {
     static public class BuildingConsts {
         public const byte NullIndex = 255;
@@ -22,6 +24,9 @@ namespace Airborne.Building {
         public const int MaxClues = 32;
 
         public const int MaxMeters = 12;
+
+        public const float FakeViewTilt = 65 * Mathf.Deg2Rad;
+        public const float FakeViewTiltYMult = 0.422618261740699f; // cos(FakeViewTilt)
     }
 
     public enum BuildingObjectType : byte {

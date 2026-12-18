@@ -69,7 +69,7 @@ namespace Airborne.Schedule {
             // Cap deltaTime at 1 second
             dt = Math.Min(dt, 1);
 
-            float secondsPerHour = TimeState.Config.InvestigationSecondsPerHour;
+            float secondsPerHour = TimeState.Config.ScrubSecondsPerHour;
             TimeFlowMode mode = scrubState.FlowMode;
 
             float advanceMinutes = (dt * 60) / secondsPerHour;

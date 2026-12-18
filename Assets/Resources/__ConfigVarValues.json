@@ -1,4 +1,6 @@
 {
+    "Airborne.Schedule.TimeState+Config::ScrubMultiplier": 3.45394206047058,
+    "Airborne.Schedule.TimeState+Config::ScrubSecondsPerHour": 6.35368967056274,
     "Airborne.Schedule.TimeState+Config::InvestigationSecondsPerHour": 15,
     "Airborne.Schedule.TimeState+Config::MitigationSecondsPerHour": 30
 }
