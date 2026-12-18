@@ -62,11 +62,11 @@ namespace Airborne
             return -1;
         }
 
-        public static void SetMainDisplayActive(InteractableIcon interactable, bool active)
+        public static void SetMainDisplayActive(InteractableIcon interactable, bool active, bool usesSecondary = true)
         {
             interactable.PrimaryImage.enabled = active;
             if (interactable.SecondaryImage != null) {
-                interactable.SecondaryImage.enabled = active;
+                interactable.SecondaryImage.enabled = active && usesSecondary;
             }
         }
 

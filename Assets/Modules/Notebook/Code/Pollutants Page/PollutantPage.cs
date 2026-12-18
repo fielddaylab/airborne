@@ -157,10 +157,10 @@ namespace Airborne
             }
 
             var theory = Find.State<TheoryState>();
-            TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDef.PollutantIndex);
-
             // Init theory
             TheoryCreationUtility.Initialize(theory, scenario);
+
+            TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDef.PollutantIndex);
 
             // update visuals
             Find.State(out TheoryPage theoryPage);

@@ -28,6 +28,9 @@ namespace Airborne
     {
         [NonSerialized] public TheoryVisualUpdateFlags UpdateFlags;
 
+        public InteractableIcon PollutantSlot;
+        public InteractableIcon SourceSlot;
+
         public CanvasGroup EvidenceGroup;
 
         public CanvasGroup DiscardGroup;

@@ -160,6 +160,10 @@ namespace Airborne
                             // found interactable
                             break;
                         }
+                        else
+                        {
+                            hitIcon = null;
+                        }
                     }
                 }
 
