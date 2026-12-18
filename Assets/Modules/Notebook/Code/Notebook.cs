@@ -181,6 +181,7 @@ namespace Airborne
                                     ScrubbableTimeState scrubTimeState,
                                     MapVisualsLookup visualsLookup,
                                     MapVisualsState visualsState,
+                                    FilesUi filesCanvas,
                                     PageCategoryId pageCategoryId,
                                     StringHash32 specifierId)
         {
@@ -221,7 +222,7 @@ namespace Airborne
             notebook.HeaderGroup.SetActive(!isMitigation && pageCategoryId != PageCategoryId.Pollutant);
 # endregion // MERGED LOGIC
 
-            if (specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
+            if (!specifierId.IsEmpty && specifierId.Equals(notebook.CurrSpecifierId)) { return; } // page is already open
             if (pageCategoryId == PageCategoryId.None) { return; } // no page associated with interactable
 
             var pageConfig = notebook.PageLookup[pageCategoryId];
@@ -267,10 +268,13 @@ namespace Airborne
                     // create new allocations of the correct category
                     VTSDataPoolsUtility.CreatePoolAllocs(dataPools, notebook, pageCategoryId);
                 }
+            }
 
-                notebook.CurrCategoryId = pageCategoryId;
-                notebook.CurrSpecifierId = specifierId;
+            notebook.CurrCategoryId = pageCategoryId;
+            notebook.CurrSpecifierId = specifierId;
 
+            if ((pageConfig.Flags & NotebookPageFlags.Timeline) != 0)
+            {
                 RefreshTimeline();
             }
 
@@ -280,6 +284,7 @@ namespace Airborne
             notebook.ReturnButton.gameObject.SetActive(!onHomePage);
 
             NotebookUtility.SetNotebookVisibility(notebook, true, false);
+            NotebookUtility.RefreshFilesGroups(notebook, filesCanvas.IsOpen);
         }
 
         public static PageCategoryId GetDefaultPage(Notebook notebook, TimeLoopType loopType)
@@ -296,6 +301,19 @@ namespace Airborne
             }
         }
 
+        public static void RefreshFilesGroups(Notebook notebook, bool filesOpen)
+        {
+            if (!notebook.PageLookup.ContainsKey(notebook.CurrCategoryId)) { return; }
+            var pageConfig = notebook.PageLookup[notebook.CurrCategoryId];
+
+            if (pageConfig.FilesGroup != null)
+            {
+                pageConfig.FilesGroup.alpha = filesOpen ? 1 : 0;
+                pageConfig.FilesGroup.blocksRaycasts = filesOpen;
+                pageConfig.FilesGroup.interactable = filesOpen;
+            }
+        }
+
         public static void OpenDefaultPage()
         {
             Find.State(out Notebook notebook);
@@ -307,6 +325,7 @@ namespace Airborne
             Find.State(out ScrubbableTimeState scrubTimeState);
             Find.State(out MapVisualsLookup visualsLookup);
             Find.State(out MapVisualsState visualsState);
+            Find.State(out FilesUi filesCanvas);
 
             notebook.DefaultPage = GetDefaultPage(notebook, notebook.LastLoopType);
             OpenPage(notebook,
@@ -318,11 +337,13 @@ namespace Airborne
                      scrubTimeState,
                      visualsLookup,
                      visualsState,
+                     filesCanvas,
                      notebook.DefaultPage,
                      default
             );
 
             notebook.CurrSpecifierId = default;
+            notebook.CurrCategoryId = notebook.DefaultPage;
 
             notebook.ReturnButton.gameObject.SetActive(false);
         }

@@ -84,8 +84,8 @@ namespace Airborne
             Find.State(out ScrubbableTimeState scrubTimeState);
             Find.State(out MapVisualsLookup visualsLookup);
             Find.State(out MapVisualsState visualsState);
-            
 
+            /*
             NotebookUtility.OpenPage(notebook,
                      buildingManifest,
                      actorScheduler,
@@ -95,6 +95,7 @@ namespace Airborne
                      scrubTimeState,
                      visualsLookup,
                      visualsState,
+                     filesCanvas,
                      PageCategoryId.Pollutant,
                      default
             );
@@ -110,6 +111,7 @@ namespace Airborne
                          scrubTimeState,
                          visualsLookup,
                          visualsState,
+                         filesCanvas,
                          PageCategoryId.Pollutant,
                          default
                 );
@@ -125,10 +127,14 @@ namespace Airborne
                          scrubTimeState,
                          visualsLookup,
                          visualsState,
+                         filesCanvas,
                          PageCategoryId.Goal,
                          default
                 );
             }
+            */
+
+            NotebookUtility.RefreshFilesGroups(notebook, filesCanvas.IsOpen);
         }
 
         public static void Setup(FilesUi filesCanvas, string goalText, Sprite residentSprite, Sprite secondarySprite)

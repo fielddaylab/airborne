@@ -11,7 +11,7 @@ namespace Airborne
         public override unsafe void RegisterSystems(ref SystemRegistrationTable ecs)
         {
             ecs.Register(&ProcessWork,
-                new SysUpdate(GameLoopPhase.Update, 0),
+                new SysUpdate(GameLoopPhase.Update, 50),
                 new SysPermissions()
                     .ReadWriteShared<FilesUi>()
             );

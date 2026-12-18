@@ -35,6 +35,7 @@ namespace Airborne
                     .ReadWriteShared<TheoryState>()
                     .ReadWriteShared<BuildingScenario>()
                     .ReadWriteShared<TimeScheduler>()
+                    .ReadShared<FilesUi>()
             );
         }
 
@@ -53,6 +54,7 @@ namespace Airborne
             Find.State(out TheoryState theoryState);
             Find.State(out BuildingScenario scenario);
             Find.State(out TimeScheduler timeRange);
+            Find.State(out FilesUi filesCanvas);
 
             int currHour = scrubTimeState.Scrubbing ? scrubTimeState.CurrentHourIndex : timeState.CurrentHourIndex;
 
@@ -62,7 +64,7 @@ namespace Airborne
             }
             else
             {
-                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState);
+                ProcessDefaultMode(notebookState, dragState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState, filesCanvas);
             }
         }
 
@@ -75,7 +77,8 @@ namespace Airborne
                                                InventoryState inventory,
                                                ScrubbableTimeState scrubTimeState,
                                                MapVisualsLookup visualsLookup,
-                                               MapVisualsState visualsState)
+                                               MapVisualsState visualsState,
+                                               FilesUi filesCanvas)
         {
             // click opens relevant page with vertical timeline
             // on click button
@@ -114,7 +117,7 @@ namespace Airborne
                     PageCategoryId id = hitIcon.PageCategory;
                     StringHash32 specifier = hitIcon.DataId;
 
-                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState, id, specifier);
+                    NotebookUtility.OpenPage(notebookState, buildingManifest, actorScheduler, timeState, buildingState, inventory, scrubTimeState, visualsLookup, visualsState, filesCanvas, id, specifier);
                 }
             }
         }

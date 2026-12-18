@@ -55,6 +55,7 @@ MonoBehaviour:
   Visuals: {fileID: 8845205155566121586}
   PrimaryHeader: 
   SecondaryHeader: 
+  FilesGroup: {fileID: 905635770062413879}
 --- !u!114 &8296404788634402140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93,6 +94,7 @@ MonoBehaviour:
   - {fileID: 7522046020144667557}
   - {fileID: 6393108438734014309}
   SensorySignsText: {fileID: 6490045037255189036}
+  CreateTheoryButton: {fileID: 2521015182266579995}
 --- !u!1 &311491405655035439
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,8 +762,9 @@ GameObject:
   m_Component:
   - component: {fileID: 872304648179768584}
   - component: {fileID: 6801626301292573102}
+  - component: {fileID: 905635770062413879}
   m_Layer: 0
-  m_Name: Create Theory
+  m_Name: Create Theory (Files Group)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -797,6 +800,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2686746398531119996}
   m_CullTransparentMesh: 1
+--- !u!225 &905635770062413879
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2686746398531119996}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &3258101918693244743
 GameObject:
   m_ObjectHideFlags: 0
@@ -1089,7 +1104,7 @@ GameObject:
   - component: {fileID: 2521015182266579995}
   - component: {fileID: 4898229696246412122}
   m_Layer: 5
-  m_Name: Place Meter Button
+  m_Name: Create Theory Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

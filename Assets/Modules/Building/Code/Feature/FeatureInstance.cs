@@ -104,7 +104,8 @@ namespace Airborne.Building {
                 Find.State(out Notebook notebook, out BuildingManifest buildingMan, out ActorScheduler scheduler, out TimeState state);
                 Find.State(out BuildingState buildState, out InventoryState inventory, out ScrubbableTimeState scrubState);
                 Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
-                NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, PageCategoryId.Feature, feature.Id);
+                Find.State(out FilesUi filesCanvas);
+                NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, filesCanvas, PageCategoryId.Feature, feature.Id);
                 ObservationUtility.OpenObservation(feature.GetComponent<Observable>());
                 return true;
             }

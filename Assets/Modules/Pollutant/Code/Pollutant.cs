@@ -17,6 +17,8 @@ namespace Airborne.Pollutants {
         public SymptomMask Symptoms;
         public FeatureMask FeatureSources;
         [TextArea] public string SensorySigns;
+        
+        [NonSerialized] public int PollutantIndex;
 
         [Header("Display")]
         public string DisplayName;

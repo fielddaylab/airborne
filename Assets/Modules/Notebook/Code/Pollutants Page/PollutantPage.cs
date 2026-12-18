@@ -1,14 +1,19 @@
-using UnityEngine;
-using UnityEngine.UI;
-using Airborne.Pollutants;
-using TMPro;
-using BeauUtil.Debugger;
-using System;
-using FieldDay;
-using Airborne.Scenario;
-using FieldDay.SharedState;
-using UnityEngine.Events;
+using Airborne.Building;
 using Airborne.Features;
+using Airborne.Inventory;
+using Airborne.Pollutants;
+using Airborne.Scenario;
+using Airborne.Schedule;
+using Airborne.Theory;
+using BeauUtil.Debugger;
+using FieldDay;
+using FieldDay.SharedState;
+using FieldDay.UI.Widgets;
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Airborne
 {
@@ -24,6 +29,10 @@ namespace Airborne
         [NonSerialized] public int ActiveTabCount;
         [NonSerialized] public int CurrentTabIndex;
         private Action[] m_TabClickHandlers;
+
+        [NonSerialized] public PollutantDefinition CurrPollutantDef;
+        public GuiButton CreateTheoryButton;
+
 
         public void OnRegister()
         {
@@ -51,6 +60,8 @@ namespace Airborne
             {
                 slot.gameObject.SetActive(false);
             }
+
+            CreateTheoryButton.OnClick.AddListener(() => { PollutantPageUtility.HandleCreateTheoryClicked(this); });
         }
 
         public void OnDeregister()
@@ -62,6 +73,8 @@ namespace Airborne
             }
 
             m_TabClickHandlers = null;
+
+            CreateTheoryButton.OnClick.RemoveAllListeners();
         }
     }
 
@@ -79,6 +92,7 @@ namespace Airborne
                 {
                     PollutantDefinition def = Find.NamedAsset<PollutantDefinition>(scenario.Pollutants[i]);
                     page.PollutantDefinitions[i] = def;
+                    def.PollutantIndex = i;
                     image.sprite = def.PollutantIcon;
                 }
             }
@@ -86,6 +100,39 @@ namespace Airborne
             LayoutTabs(page);
 
             Show(page, page.PollutantDefinitions[0]);
+        }
+
+        public static void HandleCreateTheoryClicked(PollutantPage page)
+        {
+            var theory = Find.State<TheoryState>();
+            var scenario = Find.State<BuildingScenario>();
+            TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDef.PollutantIndex);
+
+            // open theory page
+            Find.State(out Notebook notebook);
+            Find.State(out TimeState timeState);
+            Find.State(out BuildingManifest buildingManifest);
+            Find.State(out ActorScheduler actorScheduler);
+            Find.State(out BuildingState buildingState);
+            Find.State(out InventoryState inventory);
+            Find.State(out ScrubbableTimeState scrubTimeState);
+            Find.State(out MapVisualsLookup visualsLookup);
+            Find.State(out MapVisualsState visualsState);
+            Find.State(out FilesUi filesCanvas);
+
+            NotebookUtility.OpenPage(notebook,
+                     buildingManifest,
+                     actorScheduler,
+                     timeState,
+                     buildingState,
+                     inventory,
+                     scrubTimeState,
+                     visualsLookup,
+                     visualsState,
+                     filesCanvas,
+                     PageCategoryId.Theory,
+                     default
+            );
         }
 
         public static void SelectTab(PollutantPage page, int index)
@@ -131,7 +178,7 @@ namespace Airborne
             PopulateSources(page, definition.FeatureSources);
             PopulateSymptoms(page, definition.Symptoms);
 
-            // TODO: set TheoryCreationUtility.SelectPollutant here or when clicking to start creating a theory
+            page.CurrPollutantDef = definition;
         }
 
         private static void PopulateSources(PollutantPage page, FeatureMask mask)

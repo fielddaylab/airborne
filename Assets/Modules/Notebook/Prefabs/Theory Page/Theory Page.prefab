@@ -1588,8 +1588,9 @@ GameObject:
   - component: {fileID: 2838208844837799413}
   - component: {fileID: 2516919276107786806}
   - component: {fileID: 6842111657111064932}
+  - component: {fileID: 7493566207670191070}
   m_Layer: 5
-  m_Name: Check Evidence Button
+  m_Name: Check Evidence Button (Files Group)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1699,6 +1700,18 @@ MonoBehaviour:
   TooltipHeader: 
   Tooltip: 
   TooltipFooter: 
+--- !u!225 &7493566207670191070
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5870468165830421786}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6046075156670404421
 GameObject:
   m_ObjectHideFlags: 0
@@ -2743,6 +2756,7 @@ MonoBehaviour:
   Visuals: {fileID: 0}
   PrimaryHeader: Theory
   SecondaryHeader: 
+  FilesGroup: {fileID: 7493566207670191070}
 --- !u!114 &8289080394536475632
 MonoBehaviour:
   m_ObjectHideFlags: 0
