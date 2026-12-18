@@ -1,3 +1,4 @@
+using Airborne.Features;
 using Airborne.Inventory;
 using Airborne.Map;
 using Airborne.Observation;
@@ -30,6 +31,8 @@ namespace Airborne.Building {
 
         public FeatureFlags Flags;
         public Adjustment[] Contributions;
+
+        public FeatureType FeatureType;
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             var renderElement = GetComponent<RoomRenderElement>();
