@@ -329,10 +329,11 @@ namespace Airborne
 
         public static void UpdateMeterPlacementVisuals(PollutantPage page) {
             Find.State(out BuildingScenario scenario, out InventoryState inventory, out BuildingState buildingState, out BuildingManifest manifest);
+            Find.State(out TimeState timeState);
 
             int metersRemaining = scenario.MaxMeters - inventory.MetersUsed;
             byte usedMetersMask = MeterPlacementUtility.ComputeUsedPollutantMetersInRoom(buildingState.Meters, buildingState.Player.RoomIndex);
-            if (metersRemaining <= 0 || (usedMetersMask & (1u << page.CurrPollutantDefIndex)) != 0) {
+            if (timeState.Phase != TimePhase.InLoop || metersRemaining <= 0 || (usedMetersMask & (1u << page.CurrPollutantDefIndex)) != 0) {
                 page.CreateMeterButton.Interactable = false;
             } else {
                 page.CreateMeterButton.Interactable = true;
