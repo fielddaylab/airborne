@@ -23,7 +23,7 @@ namespace Airborne
     [PreloadOrder(6000)] // after ScenarioLoader
     public class Notebook : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
-        public Image HeaderIcon;
+        public InteractableIcon HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
         public GameObject HeaderGroup;
@@ -255,13 +255,29 @@ namespace Airborne
                 headerData.Sprite = headerElement.DefaultIcon;
                 headerData.PrimaryHeader = headerElement.DisplayLabel;
             }
-            
+
             // -- /TEMP --
 
             // populate header
-            notebook.HeaderIcon.sprite = headerData.Sprite;
+            notebook.HeaderIcon.SecondaryImage.enabled = false;
+            notebook.HeaderIcon.PrimaryImage.sprite = headerData.Sprite;
             notebook.PrimaryHeaderText.SetText(headerData.PrimaryHeader);
             notebook.SecondaryHeaderText.SetText(headerData.SecondaryHeader);
+
+            // TEMP  TODO: load dynamically per scenario
+            if (pageCategoryId == PageCategoryId.Theory)
+            {
+                // Init theory claim text
+                // -- TEMP --
+                StringHash32 residentId = "Grandma";
+                int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, residentId);
+                notebook.HeaderIcon.PrimaryImage.sprite = buildingManifest.Residents[residentIndex].MapElement.DefaultIcon;
+                var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+                var symptomVisualsEntry = symptomVisualsConfig.GetEntry(SymptomType.Fainting);
+                notebook.HeaderIcon.SecondaryImage.sprite = symptomVisualsEntry.Icon;
+                notebook.HeaderIcon.SecondaryImage.enabled = true;
+                // -- /TEMP --
+            }
 
             // populate timeline
             if ((pageConfig.Flags & NotebookPageFlags.Timeline) != 0)

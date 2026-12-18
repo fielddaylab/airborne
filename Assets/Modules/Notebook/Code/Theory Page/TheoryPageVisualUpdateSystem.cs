@@ -51,7 +51,9 @@ namespace Airborne
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
-            if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+            if (((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+                && (theoryState.SelectedSourceIndex != -1)
+                && (theoryState.SelectedPollutantIndex != -1))
             {
                 // refresh evidence
                 bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> theoryState.SelectedQuestionIndex) & 1) == 1;
