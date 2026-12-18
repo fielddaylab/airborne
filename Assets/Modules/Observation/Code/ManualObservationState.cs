@@ -11,7 +11,6 @@ using FieldDay.UI.Widgets;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static BeauUtil.Debugger.Profiling;
 
 namespace Airborne.Observation {
     public class ManualObservationState : SharedStateComponent, IScenePreload {
@@ -95,12 +94,12 @@ namespace Airborne.Observation {
         }
         
         public static void UpdateMeter(ObservationState obState, int hourIndex) {
-            Find.State(out ManualObservationState mobState, out BuildingState buildingState, out SimulationCache simCache);
+            Find.State(out ManualObservationState mobState, out BuildingState buildingState, out InventoryState inv);
             var meterView = obState.ActiveView as MeterObservationView;
             Assert.NotNull(meterView, "Invalid or no view attached to this Observable!");
 
             RuntimeMeterState meterState = buildingState.Meters[meterView.MeterIndex];
-            int level = simCache.RoomConditions[meterState.RoomIndex][hourIndex][meterState.PollutantIndex];
+            int level = inv.Rooms[meterState.RoomIndex].RoomLevels[hourIndex][meterState.PollutantIndex];
             UIMeterUtility.SetMeterValue(mobState.Meter, level, meterState.PollutantIndex);
         }
     }

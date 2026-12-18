@@ -784,6 +784,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CloseButton: {fileID: 3253729754117261825}
   Meter: {fileID: 1600003852204631741}
+  MeterLabel: {fileID: 4457473378810762697}
 --- !u!1 &5878155542702110187
 GameObject:
   m_ObjectHideFlags: 0
@@ -1166,7 +1167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 620924479082321858, guid: 7211fa89b1750f54c9a60d32a3af6177, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -32
       objectReference: {fileID: 0}
     - target: {fileID: 620924479082321858, guid: 7211fa89b1750f54c9a60d32a3af6177, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1198,6 +1199,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f940690c0768d249bc4a5bb75206c07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4457473378810762697 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4747135003522738381, guid: 7211fa89b1750f54c9a60d32a3af6177, type: 3}
+  m_PrefabInstance: {fileID: 8952336140192267524}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &8403965186431969990 stripped
