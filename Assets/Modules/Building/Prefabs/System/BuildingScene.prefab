@@ -593,7 +593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_MeterPrefab: {fileID: 1506263824743327307, guid: 085a49d4eb7c1e44f8a46e2191cf4213, type: 3}
-  m_MeterRoot: {fileID: 8752172053255785982}
+  MeterPool: {fileID: 8752172053255785982}
   RoomBounds: []
   RoomNames: []
   ResidentNames: []

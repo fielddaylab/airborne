@@ -24,8 +24,7 @@ namespace Airborne.Player {
                 BuildingUtility.EnableRoomCamera(Find.State<CameraFocusState>(), roomInstance);
             }
 
-            ActionPost post = BuildingLookup.GetPostInstance(roomInstance, postIndex);
-            controller.transform.position = post.transform.position;
+            BuildingUtility.SnapObjectToPost(controller.transform, manifest, roomIndex, postIndex);
         }
 
         static public void UpdateActiveRoomFromLocation(PlayerController controller, RoomFocusState focusState, BuildingManifest manifest) {

@@ -30,7 +30,7 @@ $call ScheduleResidentScript(12, "Grandma", LevelAlpha.Ambient.Grandma.Hour12)
 $call ScheduleResidentScript(13, "Grandma", LevelAlpha.Ambient.Grandma.Hour13)
 $call ScheduleResidentSymptom(14, "Grandma", AirwayIrritation)
 $call ScheduleResidentSymptom(16, "Grandma", Dizziness)
-$call ScheduleResidentSymptom(17, "Grandma", Fainting)
+$call ScheduleResidentSymptom(17, "Grandma", Fainting-Major)
 
 // Older sister
 $call ScheduleResidentLocation(10, "OlderSister", "Bedroom", "OlderSisterPost")

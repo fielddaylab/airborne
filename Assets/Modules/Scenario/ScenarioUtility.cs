@@ -4,6 +4,7 @@ using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
 using Airborne.Schedule;
+using Airborne.Tools;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -62,6 +63,17 @@ namespace Airborne.Scenario {
                 if ((manifest.Features[i].Flags & FeatureFlags.AccelerateDiffusion) != 0) {
                     simulator.FeatureDiffusionAccelerationMap.Set(i);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Loads all already-placed meters.
+        /// </summary>
+        static public void LoadPlacedMeters(BuildingManifest manifest, InventoryState inventory, BuildingState buildingState) {
+            for(int i = 0; i < inventory.MetersUsed; i++) {
+                ref RuntimeMeterState runtimeMeter = ref buildingState.Meters[i];
+                MeterPlacementUtility.CopyInventoryMeterToRuntime(inventory.Meters[i], ref runtimeMeter);
+                BuildingUtility.AllocateMeter(manifest, i, runtimeMeter);
             }
         }
 
@@ -347,6 +359,14 @@ namespace Airborne.Scenario {
             // observe the existence of the passages in the room
             foreach(var passageBit in roomInstance.PassageMask) {
                 if (!inventoryState.PassagesRevealedBits.IsSet(passageBit)) {
+                    PassageInstance passage = manifest.Passages[passageBit];
+                    // if this requires both rooms to be revealed
+                    if ((passage.Flags & PassageFlags.RequireBothRoomsForReveal) != 0) {
+                        ushort bothRoomsMask = (ushort)((1u << passage.Source.Index) | (1u << passage.Target.Index));
+                        if ((inventoryState.RoomsRevealedBits & bothRoomsMask) != bothRoomsMask) {
+                            continue;
+                        }
+                    }
                     inventoryState.PassagesRevealedBits.Set(passageBit);
                     inventoryState.DirtyBits |= InventoryDirtyFlags.Passages;
                     changedFlags |= InventoryDirtyFlags.Passages;

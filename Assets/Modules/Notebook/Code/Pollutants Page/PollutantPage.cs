@@ -93,7 +93,7 @@ namespace Airborne
             {
                 if (page.Tabs[i].Icon is Image image)
                 {
-                    PollutantDefinition def = Find.NamedAsset<PollutantDefinition>(scenario.Pollutants[i]);
+                    PollutantDefinition def = scenario.CachedPollutantAssets[i];
                     page.PollutantDefinitions[i] = def;
                     def.PollutantIndex = i;
                     image.sprite = def.PollutantIcon;

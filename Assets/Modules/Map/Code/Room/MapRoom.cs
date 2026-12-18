@@ -1,4 +1,5 @@
 using BeauUtil;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -9,7 +10,8 @@ namespace Airborne
 {
     public class MapRoom : MonoBehaviour
     {
-        public int RoomIndex;
+        [NonSerialized] public int RoomIndex;
+        public SerializedHash32 RoomName;
         public TMP_Text RoomNameText;
         public MapPositionGroup ResidentPositions;
         public MapPositionGroup FeaturePositions;

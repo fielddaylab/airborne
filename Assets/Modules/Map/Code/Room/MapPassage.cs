@@ -1,5 +1,6 @@
 using Airborne.Building;
 using BeauUtil;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +17,8 @@ namespace Airborne
 
     public class MapPassage : MonoBehaviour
     {
-        public int PassageIndex;
+        [NonSerialized] public int PassageIndex;
+        public SerializedHash32 PassageName;
         public Image BG;
         public Image Icon;
         public PassageType PassageType;

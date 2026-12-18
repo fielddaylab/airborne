@@ -18,7 +18,8 @@ namespace Airborne.Schedule {
             [ConfigVar("FastForward Timescale (Fastest)", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardTimeScaleFastest = 3;
             [ConfigVar("FastForward Hold Duration", 1.5f, 5.0f, Category = "Timeline")] static public float FastForwardHoldDuration = 3;
             [ConfigVar("FastForward Start Hold Threshold", 0.01f, 0.5f, Category = "Timeline")] static public float FastForwardStartHoldThreshold = 0.1F;
-            [ConfigVar("Scrub Key Multiplier", 1f, 3f, Category = "Timeline")] static public float ScrubMultiplier = 2F;
+            [ConfigVar("Scrub Key Multiplier", 1f, 5f, Category = "Timeline")] static public float ScrubMultiplier = 2F;
+            [ConfigVar("Seconds Per Hour (Scrub)", 3f, 60, Category = "Timeline")] static public float ScrubSecondsPerHour = 2F;
             [ConfigVar("Seconds Per Hour (Investigation)", 3, 60, Category = "Timeline")] static public float InvestigationSecondsPerHour = 10;
             [ConfigVar("Seconds Per Hour (Mitigation)", 3, 60, Category = "Timeline")] static public float MitigationSecondsPerHour = 10;
         }

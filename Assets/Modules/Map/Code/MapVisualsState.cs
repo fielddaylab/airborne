@@ -52,17 +52,32 @@ namespace Airborne
             ObjectLookup = new Dictionary<StringHash32, InteractableIcon>();
             MeterPollutantLookup = new Dictionary<StringHash32, MeterContext>();
 
+            // populate objects from pools using building manifest and construct a lookup to map ids to visual instances
+            var buildingManifest = Find.State<BuildingManifest>();
+            var pools = Find.State<MapVisualsPools>();
+
             // find and store rooms by index
             AllMapRooms = MapGroup.GetComponentsInChildren<MapRoom>();
+            foreach (var room in AllMapRooms) {
+                room.RoomIndex = BuildingLookup.GetRoomIndex(buildingManifest, room.RoomName);
+            }
             Array.Sort(AllMapRooms, (a, b) => a.RoomIndex.CompareTo(b.RoomIndex)); // ensures AllMapRooms indexing aligns with buildingManifest.Rooms
 
             // find and store map passages by index
             AllMapPassages = MapGroup.GetComponentsInChildren<MapPassage>();
+            foreach(var passage in AllMapPassages) {
+                passage.PassageIndex = BuildingLookup.GetPassageIndex(buildingManifest, passage.PassageName);
+            }
             Array.Sort(AllMapPassages, (a, b) => a.PassageIndex.CompareTo(b.PassageIndex));
 
-            // populate objects from pools using building manifest and construct a lookup to map ids to visual instances
-            var buildingManifest = Find.State<BuildingManifest>();
-            var pools = Find.State<MapVisualsPools>();
+            BitSet64 passagesWithTwoIcons = default;
+            for(int i = 0; i < AllMapPassages.Length - 1; i++) {
+                if (AllMapPassages[i].PassageIndex == AllMapPassages[i + 1].PassageIndex) {
+                    passagesWithTwoIcons.Set(AllMapPassages[i].PassageIndex);
+                    i++;
+                }
+            }
+            
 
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
             // also include keys to the baked interactables like passageways
@@ -98,7 +113,7 @@ namespace Airborne
                 if (i >= buildingManifest.Passages.Length) { continue; } // TEMP skip until all passages are defined
 
                 int passageIndex = AllMapPassages[i].PassageIndex;
-                if (buildingManifest.Passages[passageIndex].IsBidirectional) {
+                if (!passagesWithTwoIcons[passageIndex]) {
                     ObjectLookup.Add(buildingManifest.PassageNames[passageIndex], AllMapPassages[i].Interactable);
                 } else {
                     // split name into src and target
@@ -118,7 +133,7 @@ namespace Airborne
             for (int i = 0; i < AllMapRooms.Length; i++) {
                 if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
 
-                AllMapRooms[i].RoomNameText.SetText(buildingManifest.Rooms[AllMapRooms[i].RoomIndex].name); // TODO: is "name" of obj enough? Or do we need to encode the name in the instance?
+                AllMapRooms[i].RoomNameText.SetText(buildingManifest.Rooms[AllMapRooms[i].RoomIndex].MapElement.DisplayLabel);
 
                 // lay out / accommodate non-transitory objects (features)
                 MapPositionUtility.LayOut(AllMapRooms[i].FeaturePositions, this, AllMapRooms[i].FeaturesToAccommodate);

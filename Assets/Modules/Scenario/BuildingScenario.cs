@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
@@ -6,8 +7,10 @@ using Airborne.Schedule;
 using Airborne.Theory;
 using BeauUtil;
 using BeauUtil.Debugger;
+using FieldDay;
 using FieldDay.Assets;
 using FieldDay.Debugging;
+using FieldDay.Scenes;
 using FieldDay.Scripting;
 using FieldDay.SharedState;
 using Leaf;
@@ -19,11 +22,21 @@ namespace Airborne.Scenario {
     /// Description of scenario-specific data (i.e. pollutants, meter count)
     /// </summary>
     [SharedReadOnly]
-    public sealed class BuildingScenario : SharedStateComponent, IBaked {
+    public sealed class BuildingScenario : SharedStateComponent, IBaked, IScenePreload {
         [AssetName(typeof(PollutantDefinition))] public StringHash32[] Pollutants;
         [Range(0, BuildingConsts.MaxMeters)] public int MaxMeters = 4;
         public TheoryQuestionType[] TheoryQuestions;
         public int RequiredSymptomObservationCount;
+
+        [NonSerialized] public PollutantDefinition[] CachedPollutantAssets;
+
+        IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
+            CachedPollutantAssets = new PollutantDefinition[Pollutants.Length];
+            for(int i = 0; i < Pollutants.Length; i++) {
+                CachedPollutantAssets[i] = Find.NamedAsset<PollutantDefinition>(Pollutants[i]);
+            }
+            return null;
+        }
 
 #if UNITY_EDITOR
 

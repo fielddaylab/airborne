@@ -6,6 +6,7 @@ using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.Mathematics;
+using FieldDay.Scripting;
 using FieldDay.SharedState;
 using ScriptableBake;
 using TinyIL;
@@ -20,7 +21,8 @@ namespace Airborne.Building {
     [SharedReadOnly]
     public sealed class BuildingManifest : SharedStateComponent, IBaked {
         [SerializeField, EditModeOnly] private MeterInstance m_MeterPrefab;
-        [SerializeField, EditModeOnly] private Transform m_MeterRoot;
+        
+        [EditModeOnly] public Transform MeterPool;
 
         [HideInInspector] public RectExtents[] RoomBounds;
 
@@ -55,11 +57,19 @@ namespace Airborne.Building {
             BuildNameTable(context.Scene, BuildingConsts.MaxItems, out ItemNames, out Items, (a) => a.Id, (a, i) => a.Index = i);
             BuildNameTable(context.Scene, BuildingConsts.MaxClues, out ClueNames, out Clues, (a) => a.Id, (a, i) => a.Index = i);
 
+            Assert.NotNullOrDestroyed(MeterPool);
+            Assert.NotNullOrDestroyed(m_MeterPrefab);
+
             BuildingScenario scenario = Find.Any<BuildingScenario>();
             if (scenario != null) {
                 Meters = new MeterInstance[scenario.MaxMeters];
                 for(int i = 0; i < Meters.Length; i++) {
-                    Meters[i] = Instantiate(m_MeterPrefab, m_MeterRoot);
+                    MeterInstance meter = Instantiate(m_MeterPrefab, MeterPool);
+                    meter.Index = i;
+                    meter.name = "Meter " + i.ToString();
+                    Meters[i] = meter;
+                    meter.gameObject.SetActive(false);
+                    context.QueueAdditionalBake(meter.gameObject);
                 }
             } else {
                 Log.Error("[BuildingManifest] Could not find a 'BuildingScenario'");
@@ -67,7 +77,6 @@ namespace Airborne.Building {
             }
 
             m_MeterPrefab = null;
-            m_MeterRoot = null;
 
             RoomBounds = new RectExtents[Rooms.Length];
             for(int i = 0; i < Rooms.Length; i++) {

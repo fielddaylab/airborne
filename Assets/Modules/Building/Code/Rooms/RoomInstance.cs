@@ -84,5 +84,74 @@ namespace Airborne.Building {
         }
 
         #endregion // Post Name Resolution
+
+        /// <summary>
+        /// Computes a mask of all posts with the given type.
+        /// </summary>
+        static public BitSet32 ComputePostsWithType(RoomInstance room, ActionPostType postType) {
+            BitSet32 mask = default;
+
+            ActionPost[] posts = room.Posts;
+            int postCount = posts.Length;
+            for (int i = 0; i < postCount; i++) {
+                ActionPost post = posts[i];
+                mask.Set(i, post.Type == postType);
+            }
+
+            return mask;
+        }
+
+        /// <summary>
+        /// Finds the closest post to the given point among the given set.
+        /// </summary>
+        static public int FindClosestPost(RoomInstance room, BitSet32 availablePosts, Vector2 closestToPoint) {
+            ActionPost[] posts = room.Posts;
+            
+            int closestIndex = -1;
+            float closestIndexSqrDist = float.MaxValue;
+            foreach (var postIndex in availablePosts) {
+                ActionPost post = posts[postIndex];
+
+                Vector2 vec = post.Position - closestToPoint;
+                vec.y *= BuildingConsts.FakeViewTiltYMult;
+                float distSqr = Vector2.SqrMagnitude(vec);
+                if (distSqr < closestIndexSqrDist) {
+                    closestIndex = postIndex;
+                    closestIndexSqrDist = distSqr;
+                }
+            }
+
+            return closestIndex;
+        }
+
+        /// <summary>
+        /// Snaps a transform to the given room and post along the XY plane.
+        /// </summary>
+        static public Vector2 GetPostPosition(BuildingManifest manifest, int roomIndex, int postIndex) {
+            RoomInstance room = BuildingLookup.GetRoomInstance(manifest, roomIndex);
+            ActionPost post = BuildingLookup.GetPostInstance(room, postIndex);
+            return post.Position;
+        }
+    }
+
+    static public partial class BuildingUtility {
+        /// <summary>
+        /// Snaps a transform to the given room and post along the XY plane.
+        /// </summary>
+        static public void SnapObjectToPost(Transform transform, BuildingManifest manifest, int roomIndex, int postIndex) {
+            Vector3 newPos = BuildingLookup.GetPostPosition(manifest, roomIndex, postIndex);
+            newPos.z = transform.position.z;
+            transform.position = newPos;
+        }
+
+        /// <summary>
+        /// Snaps a transform to the given room and post along the XY plane.
+        /// </summary>
+        static public void SnapObjectToPost(Transform transform, BuildingManifest manifest, int roomIndex, int postIndex, out ActionPost post) {
+            Vector3 newPos = BuildingLookup.GetPostPosition(manifest, roomIndex, postIndex);
+            newPos.z = transform.position.z;
+            transform.position = newPos;
+            post = manifest.Rooms[roomIndex].Posts[postIndex];
+        }
     }
 }

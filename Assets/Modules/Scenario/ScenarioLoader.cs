@@ -53,6 +53,11 @@ namespace Airborne.Scenario {
             if (context.Contains("ResumingFromSave")) {
                 // TODO: load save data if we're resuming from save data
             }
+
+            yield return null;
+
+            // load in any meters that have already been placed
+            ScenarioUtility.LoadPlacedMeters(manifest, inv, buildingState);
         }
 
         protected override void OnSceneEnable() {

@@ -29,7 +29,7 @@ namespace Airborne.Inventory {
         [NonSerialized] public BitSet32 ItemsCollected;
         [NonSerialized] public BitSet32 CluesCollected;
 
-        [NonSerialized] public MeterPlacement[] Meters;
+        [NonSerialized] public MeterPlacementRecord[] Meters;
         [NonSerialized] public int MetersUsed;
 
         [NonSerialized] public InventoryDirtyFlags DirtyBits;
@@ -60,7 +60,7 @@ namespace Airborne.Inventory {
         public byte ObservedScanaryMask;
     }
 
-    public struct MeterPlacement {
+    public struct MeterPlacementRecord {
         public byte RoomIndex;
         public byte PostIndex;
         public byte PollutantIndex;
@@ -91,7 +91,7 @@ namespace Airborne.Inventory {
             inv.Rooms = new RoomInventory[counts.RoomCount];
             inv.Residents = new ResidentInventory[counts.ResidentCount];
             inv.Features = new FeatureInventory[counts.FeatureCount];
-            inv.Meters = new MeterPlacement[maxMeters];
+            inv.Meters = new MeterPlacementRecord[maxMeters];
 
             inv.RoomsRevealedBits = 0;
             inv.ItemsCollected = default;

@@ -261,10 +261,8 @@ namespace Airborne.Building {
             } else {
                 instance.gameObject.SetActive(true);
 
-                RoomInstance room = BuildingLookup.GetRoomInstance(manifest, state.RoomIndex);
-                ActionPost post = BuildingLookup.GetPostInstance(room, state.PostIndex);
-
-                instance.transform.position = post.transform.position;
+                BuildingUtility.SnapObjectToPost(instance.transform, manifest, state.RoomIndex, state.PostIndex, out ActionPost post);
+                // TODO: query post to determine pose, facing, etc
             }
         }
 

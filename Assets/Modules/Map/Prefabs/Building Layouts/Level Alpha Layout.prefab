@@ -590,6 +590,14 @@ PrefabInstance:
       propertyPath: PassageIndex
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.LToBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 500333189
+      objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -716,6 +724,14 @@ PrefabInstance:
       propertyPath: RoomIndex
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_Source
+      value: Kitchen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_HashValue
+      value: 3129420751
+      objectReference: {fileID: 0}
     - target: {fileID: 8195568007884635695, guid: a7961285f1c67cb4e8de642218091134, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -820,7 +836,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
       propertyPath: RoomIndex
-      value: 3
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_Source
+      value: Basement
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_HashValue
+      value: 677695724
       objectReference: {fileID: 0}
     - target: {fileID: 8195568007884635695, guid: a7961285f1c67cb4e8de642218091134, type: 3}
       propertyPath: m_Pivot.x
@@ -927,6 +951,14 @@ PrefabInstance:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.KToL
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 2780632867
       objectReference: {fileID: 0}
     - target: {fileID: 4583579331068090177, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1058,6 +1090,14 @@ PrefabInstance:
       propertyPath: PassageIndex
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.LToBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 500333189
+      objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1172,6 +1212,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bedroom
       objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomIndex
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_Source
+      value: Bedroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_HashValue
+      value: 3386701847
+      objectReference: {fileID: 0}
     - target: {fileID: 8195568007884635695, guid: a7961285f1c67cb4e8de642218091134, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1278,6 +1330,14 @@ PrefabInstance:
       propertyPath: RoomIndex
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_Source
+      value: LivingRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765352138902870049, guid: a7961285f1c67cb4e8de642218091134, type: 3}
+      propertyPath: RoomName.m_HashValue
+      value: 1462918219
+      objectReference: {fileID: 0}
     - target: {fileID: 8195568007884635695, guid: a7961285f1c67cb4e8de642218091134, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1377,12 +1437,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1564023798322184289}
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: IsSrc
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageType
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.BaseToK
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 3812949084
       objectReference: {fileID: 0}
     - target: {fileID: 4583579331068090177, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1514,6 +1586,14 @@ PrefabInstance:
       propertyPath: PassageIndex
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Window.K
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 3631175494
+      objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1618,7 +1698,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: IsSrc
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageType
@@ -1627,6 +1707,14 @@ PrefabInstance:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.BaseToK
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 3812949084
       objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x
@@ -1745,6 +1833,14 @@ PrefabInstance:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageType
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Passage.LToBed
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 1140662279
       objectReference: {fileID: 0}
     - target: {fileID: 4583579331068090177, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1871,6 +1967,14 @@ PrefabInstance:
     - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: PassageIndex
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_Source
+      value: Window.L
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603857004679034675, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
+      propertyPath: PassageName.m_HashValue
+      value: 3681508351
       objectReference: {fileID: 0}
     - target: {fileID: 4653557713713770292, guid: a36b8d75a061e1841ae75d268c12786a, type: 3}
       propertyPath: m_Pivot.x

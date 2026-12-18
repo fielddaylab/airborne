@@ -22,6 +22,7 @@ namespace Airborne.Building {
         public RoomInstance Target;
         [Range(1, 24)] public int Rank = 1;
         public bool IsBidirectional = true;
+        public PassageFlags Flags;
 
 #if UNITY_EDITOR
 
@@ -37,10 +38,19 @@ namespace Airborne.Building {
             if (!Source) {
                 Source = GetComponentInParent<RoomInstance>();
             }
+            if (!Target) {
+                IsBidirectional = false;
+                Flags &= ~PassageFlags.RequireBothRoomsForReveal;
+            }
             return true;
         }
 
 #endif // UNITY_EDITOR
+    }
+
+    [Flags]
+    public enum PassageFlags {
+        RequireBothRoomsForReveal = 0x1
     }
 
     static public partial class PassageUtility {
