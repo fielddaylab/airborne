@@ -95,6 +95,7 @@ MonoBehaviour:
   - {fileID: 6393108438734014309}
   SensorySignsText: {fileID: 6490045037255189036}
   CreateTheoryButton: {fileID: 2521015182266579995}
+  SymptomCounterText: {fileID: 7508565560378096005}
 --- !u!1 &311491405655035439
 GameObject:
   m_ObjectHideFlags: 0

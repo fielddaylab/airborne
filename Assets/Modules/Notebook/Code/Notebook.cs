@@ -19,6 +19,7 @@ using System.Collections;
 
 namespace Airborne
 {
+    [PreloadOrder(6000)] // after ScenarioLoader
     public class Notebook : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
         public Image HeaderIcon;

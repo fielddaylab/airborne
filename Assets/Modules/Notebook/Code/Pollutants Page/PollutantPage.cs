@@ -5,11 +5,13 @@ using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
+using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
 using System;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -33,6 +35,7 @@ namespace Airborne
         [NonSerialized] public PollutantDefinition CurrPollutantDef;
         public GuiButton CreateTheoryButton;
 
+        public TMP_Text SymptomCounterText;
 
         public void OnRegister()
         {
@@ -104,8 +107,15 @@ namespace Airborne
 
         public static void HandleCreateTheoryClicked(PollutantPage page)
         {
+            Find.State(out InventoryState inventory);
+            Find.State(out BuildingScenario scenario);
+            InventoryUtility.GatherObservedSymptoms(inventory, out SymptomMask minorMask, out SymptomMask majorMask, out int totalCount);
+            if (totalCount < scenario.RequiredSymptomObservationCount)
+            {
+                return;
+            }
+
             var theory = Find.State<TheoryState>();
-            var scenario = Find.State<BuildingScenario>();
             TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDef.PollutantIndex);
 
             // open theory page
@@ -114,7 +124,6 @@ namespace Airborne
             Find.State(out BuildingManifest buildingManifest);
             Find.State(out ActorScheduler actorScheduler);
             Find.State(out BuildingState buildingState);
-            Find.State(out InventoryState inventory);
             Find.State(out ScrubbableTimeState scrubTimeState);
             Find.State(out MapVisualsLookup visualsLookup);
             Find.State(out MapVisualsState visualsState);
@@ -178,6 +187,11 @@ namespace Airborne
             PopulateSources(page, definition.FeatureSources);
             PopulateSymptoms(page, definition.Symptoms);
 
+            SymptomMask minorMask, majorMask;
+            Find.State(out InventoryState inventory);
+            InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask, out int totalCount);
+            UpdateObservedSymptomsVisuals(page, minorMask, totalCount);
+
             page.CurrPollutantDef = definition;
         }
 
@@ -216,5 +230,31 @@ namespace Airborne
                 slot++;
             }
         }
+
+        public static void UpdateObservedSymptomsVisuals(PollutantPage page, SymptomMask mask, int minorCount)
+        {
+            int slot = 0;
+            uint bits = (uint)mask;
+
+            for (int i = 0; bits != 0 && slot < page.SymptomIcons.Length; i++, bits >>= 1)
+            {
+                // if ((bits & 1) == 0) { continue; }
+                SymptomType type = (SymptomType)i;
+                bool confirmed = (mask & (SymptomMask)(1u << (int)type)) != 0;
+
+                page.SymptomIcons[slot].SetIconStatus(confirmed ? SymptomIconStatusType.Confirmed : SymptomIconStatusType.None, GuiWidgetUpdateFlags.Default);
+                slot++;
+            }
+
+            Find.State(out BuildingScenario scenario);
+
+            // update count
+            StringBuilder sb = new StringBuilder();
+            sb.Append(minorCount.ToStringLookup());
+            sb.Append("/");
+            sb.Append(scenario.RequiredSymptomObservationCount.ToStringLookup());
+            page.SymptomCounterText.SetText(sb.ToString());
+        }
+
     }
 }
