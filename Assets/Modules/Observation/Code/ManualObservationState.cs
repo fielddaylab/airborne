@@ -20,13 +20,17 @@ namespace Airborne.Observation {
         [Space] 
         public GameObject MeterUI;
         public UIMeterDisplay Meter;
+        public GuiButton MeterClearButton;
         public MeterButton[] MeterButtons;  // 4
         
         public IEnumerator<WorkSlicer.Result?> Preload() {
             FeatureToggle.OnToggleChanged.Register(OnFeatureToggle);
             for (int i = 0; i < MeterButtons.Length; i++) {
-                MeterButtons[i].Init(i);
+                MeterButtons[i].Init(i + 1);
             }
+            MeterClearButton.OnClick.Register(() => {
+                ObservationUtility.ApplyMeterLog(0);
+            });
             
             return null;
         }
@@ -74,9 +78,21 @@ namespace Airborne.Observation {
             NotebookUtility.UpdateFeatureVTS(obState.ActiveView.DataId, newLog, scrubState.CurrentHourIndex);
         }
         
-        public static void ApplyMeterLog(ManualObservationState mobState) {
-            // on toggle call to update data
-            // todo
+        public static void ApplyMeterLog(int level) {
+            Find.State(out ScrubbableTimeState scrubState, out InventoryState inventory);
+            Find.State(out ObservationState obState, out ManualObservationState mobState);
+
+            var meterView = obState.ActiveView as MeterObservationView;
+            Assert.NotNull(meterView, "Invalid or no view!");
+
+            int meterIndex = meterView.MeterIndex;
+            RuntimeMeterState meterState = Find.State<BuildingState>().Meters[meterIndex];
+
+            // update data
+            inventory.Rooms[meterState.RoomIndex].RoomLevels[scrubState.CurrentHourIndex][meterState.PollutantIndex] = (byte) level;
+
+            UpdateMeter(obState, scrubState.CurrentHourIndex);
+            NotebookUtility.UpdateMeterVTS(obState.ActiveView.DataId, level, scrubState.CurrentHourIndex);
         }
         
         public static void UpdateFeatureToggle(ObservationState obState, int hourIndex) {
