@@ -14,6 +14,7 @@ using UnityEngine;
 namespace Airborne.Observation {
     public class ManualObservationState : SharedStateComponent, IScenePreload {
         public GuiButton FeatureToggle;
+        public EnabledToggleStyle FeatureToggleStyle;
 
         [Space] 
         public GameObject MeterUI;
@@ -60,16 +61,15 @@ namespace Airborne.Observation {
             Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
             
             // update data
-            var currentBit = inventory.Features[featureView.FeatureIndex].RecordedActivationStates << scrubState.CurrentHourIndex;
+            byte mask = (byte)(1 << scrubState.CurrentHourIndex);
             if (newLog) {
-                inventory.Features[featureView.FeatureIndex].RecordedActivationStates 
-                    = (byte)(currentBit | (1 << scrubState.CurrentHourIndex));
+                inventory.Features[featureView.FeatureIndex].RecordedActivationStates |= mask;
             }
             else {
-                inventory.Features[featureView.FeatureIndex].RecordedActivationStates 
-                    = (byte)(currentBit & ~(1 << scrubState.CurrentHourIndex));
+                inventory.Features[featureView.FeatureIndex].RecordedActivationStates &= (byte)~mask;
             }
             
+            UpdateFeatureToggle(obState, scrubState.CurrentHourIndex);
             NotebookUtility.UpdateFeatureVTS(obState.ActiveView.DataId, newLog, scrubState.CurrentHourIndex);
         }
         
@@ -79,13 +79,16 @@ namespace Airborne.Observation {
         }
         
         public static void UpdateFeatureToggle(ObservationState obState, int hourIndex) {
-            Find.State(out ManualObservationState mobState, out InventoryState inventory);
+            Find.State(out ManualObservationState mobState, out InventoryState inventory, out BuildingManifest manifest);
             var featureView = obState.ActiveView as FeatureObservationView;
             Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
             
-            var enabled = inventory.Features[featureView.FeatureIndex].RecordedActivationStates << hourIndex == 1;
-            
-            mobState.FeatureToggle.SetToggleState(enabled, GuiWidgetUpdateFlags.SkipCallbacks);
+            byte recordedStates = inventory.Features[featureView.FeatureIndex].RecordedActivationStates;
+            bool enabled = (recordedStates & (1 << hourIndex)) != 0;
+
+            FeatureInstance feature = manifest.Features[featureView.FeatureIndex];
+            mobState.FeatureToggle.SetToggleState(enabled);
+            mobState.FeatureToggleStyle.ReflectToggleState(mobState.FeatureToggle, feature.MapElement.ActiveStateColors.On, feature.MapElement.ActiveStateColors.Off);
             // we could not SkipCallbacks here and this could trigger the 'reveal' ...
         }
         
