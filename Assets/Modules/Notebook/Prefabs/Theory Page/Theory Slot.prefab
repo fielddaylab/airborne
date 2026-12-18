@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7938105230700264063}
   - component: {fileID: 3814174290723325456}
   - component: {fileID: 6620628197037041112}
+  - component: {fileID: 2957665479117933164}
   m_Layer: 5
   m_Name: Theory Slot
   m_TagString: Untagged
@@ -76,6 +77,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2957665479117933164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4207805625636023339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d297d6c536a1b43b5088308b740438, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DragReceiver: {fileID: 1518003827479214669}
 --- !u!1 &6882286441692517243
 GameObject:
   m_ObjectHideFlags: 0
