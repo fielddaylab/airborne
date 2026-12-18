@@ -44,7 +44,7 @@ namespace Airborne
         public TMP_Text QuestionText;
 
         public SimpleLayoutGroup EvidenceLayout;
-        public DragReceiver[] EvidenceSlots;
+        public TheorySlot[] EvidenceSlots;
         public GameObject[] PlusSigns;
 
         public GuiButton CheckEvidenceBtn;
@@ -177,7 +177,7 @@ namespace Airborne
 
             for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
             {
-                DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i], notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
+                DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i].DragReceiver, notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
             }
         }
 
@@ -201,7 +201,7 @@ namespace Airborne
 
             for (int i = 0; i < theoryPage.PlusSigns.Length; i++)
             {
-                theoryPage.PlusSigns[i].SetActive(i < activeEvidenceSlots + 1);
+                theoryPage.PlusSigns[i].SetActive(i < activeEvidenceSlots - 1);
             }
 
             // rebuild layout with active objects

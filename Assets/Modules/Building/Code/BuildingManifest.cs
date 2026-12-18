@@ -32,6 +32,7 @@ namespace Airborne.Building {
         [HideInInspector] public StringHash32[] PassageNames;
         [HideInInspector] public StringHash32[] ItemNames;
         [HideInInspector] public StringHash32[] ClueNames;
+        [HideInInspector] public StringHash32[] MeterNames;
 
         [HideInInspector] public RoomInstance[] Rooms;
         [HideInInspector] public Resident[] Residents;
@@ -63,7 +64,8 @@ namespace Airborne.Building {
             BuildingScenario scenario = Find.Any<BuildingScenario>();
             if (scenario != null) {
                 Meters = new MeterInstance[scenario.MaxMeters];
-                for(int i = 0; i < Meters.Length; i++) {
+                MeterNames = new StringHash32[BuildingConsts.MaxMeters];
+                for (int i = 0; i < Meters.Length; i++) {
                     MeterInstance meter = Instantiate(m_MeterPrefab, MeterPool);
                     string meterName = "Meter." + i.ToString();
                     meter.Index = i;
@@ -73,6 +75,7 @@ namespace Airborne.Building {
                     Meters[i] = meter;
                     meter.gameObject.SetActive(false);
                     context.QueueAdditionalBake(meter.gameObject);
+                    MeterNames[i] = meterName;
                 }
             } else {
                 Log.Error("[BuildingManifest] Could not find a 'BuildingScenario'");
@@ -134,6 +137,7 @@ namespace Airborne.Building {
             hash = Unsafe.CombineHash32(hash, PassageNames);
             hash = Unsafe.CombineHash32(hash, ItemNames);
             hash = Unsafe.CombineHash32(hash, ClueNames);
+            hash = Unsafe.CombineHash32(hash, MeterNames);
 
             NamesHash = hash;
 
@@ -367,6 +371,32 @@ namespace Airborne.Building {
         }
 
         #endregion // Clue Name Resolution
+
+        #region Meter Name Resolution
+
+        static public int GetMeterIndex(BuildingManifest manifest, StringHash32 meterName)
+        {
+            Assert.NotNullOrDestroyed(manifest);
+            int index = ArrayUtils.IndexOf(manifest.MeterNames, meterName);
+            Assert.True(index >= 0, "Meter '{0}' not present", meterName);
+            return index;
+        }
+
+        static public StringHash32 GetMeterId(BuildingManifest manifest, int meterIndex)
+        {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Meter index {0} is out of range");
+            return manifest.MeterNames[meterIndex];
+        }
+
+        static public MeterInstance GetMeterInstance(BuildingManifest manifest, int meterIndex)
+        {
+            Assert.NotNullOrDestroyed(manifest);
+            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Meter index {0} is out of range");
+            return manifest.Meters[meterIndex];
+        }
+
+        #endregion // Meter Name Resolution
 
         #region Room Boundaries
 

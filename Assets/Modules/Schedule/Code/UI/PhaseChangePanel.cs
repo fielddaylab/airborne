@@ -20,5 +20,15 @@ namespace Airborne.Schedule {
             Fader.alpha = 0;
             return null;
         }
+
+        public override void Show() {
+            Canvas.enabled = true;
+            Header.alpha = 1;
+            Fader.alpha = 1;
+        }
+
+        public override void Hide() {
+            Canvas.enabled = false;
+        }
     }
 }

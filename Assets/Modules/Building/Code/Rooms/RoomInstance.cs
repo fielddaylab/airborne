@@ -113,7 +113,6 @@ namespace Airborne.Building {
                 ActionPost post = posts[postIndex];
 
                 Vector2 vec = post.Position - closestToPoint;
-                vec.y *= BuildingConsts.FakeViewTiltYMult;
                 float distSqr = Vector2.SqrMagnitude(vec);
                 if (distSqr < closestIndexSqrDist) {
                     closestIndex = postIndex;

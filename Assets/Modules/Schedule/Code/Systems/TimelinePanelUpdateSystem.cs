@@ -14,7 +14,8 @@ namespace Airborne.Schedule {
                     .ReadShared<TimeState>()
                     .ReadWriteShared<MapVisualsState>()
                     .ReadShared<ScrubbableTimeState>()
-                    .ReadShared<TimeScheduler>());
+                    .ReadShared<TimeScheduler>()
+                    .ReadShared<FilesUi>());
         }
         
         static private void Update(float dt) {
@@ -47,6 +48,13 @@ namespace Airborne.Schedule {
 
             if (state.LoopCount != panel.LastKnownLoopCount) {
                 TimelineUtility.SetLoopCount(panel, state.LoopCount);
+            }
+
+            Find.State(out FilesUi filesUi);
+            bool showEndOfLoop = state.Phase == TimePhase.Ended && !filesUi.IsOpen;
+            if (showEndOfLoop != panel.EndOfLoopButtonGroup.activeSelf) {
+                panel.EndOfLoopButtonGroup.SetActive(showEndOfLoop);
+                panel.TimeControlButtonGroup.SetActive(!showEndOfLoop);
             }
         }
     }

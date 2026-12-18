@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: INVESTIGATION
+  m_text: TIME'S UP
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5af52ea02fae1dc4789b59d3616f422e, type: 2}
   m_sharedMaterial: {fileID: -2005059592109865995, guid: 5af52ea02fae1dc4789b59d3616f422e, type: 2}

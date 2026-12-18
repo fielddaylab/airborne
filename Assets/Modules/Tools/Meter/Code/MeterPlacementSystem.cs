@@ -1,6 +1,7 @@
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Scenario;
+using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -20,18 +21,24 @@ namespace Airborne.Tools {
                     .ReadWriteShared<BuildingState>()
                     .ReadShared<BuildingManifest>()
                     .ReadShared<BuildingScenario>()
-                    .ReadWrite<MeterInstance>());
+                    .ReadWrite<MeterInstance>()
+                    .ReadShared<TimeState>());
         }
         
         static private void Update(float dt) {
             Find.State(out MeterPlacementState placeQueue, out InventoryState inventoryState, out BuildingState buildingState, out BuildingManifest manifest);
-            Find.State(out BuildingScenario scenario);
+            Find.State(out BuildingScenario scenario, out TimeState timeState);
 
             if (!placeQueue.MeterPlacementRequested) {
                 return;
             }
 
             placeQueue.MeterPlacementRequested = false;
+
+            if (timeState.Phase != TimePhase.InLoop || timeState.LoopType != TimeLoopType.Investigation) {
+                Log.Warn("[MeterPlacementSystem] Requested meter placement, but not in acive investigation loop");
+                return;
+            }
 
             if (inventoryState.MetersUsed >= scenario.MaxMeters) {
                 Log.Warn("[MeterPlacementSystem] Requested meter placement, but already at max for scenario");

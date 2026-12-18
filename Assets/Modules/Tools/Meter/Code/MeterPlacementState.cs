@@ -64,7 +64,7 @@ namespace Airborne.Tools {
         static public void CopyRuntimeMeterToInventory(RuntimeMeterState src, ref MeterPlacementRecord dest) {
             dest.RoomIndex = src.RoomIndex;
             dest.PostIndex = src.PostIndex;
-            dest.PostIndex = src.PollutantIndex;
+            dest.PollutantIndex = src.PollutantIndex;
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Airborne.Tools {
         static public void CopyInventoryMeterToRuntime(MeterPlacementRecord src, ref RuntimeMeterState dest) {
             dest.RoomIndex = src.RoomIndex;
             dest.PostIndex = src.PostIndex;
-            dest.PostIndex = src.PollutantIndex;
+            dest.PollutantIndex = src.PollutantIndex;
         }
     }
 }
