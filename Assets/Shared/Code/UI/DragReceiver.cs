@@ -3,6 +3,7 @@ using Airborne.Inventory;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
+using FieldDay;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -57,6 +58,8 @@ namespace Airborne
                 if (receiver.SlotIndex == 1) // 0 = pollutant slot index, 1 = source slot index
                 {
                     TheoryCreationUtility.SelectSource(theoryState, inventory, manifest, InteractableIconUtility.GetIndexOfInteractable(manifest, toInsert));
+                    Find.State(out TheoryPage theoryPage);
+                    theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Source;
                 }
             }
             else

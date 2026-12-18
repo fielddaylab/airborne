@@ -41,19 +41,34 @@ namespace Airborne
             if (theoryPage.UpdateFlags == 0) { return; }
 
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Pollutant) != 0) {
-                // TODO: refresh pollutant
-                InteractableIconUtility.SetMainDisplayActive(theoryPage.PollutantSlot, true, false);
-                InteractableIconUtility.SetSubDisplayActive(theoryPage.PollutantSlot, false);
-                theoryPage.PollutantSlot.PrimaryImage.sprite = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex].PollutantIcon;
-                theoryPage.PollutantSlot.SecondaryImage.enabled = false;
+                // refresh pollutant
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.PollutantSlot.Display, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.PollutantSlot.Display, false);
+                if (theoryState.SelectedPollutantIndex == -1) {
+                    theoryPage.PollutantSlot.Display.PrimaryImage.sprite = null;
+                }
+                else {
+                    theoryPage.PollutantSlot.Display.PrimaryImage.sprite = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex].PollutantIcon;
+                }
+                theoryPage.PollutantSlot.Display.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Source) != 0)
             {
-                // TODO: refresh source
-                InteractableIconUtility.SetMainDisplayActive(theoryPage.SourceSlot, true, false);
-                InteractableIconUtility.SetSubDisplayActive(theoryPage.SourceSlot, false);
+                // refresh source
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.SourceSlot.Display, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.SourceSlot.Display, false);
+
+                if (theoryState.SelectedSourceIndex == -1)
+                {
+                    theoryPage.SourceSlot.Display.PrimaryImage.sprite = null;
+                }
+                else
+                {
+                    theoryPage.SourceSlot.Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
+                }
+                theoryPage.SourceSlot.Display.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }

@@ -28,8 +28,8 @@ namespace Airborne
     {
         [NonSerialized] public TheoryVisualUpdateFlags UpdateFlags;
 
-        public InteractableIcon PollutantSlot;
-        public InteractableIcon SourceSlot;
+        public DragReceiver PollutantSlot;
+        public DragReceiver SourceSlot;
 
         public CanvasGroup EvidenceGroup;
 
@@ -77,6 +77,9 @@ namespace Airborne
             }
 
             CheckEvidenceBtn.OnClick.AddListener(TheoryPageUtility.HandleCheckEvidenceClicked);
+
+            // TEMP TODO: set accepted data type based on scenario
+            SourceSlot.AcceptedDataType = BuildingObjectType.Feature; // stove is feature
         }
     }
 
