@@ -441,13 +441,13 @@ namespace Airborne
                     // get data from specifierId lookup
                     VTSMeterData meterData = new VTSMeterData();
                     meterData.MeterId = notebook.CurrSpecifierId;
-                    var meterContext = visualsState.MeterPollutantLookup[meterData.MeterId];
-                    int pollutantIndex = meterContext.PollutantIndex;
-                    meterData.RoomIndex = meterContext.RoomIndex;
+                    Find.State(out BuildingState buildingState);
+                    int meterIndex = BuildingLookup.GetMeterIndex(buildingManifest, meterData.MeterId);
+                    meterData.RoomIndex = buildingState.Meters[meterIndex].RoomIndex;
                     RecordedRoomLevels roomLevels = inventory.Rooms[meterData.RoomIndex].RoomLevels;
                     var currRoomLevel = roomLevels[i];
-                    meterData.Measurement = currRoomLevel[pollutantIndex];
-                    meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, pollutantIndex);
+                    meterData.Measurement = currRoomLevel[buildingState.Meters[meterIndex].PollutantIndex];
+                    meterData.Color = MapVisualsLookupUtility.GetColorFromPollutantIndex(visualsLookup, buildingState.Meters[meterIndex].PollutantIndex);
                     // meterData.IsHiddenOrNotDefined = false; // TODO
 
                     TimelineSlotUtility.PopulateMeterData(slot, notebook.CurrMeterDataAllocations[i], meterData);

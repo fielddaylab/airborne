@@ -30,6 +30,7 @@ namespace Airborne.Building {
             UpdatePassages(ref building.QueuedPassageVisualUpdates, building, manifest);
             UpdateItems(ref building.QueuedItemVisualUpdates, building, manifest);
             UpdateClues(ref building.QueuedClueVisualUpdates, building, manifest);
+            // TODOD: UpdateMeters() needed?
         }
 
         static private void UpdateResidents(ref BitSet32 updateMask, BuildingState building, BuildingManifest manifest) {

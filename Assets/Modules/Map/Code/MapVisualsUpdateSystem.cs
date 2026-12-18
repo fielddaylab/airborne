@@ -110,11 +110,10 @@ namespace Airborne
                     var currRoomLevel = roomLevels[currHourIndex];
 
                     StringHash32 meterId;
-                    for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
-                    {
-                        meterId = MapVisualsUtility.ConstructMeterId(roomIndex, p);
-                        MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], roomIndex, i);
-                    }
+
+                    int p = buildingState.Meters[i].PollutantIndex;
+                    meterId = MapVisualsUtility.ConstructMeterId(i);
+                    MapVisualsUtility.RefreshMeterVisuals(visualsState, visualsPools, visualsLookup, meterId, p, currRoomLevel[p], roomIndex, i);
                 }
 
                 // update pollutants

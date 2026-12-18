@@ -37,7 +37,6 @@ namespace Airborne
         [HideInInspector] public bool VisualsNeedUpdate;
 
         public Dictionary<StringHash32, InteractableIcon> ObjectLookup;
-        public Dictionary<StringHash32, MeterContext> MeterPollutantLookup;
         public Transform MapGroup;
 
         [HideInInspector] public MapRoom[] AllMapRooms;
@@ -50,7 +49,6 @@ namespace Airborne
 
         public IEnumerator<WorkSlicer.Result?> Preload() {
             ObjectLookup = new Dictionary<StringHash32, InteractableIcon>();
-            MeterPollutantLookup = new Dictionary<StringHash32, MeterContext>();
 
             // populate objects from pools using building manifest and construct a lookup to map ids to visual instances
             var buildingManifest = Find.State<BuildingManifest>();
@@ -286,7 +284,6 @@ namespace Airborne
                     // clear any that exist but are unmeasured at this time step
                     pools.InteractableIconPools.Free(interactable);
                     visualsState.ObjectLookup.Remove(meterId);
-                    visualsState.MeterPollutantLookup.Remove(meterId);
                 }
             }
             else
@@ -297,11 +294,6 @@ namespace Airborne
                     var newInteractable = pools.InteractableIconPools.Alloc();
                     newInteractable.TheoryDataType = BuildingObjectType.Meter;
                     visualsState.ObjectLookup.Add(meterId, newInteractable);
-                    MeterContext newContext = new MeterContext();
-                    newContext.PollutantIndex = pollutantIndex;
-                    newContext.RoomIndex = roomIndex;
-                    newContext.MeterIndex = meterIndex;
-                    visualsState.MeterPollutantLookup.Add(meterId, newContext);
 
                     InteractableIconUtility.SetMainDisplayActive(newInteractable, false);
                     InteractableIconUtility.SetSubDisplayActive(newInteractable, true);
@@ -332,9 +324,9 @@ namespace Airborne
             }
         }
 
-        public static StringHash32 ConstructMeterId(int roomIndex, int pollutantIndex)
+        public static StringHash32 ConstructMeterId(int meterIndex)
         {
-            return "R" + roomIndex + "-P" + pollutantIndex; // R = room, P = pollutant
+            return "Meter." + meterIndex.ToStringLookup();
         }
 
         private static void PopulateMeterDisplay(InteractableIcon interactable, MapVisualsLookup lookup, MapVisualsState visualsState, int pollutantIndex, int pollutantLevel, int roomIndex, StringHash32 meterId)
