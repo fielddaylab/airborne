@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using BeauUtil.Debugger;
+using FieldDay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,12 +18,15 @@ namespace Airborne
 
     public static class UIMeterUtility
     {
-        public static void SetMeterValue(UIMeterDisplay meter, int value) {
+        public static void SetMeterValue(UIMeterDisplay meter, int value, int pollutantIndex) {
+            Find.State(out MapVisualsLookup lookup);
+            Color meterColor = MapVisualsLookupUtility.GetColorFromPollutantIndex(lookup, pollutantIndex);
+
             Assert.True(value <= 4 && value >= 0, "Invalid meter value (requires 0-4 inclusive); clamping value");
             value = Mathf.Clamp(value, 0, 4);
 
             for (int i = 0; i < 4; i++) {
-                MeterUtility.SetMeterBlock(meter.Blocks[i], value > i, Color.white);
+                MeterUtility.SetMeterBlock(meter.Blocks[i], value > i, meterColor);
             }
         }
 

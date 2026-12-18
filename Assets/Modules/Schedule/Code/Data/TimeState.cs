@@ -175,8 +175,8 @@ namespace Airborne.Schedule {
             Assert.True(state.QueuedActions == 0);
 
             state.QueuedActions = TimeActionFlags.FinishLoop;
-            state.CurrentHourIndex = time.HourCount;
-            state.CurrentMinuteAccumulator = 0;
+            state.CurrentHourIndex = time.HourCount - 1;
+            state.CurrentMinuteAccumulator = 60;
             state.FlowMode = TimeFlowMode.Stopped;
             state.Phase = TimePhase.Ended;
         }

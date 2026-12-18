@@ -17,7 +17,11 @@ namespace Airborne.Schedule {
         public TimelineFill TimelineFill;
         [HideInInspector] public TimelineChunk[] TimelineChunks;
         public TMP_Text LoopCountLabel;
-        
+
+        [Space]
+        public GameObject TimeControlButtonGroup;
+        public GameObject EndOfLoopButtonGroup;
+
         [Space]
         public GuiButton PauseButton;
         public GuiButton PlayButton;
@@ -31,6 +35,10 @@ namespace Airborne.Schedule {
         public GameObject ScrubbingUI;
         public GuiButton ScrubHandle;
         [NonSerialized] public bool ScrubGrabbed = false;
+
+        [Space]
+        public GuiButton RewindButton;
+        public GuiButton CaseFilesButton;
         
         [NonSerialized] public int HourCount;
 
@@ -55,6 +63,9 @@ namespace Airborne.Schedule {
             
             ScrubHandle.OnPress.AddListener(OnScrubHandleDown);
             ScrubHandle.OnRelease.AddListener(OnScrubHandleUp);
+
+            CaseFilesButton.OnClick.AddListener(OnCaseFilesButton);
+            RewindButton.OnClick.AddListener(OnRewindButton);
             return null;
         }
         
@@ -87,6 +98,18 @@ namespace Airborne.Schedule {
         
         private void OnScrubHandleUp() {
             ScrubGrabbed = false;
+        }
+
+        private void OnCaseFilesButton() {
+            Find.State(out FilesUi filesState);
+
+            filesState.IsOpen = !filesState.IsOpen;
+            CaseFilesUtility.SyncVisuals(filesState);
+        }
+
+        private void OnRewindButton() {
+            Find.State(out TimeState timeState);
+            TimeUtility.QueueLoopReset(timeState, TimeLoopType.Investigation); // TODO: don't hardcode time loop type
         }
     }
     

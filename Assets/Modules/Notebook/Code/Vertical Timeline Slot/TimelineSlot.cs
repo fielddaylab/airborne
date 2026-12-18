@@ -145,7 +145,11 @@ namespace Airborne
         public static void UpdateMeter(StringHash32 meterId, VTSDataDisplayBase displayBase, int newLog) {
             VTSMeterDataDisplay meterDisplay = displayBase as VTSMeterDataDisplay;
             Assert.NotNull(meterDisplay, "Invalid VTSDataDisplay");
-            UIMeterUtility.SetMeterValue(meterDisplay.Meter, newLog);
+
+            Find.State(out BuildingManifest manifest, out BuildingState buildingState);
+            int meterIndex = BuildingLookup.GetMeterIndex(manifest, meterId);
+            RuntimeMeterState meter = buildingState.Meters[meterIndex];
+            UIMeterUtility.SetMeterValue(meterDisplay.Meter, newLog, meter.PollutantIndex);
         }
     }
 }

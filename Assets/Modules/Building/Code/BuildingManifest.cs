@@ -385,18 +385,18 @@ namespace Airborne.Building {
         static public StringHash32 GetMeterId(BuildingManifest manifest, int meterIndex)
         {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Passage index {0} is out of range");
+            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Meter index {0} is out of range");
             return manifest.MeterNames[meterIndex];
         }
 
         static public MeterInstance GetMeterInstance(BuildingManifest manifest, int meterIndex)
         {
             Assert.NotNullOrDestroyed(manifest);
-            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Passage index {0} is out of range");
+            Assert.True(meterIndex >= 0 && meterIndex < manifest.MeterNames.Length, "Meter index {0} is out of range");
             return manifest.Meters[meterIndex];
         }
 
-        #endregion // Passage Name Resolution
+        #endregion // Meter Name Resolution
 
         #region Room Boundaries
 

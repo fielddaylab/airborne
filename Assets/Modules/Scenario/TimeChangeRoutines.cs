@@ -14,6 +14,7 @@ using FieldDay.Scripting;
 using FieldDay.Systems;
 using Leaf.Runtime;
 using System.Collections;
+using UnityEngine.UIElements;
 
 namespace Airborne.Scenario {
     static public class TimeChangeRoutines {
@@ -28,8 +29,14 @@ namespace Airborne.Scenario {
             building.PauseVisualUpdates = true;
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
 
-            // TODO: play effect
-            yield return null;
+            PhaseChangePanel phaseChange = Find.Panel<PhaseChangePanel>();
+            phaseChange.Show();
+            phaseChange.Header.SetText("REWINDING...");
+            yield return 0.5f;
+
+            // TODO: rewind player
+
+            phaseChange.Hide();
 
             yield return PreloadHour(timeState, building);
             building.PauseVisualUpdates = false;
@@ -37,6 +44,8 @@ namespace Airborne.Scenario {
             yield return null;
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
+
+            TimeUtility.QueueLoopStart(timeState);
         }
 
         /// <summary>
@@ -66,7 +75,9 @@ namespace Airborne.Scenario {
             Find.State(out SimulationCache cache, out Simulator sim, out BuildingState building, out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler, out TimeState timeState, out BuildingScenario scenario, out InventoryState inv);
 
-            // TODO: play effect
+            PhaseChangePanel phaseChange = Find.Panel<PhaseChangePanel>();
+            phaseChange.Show();
+            phaseChange.Header.SetText("TIME'S UP");
             yield return null;
 
             TriggerLoopEnd(timeState);
@@ -78,12 +89,16 @@ namespace Airborne.Scenario {
 
             timeState.PauseFlags |= TimePauseFlags.Transitioning;
 
-            // TODO: play effect
-            yield return null;
+            PhaseChangePanel phaseChange = Find.Panel<PhaseChangePanel>();
+            phaseChange.Show();
+            phaseChange.Header.SetText("INVESTIGATION");
+            yield return 0.5f;
 
             TriggerLoopStart(timeState);
 
             yield return null;
+
+            phaseChange.Hide();
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
             TriggerHourStart(timeState);

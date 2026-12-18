@@ -16,10 +16,10 @@ namespace Airborne.Observation
         [NonSerialized] public StringHash32 Pollutant;
         [NonSerialized] public int MeterIndex = -1;
 
-        public void SetPollutantLevelView(int level) {  // 0-4 inclusive
+        public void SetPollutantLevelView(int level, int pollutantIndex) {  // 0-4 inclusive
                                                         // todo: this will likely be more complicated with animation/sfx
 
-            UIMeterUtility.SetMeterValue(Meter, level);
+            UIMeterUtility.SetMeterValue(Meter, level, pollutantIndex);
         }
     }
 }
