@@ -16,12 +16,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using BeauRoutine;
 using System.Collections;
+using Airborne.Map;
 
 namespace Airborne
 {
+    [PreloadOrder(6000)] // after ScenarioLoader
     public class Notebook : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
-        public Image HeaderIcon;
+        public InteractableIcon HeaderIcon;
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
         public GameObject HeaderGroup;
@@ -233,12 +235,49 @@ namespace Airborne
             headerData.Sprite = null;
             headerData.PrimaryHeader = pageConfig.PrimaryHeader;
             headerData.SecondaryHeader = pageConfig.SecondaryHeader;
+
+            MapElementDescriptor headerElement = null;
+
+            switch (pageCategoryId) {
+                case PageCategoryId.Resident: {
+                    Resident resident = BuildingLookup.GetResidentInstance(buildingManifest, BuildingLookup.GetResidentIndex(buildingManifest, specifierId));
+                    headerElement = resident.MapElement;
+                    break;
+                }
+                case PageCategoryId.Feature: {
+                    FeatureInstance feature = BuildingLookup.GetFeatureInstance(buildingManifest, BuildingLookup.GetFeatureIndex(buildingManifest, specifierId));
+                    headerElement = feature.MapElement;
+                    break;
+                }
+            }
+
+            if (headerElement != null) {
+                headerData.Sprite = headerElement.DefaultIcon;
+                headerData.PrimaryHeader = headerElement.DisplayLabel;
+            }
+
             // -- /TEMP --
 
             // populate header
-            notebook.HeaderIcon.sprite = headerData.Sprite;
+            notebook.HeaderIcon.SecondaryImage.enabled = false;
+            notebook.HeaderIcon.PrimaryImage.sprite = headerData.Sprite;
             notebook.PrimaryHeaderText.SetText(headerData.PrimaryHeader);
             notebook.SecondaryHeaderText.SetText(headerData.SecondaryHeader);
+
+            // TEMP  TODO: load dynamically per scenario
+            if (pageCategoryId == PageCategoryId.Theory)
+            {
+                // Init theory claim text
+                // -- TEMP --
+                StringHash32 residentId = "Grandma";
+                int residentIndex = BuildingLookup.GetResidentIndex(buildingManifest, residentId);
+                notebook.HeaderIcon.PrimaryImage.sprite = buildingManifest.Residents[residentIndex].MapElement.DefaultIcon;
+                var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
+                var symptomVisualsEntry = symptomVisualsConfig.GetEntry(SymptomType.Fainting);
+                notebook.HeaderIcon.SecondaryImage.sprite = symptomVisualsEntry.Icon;
+                notebook.HeaderIcon.SecondaryImage.enabled = true;
+                // -- /TEMP --
+            }
 
             // populate timeline
             if ((pageConfig.Flags & NotebookPageFlags.Timeline) != 0)
@@ -311,6 +350,12 @@ namespace Airborne
                 pageConfig.FilesGroup.alpha = filesOpen ? 1 : 0;
                 pageConfig.FilesGroup.blocksRaycasts = filesOpen;
                 pageConfig.FilesGroup.interactable = filesOpen;
+            }
+
+            if (pageConfig.WorldGroup != null) {
+                pageConfig.WorldGroup.alpha = !filesOpen ? 1 : 0;
+                pageConfig.WorldGroup.blocksRaycasts = !filesOpen;
+                pageConfig.WorldGroup.interactable = !filesOpen;
             }
         }
 

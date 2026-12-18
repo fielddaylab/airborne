@@ -27,33 +27,33 @@ namespace Airborne
         public static int GetIndexOfInteractable(BuildingManifest manifest, InteractableIcon interactable)
         {
             // look up index according to type
-            if ((interactable.TheoryDataType & BuildingObjectType.Room) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Room))
             {
                 return BuildingLookup.GetRoomIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Resident) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Resident))
             {
                 return BuildingLookup.GetResidentIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Feature) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Feature))
             {
                 return BuildingLookup.GetFeatureIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Passage) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Passage))
             {
                 return BuildingLookup.GetPassageIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Item) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Item))
             {
                 // NOTE: currently no map objects for items
                 return BuildingLookup.GetItemIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Clue) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Clue))
             {
                 // NOTE: currently no map objects for items
                 return BuildingLookup.GetClueIndex(manifest, interactable.DataId);
             }
-            if ((interactable.TheoryDataType & BuildingObjectType.Meter) != 0)
+            if ((interactable.TheoryDataType == BuildingObjectType.Meter))
             {
                 // TODO: map Meter id to meter index
                 return -1;
@@ -62,11 +62,11 @@ namespace Airborne
             return -1;
         }
 
-        public static void SetMainDisplayActive(InteractableIcon interactable, bool active)
+        public static void SetMainDisplayActive(InteractableIcon interactable, bool active, bool usesSecondary = true)
         {
             interactable.PrimaryImage.enabled = active;
             if (interactable.SecondaryImage != null) {
-                interactable.SecondaryImage.enabled = active;
+                interactable.SecondaryImage.enabled = active && usesSecondary;
             }
         }
 

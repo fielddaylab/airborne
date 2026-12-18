@@ -134,6 +134,7 @@ namespace Airborne
                 if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
 
                 AllMapRooms[i].RoomNameText.SetText(buildingManifest.Rooms[AllMapRooms[i].RoomIndex].MapElement.DisplayLabel);
+                AllMapRooms[i].RoomIcon.sprite = buildingManifest.Rooms[AllMapRooms[i].RoomIndex].MapElement.DefaultIcon;
 
                 // lay out / accommodate non-transitory objects (features)
                 MapPositionUtility.LayOut(AllMapRooms[i].FeaturePositions, this, AllMapRooms[i].FeaturesToAccommodate);

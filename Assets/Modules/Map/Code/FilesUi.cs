@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
@@ -135,6 +136,15 @@ namespace Airborne
             */
 
             NotebookUtility.RefreshFilesGroups(notebook, filesCanvas.IsOpen);
+
+            // TEMP hacky :(  TODO: tell current notebook page to refresh any files-specific elements (different from OpenPage)
+            if (notebook.CurrCategoryId == PageCategoryId.Pollutant)
+            {
+                SymptomMask minorMask, majorMask;
+                InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask, out int totalCount);
+                PollutantPageUtility.UpdateObservedSymptomsVisuals(Find.State<PollutantPage>(), minorMask, totalCount);
+                PollutantPageUtility.UpdateMeterPlacementVisuals(Find.State<PollutantPage>());
+            }
         }
 
         public static void Setup(FilesUi filesCanvas, string goalText, Sprite residentSprite, Sprite secondarySprite)

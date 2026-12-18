@@ -76,6 +76,8 @@ namespace Airborne.Building {
 
             switch(verb) {
                 case InteractVerb.Enter: {
+                    Find.State(out BuildingState building);
+                    building.Player.RoomIndex = door.TargetRoomIndex;
                     BuildingUtility.TransitionActiveRoom(Find.State<RoomFocusState>(), door.TargetRoomIndex, door.TargetPosition);
                     break;
                 }

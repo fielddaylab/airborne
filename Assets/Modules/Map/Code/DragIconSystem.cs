@@ -160,6 +160,10 @@ namespace Airborne
                             // found interactable
                             break;
                         }
+                        else
+                        {
+                            hitIcon = null;
+                        }
                     }
                 }
 
@@ -228,7 +232,7 @@ namespace Airborne
                     dragState.CurrentDrag.Rect.GetWorldCorners(corners);
                     for (int c = 0; c < corners.Length; c++)
                     {
-                        pointer.position = corners[c];
+                        pointer.position = Input.mousePosition + corners[c];
                         EventSystem.current.RaycastAll(pointer, dragState.RaycastResults);
 
                         for (int i = 0; i < dragState.RaycastResults.Count; i++)

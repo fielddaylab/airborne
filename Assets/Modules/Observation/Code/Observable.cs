@@ -14,7 +14,7 @@ namespace Airborne.Observation {
             FeatureInstance featureInstance = GetComponent<FeatureInstance>();
             if (featureInstance) {
                 var featureView = View as FeatureObservationView;
-                Assert.NotNull(featureView, "Invalid or no view attached to this Observable!");
+                Assert.NotNullOrDestroyed(featureView, "Invalid or no view attached to this Observable!");
                 
                 featureView.FeatureIndex = featureInstance.Index;
                 featureView.DataId = featureInstance.Id;
@@ -23,10 +23,11 @@ namespace Airborne.Observation {
             else {
                 MeterInstance meter = GetComponent<MeterInstance>();
                 if (meter) {
-                    // todo: meter identification (index?)
-                    View.PageCategory = PageCategoryId.Meter;
-                    //featureView.DataId = featureInstance.Id;  ??
-                    //featureView.PageCategory = PageCategoryId.Feature;
+                    var meterView = Find.Any<MeterObservationView>();
+                    Assert.NotNullOrDestroyed(meterView, "Invalid or no view attached to this Observable!");
+                    View = meterView;
+
+                    meterView.PageCategory = PageCategoryId.Meter;
                 }
             }
             return null;
@@ -39,6 +40,9 @@ namespace Airborne.Observation {
             if (observable.View is FeatureObservationView featureView) {
                 ObservationUtility.OpenFeatureObservation(state, featureView);
             } else if (observable.View is MeterObservationView meterView) {
+                observable.TryGetComponent(out MeterInstance meter);
+                meterView.MeterIndex = meter.Index;
+                meterView.DataId = meter.Id;
                 ObservationUtility.OpenMeterObservation(state, meterView);
             }
         }

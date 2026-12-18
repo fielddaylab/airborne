@@ -29,23 +29,5 @@ namespace Airborne
         {
             timeline.gameObject.SetActive(visible);
         }
-
-        public static void GetSlotAtTime(VerticalTimeline timeline, int time, out TimelineSlot slot)
-        {
-            int index = 0;
-
-            // 10 AM - 12 PM, indices 0-2
-            if (time >= 10)
-            {
-                index = time - 10;
-            }
-            // 1 PM - 5 PM, indices 3-7
-            else
-            {
-                index = time + 2;
-            }
-
-            slot = timeline.Slots[index];
-        }
     }
 }

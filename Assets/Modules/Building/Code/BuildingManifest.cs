@@ -65,8 +65,11 @@ namespace Airborne.Building {
                 Meters = new MeterInstance[scenario.MaxMeters];
                 for(int i = 0; i < Meters.Length; i++) {
                     MeterInstance meter = Instantiate(m_MeterPrefab, MeterPool);
+                    string meterName = "Meter." + i.ToString();
                     meter.Index = i;
-                    meter.name = "Meter " + i.ToString();
+                    meter.name = meterName;
+                    meter.Id = meterName;
+                    OverrideActorId(meter.GetComponent<ScriptActor>(), meterName);
                     Meters[i] = meter;
                     meter.gameObject.SetActive(false);
                     context.QueueAdditionalBake(meter.gameObject);
@@ -192,6 +195,11 @@ namespace Airborne.Building {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         static private Bounds ComputeGameObjectBounds(GameObject go) {
             throw new NotImplementedException();
+        }
+
+        [IntrinsicIL("ldarg.0; ldarg.1; stfld [arg actor]::m_Id; ret;")]
+        static private void OverrideActorId(ScriptActor actor, SerializedHash32 hash) {
+
         }
 
 #endif // UNITY_EDITOR

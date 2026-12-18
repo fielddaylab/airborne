@@ -1,11 +1,14 @@
+using Airborne.Building;
+using Airborne.Pollutants;
+using Airborne.Schedule;
+using BeauUtil;
+using BeauUtil.Debugger;
+using FieldDay;
+using FieldDay.Data;
+using FieldDay.SharedState;
 using System;
 using UnityEngine;
-using Airborne.Building;
-using FieldDay.SharedState;
-using BeauUtil;
-using Airborne.Pollutants;
-using BeauUtil.Debugger;
-using FieldDay.Data;
+using UnityEngine.UI;
 
 namespace Airborne.Inventory {
     public sealed class InventoryState : SharedStateComponent, IByteSerializable {
@@ -154,5 +157,47 @@ namespace Airborne.Inventory {
         }
 
         #endregion // Items
+
+        #region Pollutants
+
+        public static void GatherObservedSymptoms(InventoryState inv, out SymptomMask minorMask, out SymptomMask majorMask, out int totalCount)
+        {
+            Find.State(out BuildingManifest manifest);
+            Find.State(out ActorScheduler scheduler);
+
+            minorMask = majorMask = default;
+            totalCount = 0;
+
+            // for each resident
+            for (int r = 0; r < manifest.Residents.Length; r++)
+            {
+                var residentObservedMask = inv.Residents[r].ObservedSymptomOrDialogueMask;
+
+                for (int h = 0; h < BuildingConsts.MaxHours; h++)
+                {
+                    bool observedAtHour = (residentObservedMask & (1 << h)) != 0;
+
+                    // if resident observed at that hour, find the symptom at that hour
+                    if (observedAtHour)
+                    {
+                        var symptom = scheduler.DefaultResidentTimelines[r][h].Symptom;
+
+                        // check if symptom at hour in default schedule is major or minor, then update relevant mask
+                        if (symptom.Severity == SymptomSeverity.Minor)
+                        {
+                            minorMask |= (SymptomMask)(1u << (int)symptom.Type);
+                        }
+                        else
+                        {
+                            majorMask |= (SymptomMask)(1u << (int)symptom.Type);
+                        }
+                        totalCount++;
+                    }
+                }
+            }
+
+        }
+
+        #endregion // Pollutants
     }
 }

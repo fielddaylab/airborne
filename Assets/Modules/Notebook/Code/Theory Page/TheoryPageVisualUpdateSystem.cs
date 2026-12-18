@@ -41,17 +41,40 @@ namespace Airborne
             if (theoryPage.UpdateFlags == 0) { return; }
 
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Pollutant) != 0) {
-                // TODO: refresh pollutant
+                // refresh pollutant
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.PollutantSlot.Display, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.PollutantSlot.Display, false);
+                if (theoryState.SelectedPollutantIndex == -1) {
+                    theoryPage.PollutantSlot.Display.PrimaryImage.sprite = null;
+                }
+                else {
+                    theoryPage.PollutantSlot.Display.PrimaryImage.sprite = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex].PollutantIcon;
+                }
+                theoryPage.PollutantSlot.Display.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Source) != 0)
             {
-                // TODO: refresh source
+                // refresh source
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.SourceSlot.Display, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.SourceSlot.Display, false);
+
+                if (theoryState.SelectedSourceIndex == -1)
+                {
+                    theoryPage.SourceSlot.Display.PrimaryImage.sprite = null;
+                }
+                else
+                {
+                    theoryPage.SourceSlot.Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
+                }
+                theoryPage.SourceSlot.Display.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
-            if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+            if (((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+                && (theoryState.SelectedSourceIndex != -1)
+                && (theoryState.SelectedPollutantIndex != -1))
             {
                 // refresh evidence
                 bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> theoryState.SelectedQuestionIndex) & 1) == 1;
