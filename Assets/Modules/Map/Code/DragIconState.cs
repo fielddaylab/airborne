@@ -45,8 +45,8 @@ namespace Airborne
 
         public static void ReplicateIconData(InteractableIcon copyFrom, InteractableIcon copyTo)
         {
-            copyTo.PrimaryImage = copyFrom.PrimaryImage;
-            copyTo.SecondaryImage = copyFrom.SecondaryImage;
+            copyTo.PrimaryImage.sprite = copyFrom.PrimaryImage.sprite;
+            copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage.sprite;
             copyTo.CanInitiateDrag = false;
             copyTo.PageCategory = copyFrom.PageCategory;
             copyTo.DataId = copyFrom.DataId;
