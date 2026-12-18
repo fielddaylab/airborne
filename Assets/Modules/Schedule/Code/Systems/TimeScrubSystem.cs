@@ -48,14 +48,14 @@ namespace Airborne.Schedule {
             if ((scrubState.ScrubInputFlags & ScrubInputFlags.GrabScrubbing) != 0) {
                 // update grab pos
                 var panel = Find.Panel<TimelinePanel>();
-                
-                var mouseScaled = (Input.mousePosition.x - Screen.width / 2F) * (Screen.width / panel.TimelineFill.Width);
-                var scaledMinOffset = Mathf.Abs(panel.TimelineFill.WidthMin) * (panel.TimelineFill.Width / Screen.width);
-                var mouseClamped = Mathf.Clamp(mouseScaled + scaledMinOffset, 0F, panel.TimelineFill.Width);
-                TimelineUtility.GetTimeFromPercentage(panel, mouseClamped / panel.TimelineFill.Width, 
-                    out var hour, 
-                    out var minute);
-                
+                var rect = panel.TimelineFill.MaxWidthRect;
+                var camera = Game.Gui.PrimaryCamera;
+
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, Input.mousePosition, camera, out Vector2 localPoint);
+
+                float percentage = Mathf.InverseLerp(rect.rect.xMin, rect.rect.xMax, localPoint.x);
+                percentage = Mathf.Clamp01(percentage);
+                TimelineUtility.GetTimeFromPercentage(panel, percentage, out var hour, out var minute);
                 
                 if (hour != scrubState.CurrentHourIndex) {
                     scrubState.QueuedActions |= ScrubActionFlags.LoadHour;

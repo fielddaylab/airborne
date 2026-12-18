@@ -112,6 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FeatureToggle: {fileID: 5604743260894347926}
+  FeatureToggleStyle: {fileID: 80557223775364026}
   MeterUI: {fileID: 7215404390522783579}
   Meter: {fileID: 6373735775077841194}
   MeterButtons:

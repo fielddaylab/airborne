@@ -44,7 +44,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 43
+  m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!114 &9209759817423668151
 MonoBehaviour:
@@ -371,10 +371,10 @@ MonoBehaviour:
   ActiveStateColors:
     On:
       serializedVersion: 2
-      rgba: 0
+      rgba: 4284868456
     Off:
       serializedVersion: 2
-      rgba: 0
+      rgba: 4283585228
 --- !u!114 &1321502938249682331
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,6 +4,7 @@ using BeauRoutine;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -101,6 +102,8 @@ namespace Airborne
 
             Find.State(out BuildingManifest manifest);
             FeatureInstance feature = BuildingLookup.GetFeatureInstance(manifest, BuildingLookup.GetFeatureIndex(manifest, data.FeatureId));
+            
+            featureDisplay.Toggle.SetToggleState(data.IsEnabled, GuiWidgetUpdateFlags.SkipCallbacks);
             featureDisplay.Style.ReflectToggleState(featureDisplay.Toggle, feature.MapElement.ActiveStateColors.On, feature.MapElement.ActiveStateColors.Off);
             featureDisplay.LeftIcon.sprite = featureDisplay.Toggle.GetToggleState() ? feature.MapElement.ActiveStateIcons.On : feature.MapElement.ActiveStateIcons.Off;
 
