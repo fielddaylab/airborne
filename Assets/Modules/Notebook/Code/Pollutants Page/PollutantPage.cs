@@ -117,16 +117,64 @@ namespace Airborne
 
         public static void HandleCreateTheoryClicked(PollutantPage page)
         {
+            // pull from residents for symptoms
             Find.State(out InventoryState inventory);
             Find.State(out BuildingScenario scenario);
-            InventoryUtility.GatherObservedSymptoms(inventory, out SymptomMask minorMask, out SymptomMask majorMask, out int totalCount);
-            if (totalCount < scenario.RequiredSymptomObservationCount)
+            int totalObsCount = 0;
+            InventoryUtility.GatherObservedSymptoms(inventory, out SymptomMask minorMask, out SymptomMask majorMask, out int symptomCount);
+
+            // pull from featureMask for this pollutant
+            Find.State(out BuildingManifest manifest);
+            int featureCount = 0;
+            for (int f = 0; f < inventory.Features.Length; f++)
+            {
+                if (!inventory.FeaturesObserved.IsSet(f)) { continue; }
+                bool isRelevantSource = (page.CurrPollutantDef.FeatureSources & (FeatureMask)(1u << (int)manifest.Features[f].FeatureType)) != 0;
+                if (isRelevantSource)
+                {
+                    featureCount++;
+                }
+            }
+
+            // pull from dialogue cach for pollutantMask (1 for any of a certain indicated pollutant)
+            int dialogueCount = 0;
+
+            for (int r = 0; r < manifest.Residents.Length; r++)
+            {
+                for (int h = 0; h < BuildingConsts.MaxHours; h++)
+                {
+                    Find.State(out ResidentDialogueCache cache);
+                    var cachedDialogueEntry = cache.ResidentTimelines[r][h];
+
+                    bool relevantPollutant = (cachedDialogueEntry.PollutantMask & (1u << page.CurrPollutantDefIndex)) != 0;
+                    if (relevantPollutant)
+                    {
+                        dialogueCount = 1; // binary 1 or 0 for any observed or none
+                        break;
+                    }
+                }
+                if (dialogueCount == 1)
+                {
+                    // binary 1 or 0 for any observed or none
+                    break;
+                }
+            }
+
+            totalObsCount = symptomCount + featureCount + dialogueCount;
+            if (totalObsCount < scenario.RequiredObservationCount)
             {
                 return;
             }
 
             var theory = Find.State<TheoryState>();
+            // Init theory
+            TheoryCreationUtility.Initialize(theory, scenario);
+
             TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDefIndex);
+
+            // update visuals
+            Find.State(out TheoryPage theoryPage);
+            theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Source | TheoryVisualUpdateFlags.Pollutant | TheoryVisualUpdateFlags.Evidence | TheoryVisualUpdateFlags.Question;
 
             // open theory page
             Find.State(out Notebook notebook);
@@ -275,7 +323,7 @@ namespace Airborne
             StringBuilder sb = new StringBuilder();
             sb.Append(minorCount.ToStringLookup());
             sb.Append("/");
-            sb.Append(scenario.RequiredSymptomObservationCount.ToStringLookup());
+            sb.Append(scenario.RequiredObservationCount.ToStringLookup());
             page.SymptomCounterText.SetText(sb.ToString());
         }
 

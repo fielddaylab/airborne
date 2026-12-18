@@ -200,6 +200,7 @@ MonoBehaviour:
   PageCategory: 0
   DataId:
     m_HashValue: 0
+  TheoryDataType: 0
   SubDisplay: {fileID: 3741544394812669466}
 --- !u!114 &1984437592709119759
 MonoBehaviour:

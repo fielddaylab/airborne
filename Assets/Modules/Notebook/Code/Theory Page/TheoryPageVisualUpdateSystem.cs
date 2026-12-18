@@ -42,16 +42,24 @@ namespace Airborne
 
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Pollutant) != 0) {
                 // TODO: refresh pollutant
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.PollutantSlot, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.PollutantSlot, false);
+                theoryPage.PollutantSlot.PrimaryImage.sprite = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex].PollutantIcon;
+                theoryPage.PollutantSlot.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Source) != 0)
             {
                 // TODO: refresh source
+                InteractableIconUtility.SetMainDisplayActive(theoryPage.SourceSlot, true, false);
+                InteractableIconUtility.SetSubDisplayActive(theoryPage.SourceSlot, false);
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
-            if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+            if (((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Evidence) != 0)
+                && (theoryState.SelectedSourceIndex != -1)
+                && (theoryState.SelectedPollutantIndex != -1))
             {
                 // refresh evidence
                 bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> theoryState.SelectedQuestionIndex) & 1) == 1;

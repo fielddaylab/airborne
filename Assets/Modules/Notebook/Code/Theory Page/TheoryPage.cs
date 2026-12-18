@@ -1,3 +1,4 @@
+using Airborne.Building;
 using Airborne.Scenario;
 using Airborne.Theory;
 using BeauUtil;
@@ -8,6 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 
 namespace Airborne
@@ -25,6 +27,9 @@ namespace Airborne
     public class TheoryPage : SharedStateComponent, IRegistrationCallbacks
     {
         [NonSerialized] public TheoryVisualUpdateFlags UpdateFlags;
+
+        public InteractableIcon PollutantSlot;
+        public InteractableIcon SourceSlot;
 
         public CanvasGroup EvidenceGroup;
 

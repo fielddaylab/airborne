@@ -26,7 +26,7 @@ namespace Airborne.Scenario {
         [AssetName(typeof(PollutantDefinition))] public StringHash32[] Pollutants;
         [Range(0, BuildingConsts.MaxMeters)] public int MaxMeters = 4;
         public TheoryQuestionType[] TheoryQuestions;
-        public int RequiredSymptomObservationCount;
+        public int RequiredObservationCount;
 
         [NonSerialized] public PollutantDefinition[] CachedPollutantAssets;
 

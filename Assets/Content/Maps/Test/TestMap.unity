@@ -4896,6 +4896,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Grandma
       objectReference: {fileID: 0}
+    - target: {fileID: 3288676621567488008, guid: 55212022a4dca794daf3678def631c25, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 9cfa62452913eaa46b8559368d758c4b, type: 3}
     - target: {fileID: 7391668820207909580, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.25
