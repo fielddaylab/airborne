@@ -1,15 +1,36 @@
-﻿using Airborne.Player;
+﻿using Airborne.Observation;
+using Airborne.Player;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay.Components;
+using FieldDay.Scenes;
 using FieldDay.Scripting;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Airborne.Building {
-    [RequireComponent(typeof(Interactable))]
-    public class MeterInstance : ScriptActorComponent {
+    [RequireComponent(typeof(Interactable), typeof(Observable))]
+    public class MeterInstance : ScriptActorComponent, IScenePreload {
+        [HideInInspector] public StringHash32 Id;
         [HideInInspector] public int Index;
+
+        IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
+            var interactable = GetComponent<Interactable>();
+            interactable.ContextComponent = this;
+            interactable.PostInteract = CompleteInteractions;
+            return null;
+        }
+
+        static private void CompleteInteractions(Interactable interactable, InteractVerb verb, StringHash32 contextId) {
+            MeterInstance meter = (MeterInstance)interactable.ContextComponent;
+            switch(verb) {
+                case InteractVerb.Observe: {
+                    ObservationUtility.OpenObservation(meter.GetComponent<Observable>());
+                    break;
+                }
+            }
+        }
     }
 
     static public partial class BuildingUtility {

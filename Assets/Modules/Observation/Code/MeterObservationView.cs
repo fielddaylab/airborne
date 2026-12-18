@@ -14,7 +14,8 @@ namespace Airborne.Observation
         public UIMeterDisplay Meter;
         
         [NonSerialized] public StringHash32 Pollutant;
-        
+        [NonSerialized] public int MeterIndex = -1;
+
         public void SetPollutantLevelView(int level) {  // 0-4 inclusive
                                                         // todo: this will likely be more complicated with animation/sfx
 
