@@ -160,13 +160,12 @@ namespace Airborne.Inventory {
 
         #region Pollutants
 
-        public static void GatherObservedSymptoms(InventoryState inv, out SymptomMask minorMask, out SymptomMask majorMask, out int totalCount)
+        public static void GatherObservedSymptoms(InventoryState inv, out SymptomMask minorMask, out SymptomMask majorMask)
         {
             Find.State(out BuildingManifest manifest);
             Find.State(out ActorScheduler scheduler);
 
             minorMask = majorMask = default;
-            totalCount = 0;
 
             // for each resident
             for (int r = 0; r < manifest.Residents.Length; r++)
@@ -181,17 +180,18 @@ namespace Airborne.Inventory {
                     if (observedAtHour)
                     {
                         var symptom = scheduler.DefaultResidentTimelines[r][h].Symptom;
-
-                        // check if symptom at hour in default schedule is major or minor, then update relevant mask
-                        if (symptom.Severity == SymptomSeverity.Minor)
+                        if (symptom.Type != SymptomType.None)
                         {
-                            minorMask |= (SymptomMask)(1u << (int)symptom.Type);
+                            // check if symptom at hour in default schedule is major or minor, then update relevant mask
+                            if (symptom.Severity == SymptomSeverity.Minor)
+                            {
+                                minorMask |= (SymptomMask)(1u << (int)symptom.Type);
+                            }
+                            else
+                            {
+                                majorMask |= (SymptomMask)(1u << (int)symptom.Type);
+                            }
                         }
-                        else
-                        {
-                            majorMask |= (SymptomMask)(1u << (int)symptom.Type);
-                        }
-                        totalCount++;
                     }
                 }
             }

@@ -141,8 +141,8 @@ namespace Airborne
             if (notebook.CurrCategoryId == PageCategoryId.Pollutant)
             {
                 SymptomMask minorMask, majorMask;
-                InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask, out int totalCount);
-                PollutantPageUtility.UpdateObservedSymptomsVisuals(Find.State<PollutantPage>(), minorMask, totalCount);
+                InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask);
+                PollutantPageUtility.UpdateObservedSymptomsVisuals(Find.State<PollutantPage>(), minorMask | majorMask, PollutantPageUtility.CountValidObservationsForCurrentPage(Find.State<PollutantPage>()));
                 PollutantPageUtility.UpdateMeterPlacementVisuals(Find.State<PollutantPage>());
             }
         }

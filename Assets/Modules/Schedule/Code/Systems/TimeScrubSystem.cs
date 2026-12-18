@@ -87,7 +87,7 @@ namespace Airborne.Schedule {
                 timeScale = TimeState.Config.ScrubMultiplier * scrubState.KeyScrubDirection;
             }
 
-            if (timeScale > 0 && scrubState.CurrentHourIndex >= time.HourCount) {
+            if (timeScale > 0 && (scrubState.CurrentHourIndex == time.HourCount - 1 && scrubState.CurrentMinuteAccumulator >= 60)) {
                 // loop finished, does anything happen?
                 return;
             }
@@ -107,6 +107,8 @@ namespace Airborne.Schedule {
                 if (hoursToAdvance > 0) {
                     scrubState.CurrentHourIndex += hoursToAdvance;
                     if (scrubState.CurrentHourIndex >= time.HourCount) {
+                        scrubState.CurrentHourIndex = time.HourCount - 1;
+                        scrubState.CurrentMinuteAccumulator = 60;
                         // loop finished, does anything happen?
                     } else {
                         scrubState.QueuedActions |= ScrubActionFlags.LoadHour;

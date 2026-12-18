@@ -48,7 +48,7 @@ namespace Airborne.Building {
         static private void IndicatePollutant(StringHash32 pollutantName) {
             Find.State(out BuildingScenario scenario);
             int index = ScenarioUtility.GetPollutantIndex(scenario, pollutantName);
-            s_TempPollutantMask = (byte) (s_TempPollutantMask | index);
+            s_TempPollutantMask = (byte) (s_TempPollutantMask | (1 << index));
         }
     }
 }
