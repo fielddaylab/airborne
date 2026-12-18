@@ -694,4 +694,4 @@ MonoBehaviour:
   - m_HashValue: 96576166
   MaxMeters: 4
   TheoryQuestions: 000203
-  RequiredSymptomObservationCount: 5
+  RequiredObservationCount: 5
