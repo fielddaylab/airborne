@@ -2,6 +2,7 @@
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Pollutants;
+using Airborne.Scenario;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
@@ -105,6 +106,11 @@ namespace Airborne.Observation {
             //}
             
             EnableManualMeterLogging(mobState);
+
+            var runtimeMeter = buildState.Meters[view.MeterIndex];
+
+            Find.State(out BuildingScenario scenario);
+            view.MeterLabel.SetText(scenario.CachedPollutantAssets[runtimeMeter.PollutantIndex].DisplayAbbreviation);
             
             UpdateMeter(obState, scrubState.CurrentHourIndex);
             UpdateMeterObservationView(obState, scrubState.CurrentHourIndex);

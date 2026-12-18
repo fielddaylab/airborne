@@ -1,8 +1,9 @@
+using Airborne.Observation;
+using BeauUtil.Debugger;
+using FieldDay.UI.Widgets;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using BeauUtil.Debugger;
-using FieldDay.UI.Widgets;
 using UnityEngine;
 
 namespace Airborne
@@ -18,7 +19,7 @@ namespace Airborne
         }
 
         public void OnButtonPress() {
-            // todo: util for updating 1. VTM meter 2. active UI meter 3. logged observation
+            ObservationUtility.ApplyMeterLog(MeterLevel);
         }
     }
 }

@@ -185,7 +185,7 @@ namespace Airborne
                 for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
                 {
                     // check confirmed mask flags
-                    bool confirmed = ((theoryState.ConfirmedTheoryQuestionsMask >> i) & 1) == 1;
+                    bool confirmed = (theoryState.ConfirmedTheoryQuestionsMask & (1 << i)) != 0;
 
                     if (confirmed)
                     {
