@@ -1,6 +1,7 @@
 ﻿using System;
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
@@ -114,17 +115,15 @@ namespace Airborne.Observation {
         }
         
         public static void UpdateMeterObservationView(ObservationState obState, int timeBlock) {
-            Find.State(out ActorScheduler scheduler);
+            Find.State(out SimulationCache simCache, out BuildingState buildingState);
             
-            var featureView = obState.ActiveView as FeatureObservationView;
-            Assert.NotNull(featureView, "No FeatureObservationView found!");
-            
-            if (ScheduleUtility.GetFeatureEnabled(scheduler.DefaultFeatureTimelines[featureView.FeatureIndex], timeBlock)) {
-                featureView.SetEnabledView();
-            }
-            else {
-                featureView.SetDisabledView();
-            }
+            var meterView = obState.ActiveView as MeterObservationView;
+            Assert.NotNull(meterView, "No MeterObservationView found!");
+
+            RuntimeMeterState meterState = buildingState.Meters[meterView.MeterIndex];
+
+            int level = simCache.RoomConditions[meterState.RoomIndex][timeBlock][meterState.PollutantIndex];
+            meterView.SetPollutantLevelView(level, meterState.PollutantIndex);
         }
         #endregion
         

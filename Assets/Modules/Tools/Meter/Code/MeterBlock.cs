@@ -21,6 +21,8 @@ namespace Airborne
             if (filled)
             {
                 block.Img.color = color;
+            }else {
+                block.Img.color = Color.white;
             }
         }
     }
