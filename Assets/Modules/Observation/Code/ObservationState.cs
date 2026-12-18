@@ -43,6 +43,9 @@ namespace Airborne.Observation {
             Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
             Find.State(out FilesUi filesCanvas);
 
+            state.PauseFlags |= TimePauseFlags.Observation;
+            TimeUtility.StartScrubbing(state, scrubState, panel);
+
             NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, filesCanvas, view.PageCategory, view.DataId);
             NotebookUtility.TryRevealFeatureVTS(scrubState.CurrentHourIndex);
             
@@ -55,9 +58,6 @@ namespace Airborne.Observation {
             
             UpdateFeatureToggle(obState, scrubState.CurrentHourIndex);
             UpdateFeatureObservationView(obState, scrubState.CurrentHourIndex);
-            
-            state.PauseFlags |= TimePauseFlags.Observation;
-            TimeUtility.StartScrubbing(state, scrubState, panel);
             
             scrubState.OnHourChange.Register(obState.UpdateFeatureViewCallback);
             
@@ -92,6 +92,9 @@ namespace Airborne.Observation {
             Find.State(out MapVisualsLookup mapVisualLookup, out MapVisualsState mapVisualState);
             Find.State(out FilesUi filesCanvas);
 
+            state.PauseFlags |= TimePauseFlags.Observation;
+            TimeUtility.StartScrubbing(state, scrubState, panel);
+
             NotebookUtility.OpenPage(notebook, buildingMan, scheduler, state, buildState, inventory, scrubState, mapVisualLookup, mapVisualState, filesCanvas, view.PageCategory, view.DataId);
             NotebookUtility.TryRevealMeterVTS(scrubState.CurrentHourIndex);
             
@@ -104,9 +107,6 @@ namespace Airborne.Observation {
             
             UpdateMeter(obState, scrubState.CurrentHourIndex);
             UpdateMeterObservationView(obState, scrubState.CurrentHourIndex);
-            
-            state.PauseFlags |= TimePauseFlags.Observation;
-            TimeUtility.StartScrubbing(state, scrubState, panel);
             
             scrubState.OnHourChange.Register(obState.UpdateMeterViewCallback);
             
@@ -138,7 +138,8 @@ namespace Airborne.Observation {
             Find.State(out ManualObservationState mobState);
             DisableManualLogging(mobState);
             
-            // todo: close current notebook state (or go to previous notebook state ?)
+            NotebookUtility.OpenDefaultPage();
+            NotebookUtility.SetNotebookVisibility(Find.State<Notebook>(), false, false);
 
             if (obState.ActiveView is FeatureObservationView) {
                 scrubState.OnHourChange.Deregister(obState.UpdateFeatureViewCallback);

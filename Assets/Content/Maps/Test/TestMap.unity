@@ -1836,6 +1836,38 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 521294023}
+    - target: {fileID: 6966445635350736688, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6966445635350736688, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6966445635350736688, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6966445635350736688, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7232679045240117284, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7232679045240117284, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7232679045240117284, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7232679045240117284, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8808625619220077164, guid: f7c72f3fcfc9ef7409c0be3c7b100ae2, type: 3}
       propertyPath: m_Pivot.x
       value: 0
