@@ -44,5 +44,6 @@ namespace Airborne
         public string SecondaryHeader;
 
         public CanvasGroup FilesGroup;
+        public CanvasGroup WorldGroup;
     }
 }

@@ -19,6 +19,7 @@ namespace Airborne.Building {
         [NonSerialized] public RuntimeResidentDialogState[] ResidentDialogues;
         [NonSerialized] public RuntimeItemState[] Items;
         [NonSerialized] public RuntimeMeterState[] Meters;
+        [NonSerialized] public RuntimePlayerState Player;
 
         [NonSerialized] public BitSet32 EnabledPassages;
         [NonSerialized] public BitSet64 EnabledFeatures;
@@ -58,6 +59,10 @@ namespace Airborne.Building {
         public Symptom Symptom;
         public ResidentTimeBlockFlags Flags;
         public StringHash32 ScriptNode;
+    }
+
+    public struct RuntimePlayerState {
+        public byte RoomIndex;
     }
 
     public struct RuntimeResidentDialogState {

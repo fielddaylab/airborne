@@ -24,6 +24,8 @@ namespace Airborne.Player {
                 BuildingUtility.EnableRoomCamera(Find.State<CameraFocusState>(), roomInstance);
             }
 
+            Find.State<BuildingState>().Player.RoomIndex = roomIndex;
+
             BuildingUtility.SnapObjectToPost(controller.transform, manifest, roomIndex, postIndex);
         }
 
@@ -34,6 +36,8 @@ namespace Airborne.Player {
             if (BuildingUtility.SetActiveRoomIndex(focusState, manifest, roomIndex)) {
                 BuildingUtility.EnableRoomCamera(Find.State<CameraFocusState>(), roomInstance);
             }
+
+            Find.State<BuildingState>().Player.RoomIndex = (byte) roomIndex;
         }
     }
 }

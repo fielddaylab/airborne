@@ -23,7 +23,7 @@ namespace Airborne.Building {
         public const int MaxItems = 32;
         public const int MaxClues = 32;
 
-        public const int MaxMeters = 12;
+        public const int MaxMeters = 6;
 
         public const float FakeViewTilt = 65 * Mathf.Deg2Rad;
         public const float FakeViewTiltYMult = 0.422618261740699f; // cos(FakeViewTilt)

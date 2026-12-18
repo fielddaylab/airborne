@@ -1569,9 +1569,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: a0d1af92594385c4b883b94ad4fec75d, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: DisplayLabel
       value: Stove
       objectReference: {fileID: 0}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.On
+      value: 
+      objectReference: {fileID: 21300000, guid: 1c708322232887944bf293aa996e068c, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.Off
+      value: 
+      objectReference: {fileID: 21300000, guid: 89cd64c1d228f7e4598ceb25e154b18c, type: 3}
     - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: m_Id.m_Source
       value: Stove
@@ -2236,9 +2248,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: b0a0375d64c7e6146b10368a586b7bf0, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: DisplayLabel
       value: Spraycan
       objectReference: {fileID: 0}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.On
+      value: 
+      objectReference: {fileID: 21300000, guid: ab1a54ab8bf729d469bc88e2d26d6403, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.Off
+      value: 
+      objectReference: {fileID: 21300000, guid: bdde70f96d09c0f4d814c9e3bd4a5832, type: 3}
     - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: m_Id.m_Source
       value: Spraycan
@@ -2931,9 +2955,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 2f1e88e704f084f46925b5b73aa91578, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: DisplayLabel
       value: Bedroom Fan
       objectReference: {fileID: 0}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.On
+      value: 
+      objectReference: {fileID: 21300000, guid: 7367869f71ac34d47b0be7181ffd3edf, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.Off
+      value: 
+      objectReference: {fileID: 21300000, guid: bb9bfcd5d2ea51c4689f4b7db08be7d3, type: 3}
     - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: m_Id.m_Source
       value: BedroomFan
@@ -3903,15 +3939,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_Color.b
-      value: 0.6698113
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_Color.g
-      value: 0.18640976
+      value: 0.72156864
       objectReference: {fileID: 0}
     - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_Color.r
-      value: 0.6465648
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1868964202386094832, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_Id.m_Source
@@ -3925,6 +3961,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OlderSister
       objectReference: {fileID: 0}
+    - target: {fileID: 3288676621567488008, guid: 55212022a4dca794daf3678def631c25, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: 9bdbf7de05d0ded4e994ba6efeeafd80, type: 3}
     - target: {fileID: 3288676621567488008, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: DisplayLabel
       value: Older Sister
@@ -4637,9 +4677,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: DefaultIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: c3787980fa0446c42a647fbf898c9c3e, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: DisplayLabel
       value: Furnace
       objectReference: {fileID: 0}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.On
+      value: 
+      objectReference: {fileID: 21300000, guid: 60f8f80641f399846baec3941783b8cf, type: 3}
+    - target: {fileID: 7353101468673338446, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: ActiveStateIcons.Off
+      value: 
+      objectReference: {fileID: 21300000, guid: 2b4a5d1b60bdb3d4088ceee1d4c3f374, type: 3}
     - target: {fileID: 7492010628676868192, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: m_Id.m_Source
       value: Furnace
@@ -4832,18 +4884,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 935746434}
     m_Modifications:
-    - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 453031307063094886, guid: 55212022a4dca794daf3678def631c25, type: 3}
-      propertyPath: m_Color.r
-      value: 0.45121074
-      objectReference: {fileID: 0}
     - target: {fileID: 1868964202386094832, guid: 55212022a4dca794daf3678def631c25, type: 3}
       propertyPath: m_Id.m_Source
       value: Grandma

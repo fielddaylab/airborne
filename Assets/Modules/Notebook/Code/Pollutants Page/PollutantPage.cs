@@ -1,10 +1,12 @@
 using Airborne.Building;
 using Airborne.Features;
 using Airborne.Inventory;
+using Airborne.Player;
 using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
+using Airborne.Tools;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
@@ -33,9 +35,16 @@ namespace Airborne
         private Action[] m_TabClickHandlers;
 
         [NonSerialized] public PollutantDefinition CurrPollutantDef;
-        public GuiButton CreateTheoryButton;
+        [NonSerialized] public int CurrPollutantDefIndex;
 
+        [Header("Theory")]
+        public GuiButton CreateTheoryButton;
         public TMP_Text SymptomCounterText;
+
+        [Header("Meter")]
+        public GuiButton CreateMeterButton;
+        public TMP_Text MeterLabel;
+        public MeterTick[] MeterTicks;
 
         public void OnRegister()
         {
@@ -65,6 +74,7 @@ namespace Airborne
             }
 
             CreateTheoryButton.OnClick.AddListener(() => { PollutantPageUtility.HandleCreateTheoryClicked(this); });
+            CreateMeterButton.OnClick.AddListener(() => { PollutantPageUtility.HandlePlaceMeterClicked(this); });
         }
 
         public void OnDeregister()
@@ -78,6 +88,7 @@ namespace Airborne
             m_TabClickHandlers = null;
 
             CreateTheoryButton.OnClick.RemoveAllListeners();
+            CreateMeterButton.OnClick.RemoveAllListeners();
         }
     }
 
@@ -95,14 +106,13 @@ namespace Airborne
                 {
                     PollutantDefinition def = scenario.CachedPollutantAssets[i];
                     page.PollutantDefinitions[i] = def;
-                    def.PollutantIndex = i;
                     image.sprite = def.PollutantIcon;
                 }
             }
 
             LayoutTabs(page);
 
-            Show(page, page.PollutantDefinitions[0]);
+            Show(page, 0, page.PollutantDefinitions[0]);
         }
 
         public static void HandleCreateTheoryClicked(PollutantPage page)
@@ -116,7 +126,7 @@ namespace Airborne
             }
 
             var theory = Find.State<TheoryState>();
-            TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDef.PollutantIndex);
+            TheoryCreationUtility.SelectPollutant(theory, scenario, page.CurrPollutantDefIndex);
 
             // open theory page
             Find.State(out Notebook notebook);
@@ -144,10 +154,20 @@ namespace Airborne
             );
         }
 
+        public static void HandlePlaceMeterClicked(PollutantPage page) {
+            Find.State(out BuildingState buildingState);
+            Find.State(out MeterPlacementState meterPlacement);
+
+            meterPlacement.MeterPlacementRequested = true;
+            meterPlacement.RequestedMeterRoomIndex = buildingState.Player.RoomIndex;
+            meterPlacement.RequestedMeterPollutantIndex = page.CurrPollutantDefIndex;
+            meterPlacement.RequestedMeterPosition = Find.FirstComponent<PlayerController>().transform.position;
+        }
+
         public static void SelectTab(PollutantPage page, int index)
         {
             page.CurrentTabIndex = index;
-            Show(page, page.PollutantDefinitions[index]);
+            Show(page, index, page.PollutantDefinitions[index]);
         }
         
         public static void LayoutTabs(PollutantPage page)
@@ -170,7 +190,7 @@ namespace Airborne
             }
         }
 
-        public static void Show(PollutantPage page, PollutantDefinition definition)
+        public static void Show(PollutantPage page, int pollutantIndex, PollutantDefinition definition)
         {
             foreach (var slot in page.SymptomIcons)
             {
@@ -190,9 +210,12 @@ namespace Airborne
             SymptomMask minorMask, majorMask;
             Find.State(out InventoryState inventory);
             InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask, out int totalCount);
-            UpdateObservedSymptomsVisuals(page, minorMask, totalCount);
 
             page.CurrPollutantDef = definition;
+            page.CurrPollutantDefIndex = pollutantIndex;
+            
+            UpdateObservedSymptomsVisuals(page, minorMask, totalCount);
+            UpdateMeterPlacementVisuals(page);
         }
 
         private static void PopulateSources(PollutantPage page, FeatureMask mask)
@@ -254,6 +277,27 @@ namespace Airborne
             sb.Append("/");
             sb.Append(scenario.RequiredSymptomObservationCount.ToStringLookup());
             page.SymptomCounterText.SetText(sb.ToString());
+        }
+
+        public static void UpdateMeterPlacementVisuals(PollutantPage page) {
+            Find.State(out BuildingScenario scenario, out InventoryState inventory, out BuildingState buildingState, out BuildingManifest manifest);
+
+            int metersRemaining = scenario.MaxMeters - inventory.MetersUsed;
+            byte usedMetersMask = MeterPlacementUtility.ComputeUsedPollutantMetersInRoom(buildingState.Meters, buildingState.Player.RoomIndex);
+            if (metersRemaining <= 0 || (usedMetersMask & (1u << page.CurrPollutantDefIndex)) != 0) {
+                page.CreateMeterButton.Interactable = false;
+            } else {
+                page.CreateMeterButton.Interactable = true;
+            }
+
+            for(int i = 0; i < metersRemaining; i++) {
+                page.MeterTicks[i].SetFilled(true);
+            }
+            for (int i = metersRemaining; i < page.MeterTicks.Length; i++) {
+                page.MeterTicks[i].SetFilled(false);
+            }
+
+            page.MeterLabel.SetText(page.CurrPollutantDef.DisplayAbbreviation);
         }
 
     }

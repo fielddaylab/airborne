@@ -143,6 +143,7 @@ namespace Airborne
                 SymptomMask minorMask, majorMask;
                 InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask, out int totalCount);
                 PollutantPageUtility.UpdateObservedSymptomsVisuals(Find.State<PollutantPage>(), minorMask, totalCount);
+                PollutantPageUtility.UpdateMeterPlacementVisuals(Find.State<PollutantPage>());
             }
         }
 

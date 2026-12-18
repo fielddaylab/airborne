@@ -335,6 +335,12 @@ namespace Airborne
                 pageConfig.FilesGroup.blocksRaycasts = filesOpen;
                 pageConfig.FilesGroup.interactable = filesOpen;
             }
+
+            if (pageConfig.WorldGroup != null) {
+                pageConfig.WorldGroup.alpha = !filesOpen ? 1 : 0;
+                pageConfig.WorldGroup.blocksRaycasts = !filesOpen;
+                pageConfig.WorldGroup.interactable = !filesOpen;
+            }
         }
 
         public static void OpenDefaultPage()

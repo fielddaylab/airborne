@@ -11,6 +11,7 @@ namespace Airborne.Tools {
         [NonSerialized] public bool MeterPlacementRequested;
         [NonSerialized] public int RequestedMeterRoomIndex;
         [NonSerialized] public int RequestedMeterPollutantIndex;
+        [NonSerialized] public Vector2 RequestedMeterPosition;
     }
 
     static public partial class MeterPlacementUtility {
