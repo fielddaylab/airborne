@@ -68,7 +68,7 @@ namespace Airborne
                 {
                     theoryPage.SourceSlot.Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
                 }
-                theoryPage.Source.Display.SecondaryImage.enabled = false;
+                theoryPage.SourceSlot.Display.SecondaryImage.enabled = false;
 
                 ReevaluateEvidenceSectionVisible(theoryState, theoryPage);
             }
