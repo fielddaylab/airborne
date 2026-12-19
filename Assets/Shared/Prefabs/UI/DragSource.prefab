@@ -230,9 +230,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1675195852256034029}
     m_Modifications:
+    - target: {fileID: 825733526964166654, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3469165019806376025, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727968903018045812, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3818026061277133102, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 4564137561990709850, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
       propertyPath: m_Name
       value: Map Meter Readout
+      objectReference: {fileID: 0}
+    - target: {fileID: 4564137561990709850, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895627718868879928, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 7887054051406432934, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8833652838260330695, guid: d0b6d477b277e8d4eb8b0e9346dd54bd, type: 3}
       propertyPath: m_Pivot.x

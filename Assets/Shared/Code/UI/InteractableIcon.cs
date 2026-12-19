@@ -1,5 +1,6 @@
 using Airborne.Building;
 using Airborne.Inventory;
+using BeauRoutine;
 using BeauUtil;
 using System.Collections;
 using System.Collections.Generic;
@@ -64,7 +65,8 @@ namespace Airborne
 
         public static void SetMainDisplayActive(InteractableIcon interactable, bool active, bool usesSecondary = true)
         {
-            interactable.PrimaryImage.enabled = active;
+            interactable.PrimaryImage.SetAlpha(active ? 1 : 0);
+            // interactable.PrimaryImage.enabled = active;
             if (interactable.SecondaryImage != null) {
                 interactable.SecondaryImage.enabled = active && usesSecondary;
             }
