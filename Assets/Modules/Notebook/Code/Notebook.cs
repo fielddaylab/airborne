@@ -17,6 +17,7 @@ using UnityEngine.UI;
 using BeauRoutine;
 using System.Collections;
 using Airborne.Map;
+using FieldDay.UI;
 
 namespace Airborne
 {
@@ -27,6 +28,7 @@ namespace Airborne
         public TMP_Text PrimaryHeaderText;
         public TMP_Text SecondaryHeaderText;
         public GameObject HeaderGroup;
+        public CanvasInputLayer InputLayer;
 
         //public GuiButton BackButton; // return back from vertical timeline page
         //public GameObject TabGroup;
@@ -45,6 +47,8 @@ namespace Airborne
         public Dictionary<PageCategoryId, NotebookPageConfig> PageLookup;
         [HideInInspector] public PageCategoryId CurrCategoryId;
         [HideInInspector] public StringHash32 CurrSpecifierId;
+
+        [NonSerialized] public Routine HideShowRoutine;
 
         [HideInInspector] public List<VTSResidentDataDisplay> CurrResidentDataAllocations = new List<VTSResidentDataDisplay>();
         [HideInInspector] public List<VTSFeatureDataDisplay> CurrFeatureDataAllocations = new List<VTSFeatureDataDisplay>();
@@ -81,7 +85,7 @@ namespace Airborne
         public IEnumerator<WorkSlicer.Result?> Preload()
         {
             NotebookUtility.OpenDefaultPage();
-            NotebookUtility.SetNotebookVisibility(this, false, false);
+            NotebookUtility.SetNotebookVisibility(this, false, false, true);
 
             yield return null;
         }
@@ -134,10 +138,10 @@ namespace Airborne
         public static void ToggleNotebookVisibility(Notebook notebook)
         {
             bool isShowing = notebook.ToggleButton.GetToggleState();
-            SetNotebookVisibility(notebook, !isShowing, true);
+            SetNotebookVisibility(notebook, !isShowing, true, false);
         }
 
-        public static void SetNotebookVisibility(Notebook notebook, bool makeVisible, bool fromClick)
+        public static void SetNotebookVisibility(Notebook notebook, bool makeVisible, bool fromClick, bool instant)
         {
             if (!fromClick)
             {
@@ -148,24 +152,21 @@ namespace Airborne
             var config = Find.GlobalAsset<NotebookUiConfig>();
             notebook.ToggleButton.ImageGraphic.sprite = makeVisible ? config.ToggleOn : config.ToggleOff;
 
-            notebook.StartCoroutine(SlideTo(notebook, new Vector2(x, 0f), 1f));
+            notebook.InputLayer.SetInputOverride(makeVisible ? null : false);
+
+            if (instant) {
+                notebook.Rect.anchoredPosition = new Vector2(x, notebook.Rect.anchoredPosition.y);
+                notebook.HideShowRoutine.Stop();
+                notebook.ToggleButton.Interactable = true;
+            } else {
+                notebook.ToggleButton.Interactable = false;
+                notebook.HideShowRoutine.Replace(notebook, SlideTo(notebook, new Vector2(x, 0), 0.2f));
+            }
         }
 
         private static IEnumerator SlideTo(Notebook notebook, Vector2 targetPos, float duration)
         {
-            notebook.ToggleButton.Interactable = false;
-            Vector2 startPos = notebook.Rect.anchoredPosition;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
-                notebook.Rect.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
-                yield return null;
-            }
-
-            notebook.Rect.anchoredPosition = targetPos;
+            yield return notebook.Rect.AnchorPosTo(targetPos, duration).Ease(Curve.Smooth);
             notebook.ToggleButton.Interactable = true;
         }
 
@@ -322,7 +323,7 @@ namespace Airborne
             bool onHomePage = GetDefaultPage(notebook, notebook.LastLoopType) == notebook.CurrCategoryId;
             notebook.ReturnButton.gameObject.SetActive(!onHomePage);
 
-            NotebookUtility.SetNotebookVisibility(notebook, true, false);
+            NotebookUtility.SetNotebookVisibility(notebook, true, false, false);
             NotebookUtility.RefreshFilesGroups(notebook, filesCanvas.IsOpen);
         }
 

@@ -43,9 +43,9 @@ namespace Airborne.Scenario {
             roomFocus.DirtyFlags |= RoomDirtyFlags.ResidentAmbient | RoomDirtyFlags.TimeChanged;
             yield return null;
 
-            timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
-
             TimeUtility.QueueLoopStart(timeState);
+
+            timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
         }
 
         /// <summary>
@@ -99,6 +99,8 @@ namespace Airborne.Scenario {
             yield return null;
 
             phaseChange.Hide();
+
+            PollutantPageUtility.UpdateMeterPlacementVisuals(Find.State<PollutantPage>());
 
             timeState.PauseFlags &= ~TimePauseFlags.Transitioning;
             TriggerHourStart(timeState);

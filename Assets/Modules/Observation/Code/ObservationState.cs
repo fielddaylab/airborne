@@ -144,7 +144,7 @@ namespace Airborne.Observation {
             DisableManualLogging(mobState);
             
             NotebookUtility.OpenDefaultPage();
-            NotebookUtility.SetNotebookVisibility(Find.State<Notebook>(), false, false);
+            NotebookUtility.SetNotebookVisibility(Find.State<Notebook>(), false, false, false);
 
             if (obState.ActiveView is FeatureObservationView) {
                 scrubState.OnHourChange.Deregister(obState.UpdateFeatureViewCallback);
