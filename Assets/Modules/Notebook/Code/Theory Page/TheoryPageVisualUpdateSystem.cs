@@ -100,7 +100,7 @@ namespace Airborne
                     }
 
                     // fill slots according to question data
-                    bool submitted = theorySlotsData[i].ObjectType != BuildingObjectType.None;
+                    bool submitted = theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex][i].Type != BuildingObjectType.None;
                     InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
                     InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
 

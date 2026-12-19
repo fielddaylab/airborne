@@ -56,8 +56,8 @@ namespace Airborne
             }
             if ((interactable.TheoryDataType == BuildingObjectType.Meter))
             {
-                // TODO: map Meter id to meter index
-                return -1;
+                // Meter id to meter index
+                return BuildingLookup.GetMeterIndex(manifest, interactable.DataId);
             }
 
             return -1;

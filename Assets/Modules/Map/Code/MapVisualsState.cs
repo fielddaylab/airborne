@@ -293,6 +293,7 @@ namespace Airborne
                 {
                     var newInteractable = pools.InteractableIconPools.Alloc();
                     newInteractable.TheoryDataType = BuildingObjectType.Meter;
+                    newInteractable.DataId = ConstructMeterId(meterIndex);
                     newInteractable.CanInitiateDrag = true;
                     visualsState.ObjectLookup.Add(meterId, newInteractable);
 
