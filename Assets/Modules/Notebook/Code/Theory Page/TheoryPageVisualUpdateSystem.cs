@@ -6,6 +6,7 @@ using Airborne.Schedule;
 using Airborne.Theory;
 using FieldDay;
 using FieldDay.Systems;
+using UnityEngine;
 
 namespace Airborne
 {
@@ -83,130 +84,122 @@ namespace Airborne
                 && (theoryState.SelectedSourceIndex != -1)
                 && (theoryState.SelectedPollutantIndex != -1))
             {
-                for (int q = 0; q < scenario.TheoryQuestions.Length; q++)
+                bool confirmed = (theoryState.ConfirmedTheoryQuestionsMask & (1 << theoryState.SelectedQuestionIndex)) != 0;
+
+                var theorySlotsData = TheoryQuestions.GetSlots(scenario.TheoryQuestions[theoryState.SelectedQuestionIndex]);
+
+                for (int i = 0; i < theorySlotsData.Length; i++)
                 {
-                    // refresh evidence
-                    bool confirmed = (theoryState.ConfirmedTheoryQuestionsMask & (1 << q)) != 0;
-
-                    var theorySlotsData = TheoryQuestions.GetSlots(scenario.TheoryQuestions[q]);
-
-                    for (int i = 0; i < theoryPage.EvidenceSlots.Length; i++)
+                    if (confirmed)
                     {
-                        if (confirmed)
-                        {
-                            DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i].DragReceiver, notebookVisualsConfig.TheoryEvidenceSlotSubmittedColor);
-                        }
-                        else
-                        {
-                            DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i].DragReceiver, notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
-                        }
-
-                        // fill slots according to question data
-                        bool submitted = theoryState.SubmittedTheoryAnswers[q][i].Type != BuildingObjectType.None;
-                        InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
-                        InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
-
-                        if (submitted)
-                        {
-                            // if an answer is submitted, populate with submitted answer
-                            TheoryEvidence answer = theoryState.SubmittedTheoryAnswers[q][i];
-                            switch (answer.Type)
-                            {
-                                case BuildingObjectType.Feature:
-                                    // load icon of feature at index
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Features[answer.ObjectIndex].MapElement.DefaultIcon;
-                                    break;
-                                case BuildingObjectType.Resident:
-                                    // load icon of resident at index
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Residents[answer.ObjectIndex].MapElement.DefaultIcon;
-                                    break;
-                                case BuildingObjectType.Passage:
-                                    // load icon of passage at index
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Passages[answer.ObjectIndex].MapElement.DefaultIcon;
-                                    break;
-                                case BuildingObjectType.Meter:
-                                    // load selected pollutant index into meter display with data at index
-                                    var meterState = buildingState.Meters[answer.ObjectIndex];
-                                    var room = inventory.Rooms[meterState.RoomIndex];
-                                    var measuredPollutantLevel = room.RoomLevels[answer.HourIndex][meterState.PollutantIndex];
-
-                                    UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].DragReceiver.Display.SubDisplay, mapVisualsLookup, meterState.PollutantIndex, measuredPollutantLevel);
-
-                                    InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
-                                    InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            // else populate with the default question requirements
-                            if (i >= theorySlotsData.Length) { continue; }
-
-                            TheoryQuestionSlot question = theorySlotsData[i];
-                            switch (question.ObjectType)
-                            {
-                                case BuildingObjectType.Feature:
-                                    // load selected source icon
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
-                                    break;
-                                case BuildingObjectType.Resident:
-                                    // load default resident icon
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = mapVisualsLookup.DefaultResidentIcon;
-                                    break;
-                                case BuildingObjectType.Passage:
-                                    // load default passage icon
-                                    theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = mapVisualsLookup.DefaultPassageIcon;
-                                    break;
-                                case BuildingObjectType.Meter:
-                                    // load selected pollutant index into meter display
-                                    int pollutantIndex = theoryState.SelectedPollutantIndex;
-                                    var measuredPollutantLevel = 0;
-
-                                    UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].DragReceiver.Display.SubDisplay, mapVisualsLookup, theoryState.SelectedPollutantIndex, measuredPollutantLevel);
-
-                                    InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
-                                    InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-
-                        theoryPage.EvidenceSlots[i].DragReceiver.Fader.alpha = submitted ? 0 : 1;
+                        DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i].DragReceiver, notebookVisualsConfig.TheoryEvidenceSlotSubmittedColor);
+                    }
+                    else
+                    {
+                        DragUtility.SetReceiverBGColor(theoryPage.EvidenceSlots[i].DragReceiver, notebookVisualsConfig.TheoryEvidenceSlotDefaultColor);
                     }
 
-                    // hide/reveal game objects
-                    int numSlots = theorySlotsData.Length;
-                    TheoryPageUtility.RebuildEvidenceLayout(theoryPage, numSlots);
+                    // fill slots according to question data
+                    bool submitted = theorySlotsData[i].ObjectType != BuildingObjectType.None;
+                    InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
+                    InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
+
+                    if (submitted)
+                    {
+                        // if an answer is submitted, populate with submitted answer
+                        TheoryEvidence answer = theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex][i];
+                        switch (answer.Type)
+                        {
+                            case BuildingObjectType.Feature:
+                                // load icon of feature at index
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Features[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Resident:
+                                // load icon of resident at index
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Residents[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Passage:
+                                // load icon of passage at index
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Passages[answer.ObjectIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Meter:
+                                // load selected pollutant index into meter display with data at index
+                                var meterState = buildingState.Meters[answer.ObjectIndex];
+                                var room = inventory.Rooms[meterState.RoomIndex];
+                                var measuredPollutantLevel = room.RoomLevels[answer.HourIndex][meterState.PollutantIndex];
+
+                                UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].DragReceiver.Display.SubDisplay, mapVisualsLookup, meterState.PollutantIndex, measuredPollutantLevel);
+
+                                InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
+                                InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        // else populate with the default question requirements
+                        if (i >= theorySlotsData.Length) { continue; }
+
+                        TheoryQuestionSlot question = theorySlotsData[i];
+                        switch (question.ObjectType)
+                        {
+                            case BuildingObjectType.Feature:
+                                // load selected source icon
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = buildingManifest.Features[theoryState.SelectedSourceIndex].MapElement.DefaultIcon;
+                                break;
+                            case BuildingObjectType.Resident:
+                                // load default resident icon
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = mapVisualsLookup.DefaultResidentIcon;
+                                break;
+                            case BuildingObjectType.Passage:
+                                // load default passage icon
+                                theoryPage.EvidenceSlots[i].DragReceiver.Display.PrimaryImage.sprite = mapVisualsLookup.DefaultPassageIcon;
+                                break;
+                            case BuildingObjectType.Meter:
+                                // load selected pollutant index into meter display
+                                int pollutantIndex = theoryState.SelectedPollutantIndex;
+                                var measuredPollutantLevel = 0;
+
+                                UIMeterUtility.Populate(theoryPage.EvidenceSlots[i].DragReceiver.Display.SubDisplay, mapVisualsLookup, theoryState.SelectedPollutantIndex, measuredPollutantLevel);
+
+                                InteractableIconUtility.SetMainDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, false);
+                                InteractableIconUtility.SetSubDisplayActive(theoryPage.EvidenceSlots[i].DragReceiver.Display, true);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+
+                    theoryPage.EvidenceSlots[i].DragReceiver.Fader.alpha = submitted ? 0 : 1;
                 }
+
+                // hide/reveal game objects
+                int numSlots = theorySlotsData.Length;
+                TheoryPageUtility.RebuildEvidenceLayout(theoryPage, numSlots);
             }
             if ((theoryPage.UpdateFlags & TheoryVisualUpdateFlags.Question) != 0)
             {
-                for (int q = 0; q < scenario.TheoryQuestions.Length; q++)
+                // refresh questions
+                for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
                 {
-                    // refresh questions
-                    for (int i = 0; i < theoryPage.QuestionSelectionBtns.Length; i++)
+                    // check confirmed mask flags
+                    bool confirmed = (theoryState.ConfirmedTheoryQuestionsMask & (1 << i)) != 0;
+
+                    if (confirmed)
                     {
-                        // check confirmed mask flags
-                        bool confirmed = (theoryState.ConfirmedTheoryQuestionsMask & (1 << i)) != 0;
-
-                        if (confirmed)
-                        {
-                            theoryPage.QuestionSelectionBtns[q].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionSubmittedColor;
-                        }
-                        else
-                        {
-                            theoryPage.QuestionSelectionBtns[q].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
-                        }
+                        theoryPage.QuestionSelectionBtns[i].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionSubmittedColor;
                     }
-
-                    // hide/reveal game objects
-                    int numQuestions = scenario.TheoryQuestions.Length;
-                    TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
+                    else
+                    {
+                        theoryPage.QuestionSelectionBtns[i].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
+                    }
                 }
 
+                // hide/reveal game objects
+                int numQuestions = scenario.TheoryQuestions.Length;
+                TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
             }
 
             if (theoryPage.AllCorrect)
