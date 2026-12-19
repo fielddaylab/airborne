@@ -49,6 +49,10 @@ namespace Airborne
 
         public GuiButton CheckEvidenceBtn;
 
+        public CanvasGroup YouWin;
+
+        public bool AllCorrect;
+
         public void OnDeregister()
         {
             DiscardBtn.OnClick.RemoveAllListeners();
@@ -148,24 +152,28 @@ namespace Airborne
             TheoryPage theoryPage = Find.State<TheoryPage>();
             TheoryState theoryState = Find.State<TheoryState>();
             BuildingScenario scenario = Find.State<BuildingScenario>();
+            BuildingManifest manifest = Find.State<BuildingManifest>();
+
+            if(!TheoryCreationUtility.CanSubmit(theoryState, scenario, manifest))
+            {
+                return;
+            }
 
             // check evidence
-            bool correct = true;
-            ref TheoryQuestionData question = ref theoryState.TheoryQuestions[theoryState.SelectedQuestionIndex];
-            var slots = TheoryQuestions.GetSlots(scenario.TheoryQuestions[theoryState.SelectedQuestionIndex]);
+            bool allCorrect = true;
 
-            for (int i = 0; i < slots.Length; i++)
+            for (int i = 0; i < scenario.TheoryQuestions.Length; i++)
             {
-                // TODO: check TheoryQuestion.cs requirements
-                if (!question[i].Equals(theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex][i]))
+                bool isCorrect = TheoryUtility.CheckQuestion(theoryState, scenario, manifest, i);
+                if (!isCorrect)
                 {
-                    correct = false;
+                    allCorrect = false;
                 }
             }
 
             theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Question | TheoryVisualUpdateFlags.Evidence;
 
-            theoryState.ConfirmedTheoryQuestionsMask = (byte)Bits.Set((uint)theoryState.ConfirmedTheoryQuestionsMask, theoryState.SelectedQuestionIndex, correct);
+            theoryPage.AllCorrect = allCorrect;
         }
 
         public static void ResetQuestionsAndEvidenceToDefault(TheoryPage theoryPage, NotebookUiConfig notebookVisualsConfig)

@@ -46,11 +46,8 @@ namespace Airborne
                                                      int currHour)
         {
             // apply data if dragged data is accepted in this slot
-            if (toInsert.TheoryDataType != receiver.AcceptedDataType) { return; }
+            // if (toInsert.TheoryDataType != receiver.AcceptedDataType) { return; }
             if (receiver.IsLocked) { return; }
-
-            // populate receiver
-            DragUtility.ReplicateIconData(toInsert, receiver.Display);
 
             // differentiate between source slot and evidence slots
             if (receiver.SlotType == TheorySlotType.Claim)
@@ -61,20 +58,18 @@ namespace Airborne
                     Find.State(out TheoryPage theoryPage);
                     theoryPage.UpdateFlags |= TheoryVisualUpdateFlags.Source;
                 }
+
+                // populate receiver
+                DragUtility.ReplicateIconData(toInsert, receiver.Display);
             }
             else
             {
-                // Load data into TheoryState question data at correct slot
-                var questionData = theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex];
+                int objectIndex = InteractableIconUtility.GetIndexOfInteractable(manifest, toInsert);
 
-                // modify question data
-                int objIndex = InteractableIconUtility.GetIndexOfInteractable(manifest, toInsert);
-                var evidenceData = TheoryEvidence.Create(receiver.AcceptedDataType, objIndex, currHour);
+                bool wasSet = TheoryCreationUtility.SetEvidence(theoryState, toInsert.TheoryDataType, scenario, objectIndex, currHour, receiver.SlotIndex, manifest, inventory, timeRange);
 
-                TheoryCreationUtility.SetEvidence(theoryState, toInsert.TheoryDataType, scenario, objIndex, currHour, theoryState.SelectedQuestionIndex, receiver.SlotIndex, manifest, inventory, timeRange);
-
-                questionData[receiver.SlotIndex] = evidenceData;
-                theoryState.SubmittedTheoryAnswers[theoryState.SelectedQuestionIndex] = questionData;
+                // populate receiver
+                DragUtility.ReplicateIconData(toInsert, receiver.Display);
             }
         }
 

@@ -48,12 +48,12 @@ namespace Airborne.Theory {
         }
 
         public static bool SetEvidence(TheoryState theory, BuildingObjectType objectType, BuildingScenario scenario,
-            int objectIndex, int hourIndex, int questionIndex, int slotIndex,
+            int objectIndex, int hourIndex, int slotIndex,
             BuildingManifest manifest, InventoryState inventory, TimeScheduler timeRange) {
-            if (!IsValidQuestionSlot(theory, scenario, questionIndex, slotIndex)) {
+            if (!IsValidQuestionSlot(theory, scenario, theory.SelectedQuestionIndex, slotIndex)) {
                 return false;
             }
-            TheoryQuestionSlot slot = TheoryQuestions.GetSlots(scenario.TheoryQuestions[questionIndex])[slotIndex];
+            TheoryQuestionSlot slot = TheoryQuestions.GetSlots(scenario.TheoryQuestions[theory.SelectedQuestionIndex])[slotIndex];
             if (objectType != slot.ObjectType) {
                 return false;
             }
@@ -61,9 +61,9 @@ namespace Airborne.Theory {
                 return false;
             }
 
-            ref TheoryQuestionData question = ref theory.TheoryQuestions[questionIndex];
+            ref TheoryQuestionData question = ref theory.TheoryQuestions[theory.SelectedQuestionIndex];
             question[slotIndex] = TheoryEvidence.Create(objectType,objectIndex,hourIndex);
-            ClearConfirmedQuestion(theory, questionIndex);
+            ClearConfirmedQuestion(theory, theory.SelectedQuestionIndex);
             return true;
         }
 
