@@ -48,7 +48,7 @@ namespace Airborne
         public static void ReplicateIconData(InteractableIcon copyFrom, InteractableIcon copyTo)
         {
             copyTo.PrimaryImage.sprite = copyFrom.PrimaryImage.sprite;
-            if (copyFrom.SecondaryImage != null) { copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage.sprite; }
+            copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage != null ? copyFrom.SecondaryImage.sprite : null;
             copyTo.CanInitiateDrag = false;
             copyTo.PageCategory = copyFrom.PageCategory;
             copyTo.DataId = copyFrom.DataId;
@@ -70,7 +70,11 @@ namespace Airborne
                     copyTo.SubDisplay.Blocks[i].Img.sprite = copyFrom.SubDisplay.Blocks[i].Img.sprite;
                     copyTo.SubDisplay.Blocks[i].Img.color = copyFrom.SubDisplay.Blocks[i].Img.color;
                 }
-            }   
+            }
+            else
+            {
+                copyTo.SubDisplay.gameObject.SetActive(false);
+            }
         }
     }
 }

@@ -4,8 +4,11 @@ using Airborne.Player;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
+using BeauRoutine;
 using FieldDay;
 using FieldDay.Systems;
+using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace Airborne
@@ -204,7 +207,7 @@ namespace Airborne
 
             if (theoryPage.AllCorrect)
             {
-                theoryPage.YouWin.alpha = 1;
+                theoryPage.WinStateRoutine.Replace(theoryPage, TheoryPageUtility.ShowWinningPage(theoryPage));
             }
 
             // clear update flags

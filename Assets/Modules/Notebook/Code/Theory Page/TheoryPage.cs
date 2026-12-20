@@ -1,6 +1,7 @@
 using Airborne.Building;
 using Airborne.Scenario;
 using Airborne.Theory;
+using BeauRoutine;
 using BeauUtil;
 using FieldDay;
 using FieldDay.SharedState;
@@ -50,6 +51,7 @@ namespace Airborne
         public GuiButton CheckEvidenceBtn;
 
         public CanvasGroup YouWin;
+        [NonSerialized] public Routine WinStateRoutine;
 
         public bool AllCorrect;
 
@@ -214,6 +216,15 @@ namespace Airborne
 
             // rebuild layout with active objects
             theoryPage.EvidenceLayout.RebuildLayout();
+        }
+
+        public static IEnumerator ShowWinningPage(TheoryPage page)
+        {
+            CanvasGroup winPage = page.YouWin;
+            winPage.blocksRaycasts = false;
+            yield return winPage.FadeTo(1, 0.2f);
+            yield return 1.5f;
+            yield return winPage.FadeTo(0, 0.2f);
         }
     }
 }
