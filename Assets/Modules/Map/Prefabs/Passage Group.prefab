@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 418406239416572136}
   - component: {fileID: 206256458586826718}
   - component: {fileID: 4961400734768157672}
-  m_Layer: 5
+  m_Layer: 14
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 4583579331068090177}
   - component: {fileID: 2939328173864873049}
   - component: {fileID: 8741945089213843863}
-  m_Layer: 5
+  m_Layer: 14
   m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 6357634342892532301}
   - component: {fileID: 5976660532564218099}
   - component: {fileID: 8133652910761686193}
-  m_Layer: 5
+  m_Layer: 14
   m_Name: Passage Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -212,7 +212,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 220e5c35bcc2d2845a621f151fc6ca02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PassageIndex: 0
+  PassageName:
+    m_Source: 
+    m_HashValue: 0
   BG: {fileID: 8741945089213843863}
   Icon: {fileID: 4961400734768157672}
   PassageType: 0

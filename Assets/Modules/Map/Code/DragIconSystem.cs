@@ -103,7 +103,7 @@ namespace Airborne
                             break;
                         }
 
-                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponentInParent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 
                         // found interactable (does not require draggable)
@@ -152,7 +152,7 @@ namespace Airborne
                             break;   
                         }
 
-                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponent<InteractableIcon>();
+                        hitIcon = dragState.RaycastResults[i].gameObject.GetComponentInParent<InteractableIcon>();
                         if (hitIcon == null) { continue; }
 
                         if (hitIcon.CanInitiateDrag)

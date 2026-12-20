@@ -1,4 +1,5 @@
 using Airborne.Building;
+using Airborne.Inventory;
 using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
@@ -94,7 +95,7 @@ namespace Airborne.Theory {
         }
 
         private static int GetSourceRoom(TheoryState theory, BuildingManifest manifest) {
-            return manifest.Features[theory.SelectedPollutantIndex].ParentRoom.Index;
+            return manifest.Features[theory.SelectedSourceIndex].ParentRoom.Index;
         }
 
         private static int GetRoom(TheoryEvidence evidence, BuildingManifest manifest) {
@@ -136,9 +137,16 @@ namespace Airborne.Theory {
 
         private static bool TryGetMeterReading(int meterIndex, int hour, out int room, out int level) {
             // TODO
-            room = BuildingConsts.NullIndex;
+            Find.State(
+                out BuildingState building,
+                out InventoryState inventory);
+            var meter = building.Meters[meterIndex];
+
+            room = meter.RoomIndex;
             level = 0;
-            return false;
+            if (room == BuildingConsts.NullIndex) return false;
+            level = inventory.Rooms[room].RoomLevels[hour][meter.PollutantIndex];
+            return true;
         }
     }
 }

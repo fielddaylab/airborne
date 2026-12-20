@@ -1,4 +1,6 @@
+using Airborne.Building;
 using BeauPools;
+using FieldDay;
 using FieldDay.SharedState;
 using System;
 using System.Collections;
@@ -46,22 +48,29 @@ namespace Airborne
         public static void ReplicateIconData(InteractableIcon copyFrom, InteractableIcon copyTo)
         {
             copyTo.PrimaryImage.sprite = copyFrom.PrimaryImage.sprite;
-            copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage.sprite;
+            if (copyFrom.SecondaryImage != null) { copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage.sprite; }
             copyTo.CanInitiateDrag = false;
             copyTo.PageCategory = copyFrom.PageCategory;
             copyTo.DataId = copyFrom.DataId;
             copyTo.TheoryDataType = copyFrom.TheoryDataType;
+            if (copyFrom.TheoryDataType == BuildingObjectType.Passage && copyFrom.TryGetComponent(out MapPassage mapPassage))
+            {
+                copyTo.DataId = BuildingLookup.GetPassageId(Find.State<BuildingManifest>(), mapPassage.PassageIndex);
+            }
 
             // generate sub-display for meters
-            copyTo.SubDisplay.gameObject.SetActive(copyFrom.SubDisplay.gameObject.activeInHierarchy);
-            copyTo.SubDisplay.FrameImg.sprite = copyFrom.SubDisplay.FrameImg.sprite;
-            copyTo.SubDisplay.Label.color = copyFrom.SubDisplay.Label.color;
-            copyTo.SubDisplay.Label.SetText(copyFrom.SubDisplay.Label.text);
-            for (int i = 0; i < copyFrom.SubDisplay.Blocks.Length; i++)
+            if (copyFrom.SubDisplay != null)
             {
-                copyTo.SubDisplay.Blocks[i].Img.sprite = copyFrom.SubDisplay.Blocks[i].Img.sprite;
-                copyTo.SubDisplay.Blocks[i].Img.color = copyFrom.SubDisplay.Blocks[i].Img.color;
-            }
+                copyTo.SubDisplay.gameObject.SetActive(copyFrom.SubDisplay.gameObject.activeInHierarchy);
+                copyTo.SubDisplay.FrameImg.sprite = copyFrom.SubDisplay.FrameImg.sprite;
+                copyTo.SubDisplay.Label.color = copyFrom.SubDisplay.Label.color;
+                copyTo.SubDisplay.Label.SetText(copyFrom.SubDisplay.Label.text);
+                for (int i = 0; i < copyFrom.SubDisplay.Blocks.Length; i++)
+                {
+                    copyTo.SubDisplay.Blocks[i].Img.sprite = copyFrom.SubDisplay.Blocks[i].Img.sprite;
+                    copyTo.SubDisplay.Blocks[i].Img.color = copyFrom.SubDisplay.Blocks[i].Img.color;
+                }
+            }   
         }
     }
 }

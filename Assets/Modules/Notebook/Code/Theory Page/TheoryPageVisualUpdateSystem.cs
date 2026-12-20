@@ -204,7 +204,7 @@ namespace Airborne
 
             if (theoryPage.AllCorrect)
             {
-                theoryPage.YouWin.alpha = 0;
+                theoryPage.YouWin.alpha = 1;
             }
 
             // clear update flags

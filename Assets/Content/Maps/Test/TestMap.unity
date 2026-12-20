@@ -4854,6 +4854,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1442659592}
     - target: {fileID: 1321502938249682331, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
+      propertyPath: Flags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321502938249682331, guid: 08a42216c68a50049917be6e852d7c5c, type: 3}
       propertyPath: FeatureType
       value: 1
       objectReference: {fileID: 0}
