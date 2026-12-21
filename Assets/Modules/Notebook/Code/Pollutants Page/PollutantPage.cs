@@ -240,6 +240,8 @@ namespace Airborne
         public static void SelectTab(PollutantPage page, int index)
         {
             page.CurrentTabIndex = index;
+            Find.State(out MapVisualsState mapVisuals);
+            mapVisuals.VisualsNeedUpdate = true;
             Show(page, index, page.PollutantDefinitions[index]);
         }
         

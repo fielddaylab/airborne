@@ -175,17 +175,17 @@ namespace Airborne
             visualsState.AllMapRooms[roomIndex].MissingMeterGroup.gameObject.SetActive(!anyMeters);
         }
 
-        public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock)
+        public static void RefreshResidentVisuals(MapVisualsState visualsState, StringHash32 residentId, ResidentTimeBlock timeBlock, bool hasObservedResident, bool hasObservedResidentDetails)
         {
             var interactable = visualsState.ObjectLookup[residentId];
-            InteractableIconUtility.SetMainDisplayActive(interactable, true);
+            InteractableIconUtility.SetMainDisplayActive(interactable, hasObservedResident);
             InteractableIconUtility.SetSubDisplayActive(interactable, false);
 
             // update resident location
             visualsState.AllMapRooms[timeBlock.RoomIndex].ResidentsToAccommodate.Add(residentId);
 
             // update resident symptoms
-            if (timeBlock.Symptom.Type != Pollutants.SymptomType.None)
+            if (hasObservedResidentDetails && timeBlock.Symptom.Type != Pollutants.SymptomType.None)
             {
                 var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
                 var symptomVisualsEntry = symptomVisualsConfig.GetEntry(timeBlock.Symptom.Type);
@@ -313,7 +313,7 @@ namespace Airborne
         public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, InventoryState inventory, BuildingManifest buildingManifest, int roomIndex, int currHour, int pollutantIndex, int pollutantLevel)
         {
             MapRoom mapRoom = visualsState.AllMapRooms[roomIndex];
-            bool pollutantPresent = pollutantLevel > 0 || (inventory.Rooms[roomIndex].ObservedScanaryMask & (1 << currHour)) != 0;
+            bool pollutantPresent = pollutantLevel > 0;
             if (pollutantPresent)
             {
                 mapRoom.ConcentrationOverlayGroup.gameObject.SetActive(true);

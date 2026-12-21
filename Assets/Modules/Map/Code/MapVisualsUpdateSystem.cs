@@ -64,7 +64,8 @@ namespace Airborne
                     StringHash32 residentId = BuildingLookup.GetResidentId(buildingManifest, i);
                     Resident residentInstance = buildingManifest.Residents[i];
                     ResidentTimeline residentTimeline = scheduler.DefaultResidentTimelines[i]; // TODO: ensure timelines are indexed the same (residents in the same order) as building manifest and buildingState
-                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[currHourIndex]);
+                    ResidentInventory residentInventory = inventory.Residents[i];
+                    MapVisualsUtility.RefreshResidentVisuals(visualsState, residentId, residentTimeline[currHourIndex], (residentInventory.ObservedPositionMask & (1 << currHourIndex)) != 0, (residentInventory.ObservedSymptomOrDialogueMask & (1 << currHourIndex)) != 0);
                 }
 
                 // update features
