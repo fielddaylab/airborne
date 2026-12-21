@@ -1,9 +1,11 @@
 using Airborne.Building;
 using Airborne.Inventory;
 using Airborne.Player;
+using Airborne.Pollutants;
 using Airborne.Scenario;
 using Airborne.Schedule;
 using Airborne.Theory;
+using BeauPools;
 using BeauRoutine;
 using FieldDay;
 using FieldDay.Systems;
@@ -198,6 +200,15 @@ namespace Airborne
                     {
                         theoryPage.QuestionSelectionBtns[i].ImageGraphic.color = notebookVisualsConfig.TheoryQuestionDefaultColor;
                     }
+                }
+
+                PollutantDefinition pollutantDef = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex];
+                FeatureInstance feature = theoryState.SelectedSourceIndex >= 0 ? buildingManifest.Features[theoryState.SelectedSourceIndex] : null;
+                TheoryQuestionType questionType = scenario.TheoryQuestions[theoryState.SelectedQuestionIndex];
+
+                using (PooledStringBuilder psb = PooledStringBuilder.Create()) {
+                    TheoryQuestions.FormatQuestion(psb, questionType, pollutantDef, feature);
+                    theoryPage.QuestionText.SetText(psb);
                 }
 
                 // hide/reveal game objects

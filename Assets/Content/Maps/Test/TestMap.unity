@@ -5350,7 +5350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4781280207562245682, guid: 6ca33a720f8267349ae03f3ead151e35, type: 3}
       propertyPath: RequiredObservationCount
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4781280207562245682, guid: 6ca33a720f8267349ae03f3ead151e35, type: 3}
       propertyPath: Pollutants.Array.data[0].m_HashValue

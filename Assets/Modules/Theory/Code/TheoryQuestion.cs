@@ -4,6 +4,7 @@
 
 using Airborne.Building;
 using Airborne.Inventory;
+using Airborne.Pollutants;
 using Airborne.Schedule;
 using BeauUtil;
 using BeauUtil.Debugger;
@@ -12,6 +13,7 @@ using FieldDay.Collections;
 using FieldDay.SharedState;
 using System;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Airborne.Theory {
     public enum TheoryQuestionType : byte {
@@ -72,6 +74,29 @@ namespace Airborne.Theory {
 
         public static TheoryQuestionSlot[] GetSlots(TheoryQuestionType type) {
             return TheoryQuestionSlots[(int) type];
+        }
+
+        public static void FormatQuestion(StringBuilder sb, TheoryQuestionType type, PollutantDefinition pollutant, FeatureInstance source) {
+            switch (type) {
+                case TheoryQuestionType.PollutantWithActiveSource:
+                    sb.Append("<b>").Append(pollutant.DisplayAbbreviation).Append("<b> Present when <b>");
+                    if (source) {
+                        sb.Append(source.MapElement.DisplayLabel);
+                    } else {
+                        sb.Append("Source");
+                    }
+                    sb.Append("</b> active?");
+                    break;
+                case TheoryQuestionType.PollutantWithMinorSymptom:
+                    sb.Append("<b>").Append(pollutant.DisplayAbbreviation).Append("<b> Present for <b>Minor Symptom</b>?");
+                    break;
+                case TheoryQuestionType.PollutantWithMajorSymptom:
+                    sb.Append("<b>").Append(pollutant.DisplayAbbreviation).Append("<b> Present for <b>Major Symptom</b>?");
+                    break;
+                case TheoryQuestionType.PassageFromSourceToVictim:
+                    sb.Append("Passage from Source to Victim?");
+                    break;
+            }
         }
     }
 }
