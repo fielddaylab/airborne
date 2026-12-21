@@ -5,6 +5,7 @@ using Airborne.Schedule;
 using BeauUtil;
 using FieldDay;
 using FieldDay.Scenes;
+using FieldDay.Scripting;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
 using System.Collections.Generic;
@@ -72,6 +73,8 @@ namespace Airborne
     {
         public static void SyncVisuals(FilesUi filesCanvas)
         {
+            bool wasOpen = filesCanvas.OpenGroup.blocksRaycasts;
+
             filesCanvas.OpenGroup.alpha = filesCanvas.IsOpen ? 1 : 0;
             filesCanvas.OpenGroup.blocksRaycasts = filesCanvas.IsOpen;
             filesCanvas.OpenGroup.interactable = filesCanvas.IsOpen;
@@ -144,6 +147,16 @@ namespace Airborne
                 InventoryUtility.GatherObservedSymptoms(inventory, out minorMask, out majorMask);
                 PollutantPageUtility.UpdateObservedSymptomsVisuals(Find.State<PollutantPage>(), minorMask | majorMask, PollutantPageUtility.CountValidObservationsForCurrentPage(Find.State<PollutantPage>()));
                 PollutantPageUtility.UpdateMeterPlacementVisuals(Find.State<PollutantPage>());
+            }
+
+            if (!Game.Scenes.IsMainLoading()) {
+                if (filesCanvas.IsOpen != wasOpen) {
+                    if (filesCanvas.IsOpen) {
+                        ScriptUtility.Trigger("OnCaseFilesOpened");
+                    } else {
+                        ScriptUtility.Trigger("OnCaseFilesClosed");
+                    }
+                }
             }
         }
 

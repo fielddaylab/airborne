@@ -101,3 +101,12 @@ Hey, you okay Grandma?
 @trigger    OnLook
 @who        Vent.BaseToK
 {@Player}   Feels like some air is flowing into here...
+
+// Onboarding
+
+:: Onboarding.Start
+@trigger    OnLoopStart
+@once
+@cutscene
+@style  Header
+Someone will end up a <b>Victim</b> at the end of the day. Let's try to find their <b>Major Symptom</b>...
