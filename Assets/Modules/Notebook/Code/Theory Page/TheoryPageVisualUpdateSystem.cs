@@ -202,18 +202,21 @@ namespace Airborne
                     }
                 }
 
-                PollutantDefinition pollutantDef = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex];
-                FeatureInstance feature = theoryState.SelectedSourceIndex >= 0 ? buildingManifest.Features[theoryState.SelectedSourceIndex] : null;
-                TheoryQuestionType questionType = scenario.TheoryQuestions[theoryState.SelectedQuestionIndex];
+                if (theoryState.SelectedPollutantIndex >= 0) {
 
-                using (PooledStringBuilder psb = PooledStringBuilder.Create()) {
-                    TheoryQuestions.FormatQuestion(psb, questionType, pollutantDef, feature);
-                    theoryPage.QuestionText.SetText(psb);
+                    PollutantDefinition pollutantDef = scenario.CachedPollutantAssets[theoryState.SelectedPollutantIndex];
+                    FeatureInstance feature = theoryState.SelectedSourceIndex >= 0 ? buildingManifest.Features[theoryState.SelectedSourceIndex] : null;
+                    TheoryQuestionType questionType = scenario.TheoryQuestions[theoryState.SelectedQuestionIndex];
+
+                    using (PooledStringBuilder psb = PooledStringBuilder.Create()) {
+                        TheoryQuestions.FormatQuestion(psb, questionType, pollutantDef, feature);
+                        theoryPage.QuestionText.SetText(psb);
+                    }
+
+                    // hide/reveal game objects
+                    int numQuestions = scenario.TheoryQuestions.Length;
+                    TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
                 }
-
-                // hide/reveal game objects
-                int numQuestions = scenario.TheoryQuestions.Length;
-                TheoryPageUtility.RebuildQuestionLayout(theoryPage, numQuestions);
             }
 
             if (theoryPage.AllCorrect)

@@ -119,15 +119,13 @@ namespace Airborne
                 }
 
                 // update pollutants
+                int selectedPollutantIndex = Find.State<PollutantPage>().CurrentTabIndex;
                 for (int i = 0; i < inventory.Rooms.Length; i++)
                 {
                     RecordedRoomLevels roomLevels = inventory.Rooms[i].RoomLevels;
                     var currRoomLevel = roomLevels[currHourIndex];
 
-                    for (int p = 0; p < BuildingConsts.MaxPollutants; p++)
-                    {
-                        MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, inventory, buildingManifest, currHourIndex, p, currRoomLevel[p]);
-                    }
+                    MapVisualsUtility.RefreshPollutantVisuals(visualsState, visualsLookup, inventory, buildingManifest, i, currHourIndex, selectedPollutantIndex, currRoomLevel[selectedPollutantIndex]);
                 }
 
                 // update rooms

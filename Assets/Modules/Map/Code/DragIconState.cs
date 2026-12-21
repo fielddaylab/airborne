@@ -49,6 +49,7 @@ namespace Airborne
         {
             copyTo.PrimaryImage.sprite = copyFrom.PrimaryImage.sprite;
             copyTo.SecondaryImage.sprite = copyFrom.SecondaryImage != null ? copyFrom.SecondaryImage.sprite : null;
+            copyTo.SecondaryImage.enabled = copyFrom.SecondaryImage != null ? copyFrom.SecondaryImage.enabled : false;
             copyTo.CanInitiateDrag = false;
             copyTo.PageCategory = copyFrom.PageCategory;
             copyTo.DataId = copyFrom.DataId;

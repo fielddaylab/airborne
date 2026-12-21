@@ -8,6 +8,7 @@ using FieldDay.Scenes;
 using FieldDay.Scripting;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -22,7 +23,8 @@ namespace Airborne
         public InteractableIcon GoalIcon;
         public TMP_Text GoalText;
 
-        [HideInInspector] public bool IsOpen;
+        [NonSerialized] public bool IsOpen;
+        [NonSerialized] public bool EnabledScrubbing;
 
         #region IRegistration
         public void OnDeregister()
@@ -153,8 +155,19 @@ namespace Airborne
                 if (filesCanvas.IsOpen != wasOpen) {
                     if (filesCanvas.IsOpen) {
                         ScriptUtility.Trigger("OnCaseFilesOpened");
+                        TimeUtility.Pause(timeState, TimePauseFlags.CaseFiles);
+                        if (!scrubTimeState.Scrubbing) {
+                            filesCanvas.EnabledScrubbing = true;
+                            TimeUtility.StartScrubbing(timeState, scrubTimeState, Find.Panel<TimelinePanel>());
+                        } else {
+                            filesCanvas.EnabledScrubbing = false;
+                        }
                     } else {
                         ScriptUtility.Trigger("OnCaseFilesClosed");
+                        TimeUtility.Resume(timeState, TimePauseFlags.CaseFiles);
+                        if (filesCanvas.EnabledScrubbing) {
+                            TimeUtility.EndScrubbing(timeState, scrubTimeState, Find.Panel<TimelinePanel>());
+                        }
                     }
                 }
             }

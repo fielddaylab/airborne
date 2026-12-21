@@ -11,9 +11,11 @@ using BeauPools;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.Scenes;
 using FieldDay.SharedState;
 using FieldDay.UI.Widgets;
 using System;
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -22,7 +24,7 @@ using UnityEngine.UI;
 
 namespace Airborne
 {
-    public class PollutantPage : SharedStateComponent, IRegistrationCallbacks
+    public class PollutantPage : SharedStateComponent, IRegistrationCallbacks, IScenePreload
     {
         public NotebookTab[] Tabs;
         public TMP_Text NameText;
@@ -90,6 +92,15 @@ namespace Airborne
 
             CreateTheoryButton.OnClick.RemoveAllListeners();
             CreateMeterButton.OnClick.RemoveAllListeners();
+        }
+
+        IEnumerator<WorkSlicer.Result?> IScenePreload.Preload() {
+            Find.State(out BuildingScenario scenario);
+
+            for (int i = scenario.MaxMeters; i < MeterTicks.Length; i++) {
+                MeterTicks[i].gameObject.SetActive(false);
+            }
+            return null;
         }
     }
 

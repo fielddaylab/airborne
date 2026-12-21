@@ -15,7 +15,7 @@ MonoBehaviour:
   Category: 2
   Symptoms: 1076
   FeatureSources: 24592
-  SensorySigns: 
+  SensorySigns: Often a "sharp" chemical smell
   DisplayName: Volatile Organic Compounds
   DisplayAbbreviation: VOCs
   PollutantIcon: {fileID: 21300000, guid: 79f9101f7a13cf94a87b9162c26a3389, type: 3}

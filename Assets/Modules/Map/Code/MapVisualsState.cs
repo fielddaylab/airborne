@@ -91,6 +91,7 @@ namespace Airborne
                 newInteractable.DataId = buildingManifest.ResidentNames[i];
                 newInteractable.TheoryDataType = BuildingObjectType.Resident;
                 newInteractable.CanInitiateDrag = true;
+                newInteractable.SecondaryImage.enabled = false;
                 ObjectLookup.Add(buildingManifest.ResidentNames[i], newInteractable);
 
                 // init visuals
@@ -103,6 +104,7 @@ namespace Airborne
                 newInteractable.DataId = buildingManifest.FeatureNames[i];
                 newInteractable.TheoryDataType = BuildingObjectType.Feature; // TODO: include all sources
                 newInteractable.CanInitiateDrag = true;
+                newInteractable.SecondaryImage.enabled = false;
                 ObjectLookup.Add(buildingManifest.FeatureNames[i], newInteractable);
 
                 // save which room this feature goes in so that room can lay them all out
@@ -188,6 +190,7 @@ namespace Airborne
                 var symptomVisualsConfig = Find.GlobalAsset<SymptomVisualsConfig>();
                 var symptomVisualsEntry = symptomVisualsConfig.GetEntry(timeBlock.Symptom.Type);
                 interactable.SecondaryImage.sprite = symptomVisualsEntry.Icon;
+                interactable.SecondaryImage.enabled = true;
             }
             else
             {
@@ -198,7 +201,7 @@ namespace Airborne
         public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled, bool isObserved, FeatureIconSet iconSet)
         {
             var interactable = visualsState.ObjectLookup[featureId];
-            InteractableIconUtility.SetMainDisplayActive(interactable, true);
+            InteractableIconUtility.SetMainDisplayActive(interactable, true, false);
             InteractableIconUtility.SetSubDisplayActive(interactable, false);
 
             // update features on/off
@@ -307,23 +310,17 @@ namespace Airborne
             }
         }
 
-        public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, InventoryState inventory, BuildingManifest buildingManifest, int currHour, int pollutantIndex, int pollutantLevel)
+        public static void RefreshPollutantVisuals(MapVisualsState visualsState, MapVisualsLookup visualsLookup, InventoryState inventory, BuildingManifest buildingManifest, int roomIndex, int currHour, int pollutantIndex, int pollutantLevel)
         {
-            // update pollutant dispersion
-            for (int i = 0; i < visualsState.AllMapRooms.Length; i++)
+            MapRoom mapRoom = visualsState.AllMapRooms[roomIndex];
+            bool pollutantPresent = pollutantLevel > 0 || (inventory.Rooms[roomIndex].ObservedScanaryMask & (1 << currHour)) != 0;
+            if (pollutantPresent)
             {
-                if (i >= buildingManifest.Rooms.Length) { continue; } // TEMP skip until all rooms are defined
-
-                bool pollutantPresent = (inventory.Rooms[i].ObservedScanaryMask >> currHour & 1) == 1;
-
-                if (pollutantPresent)
-                {
-                    visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(true);
-                }
-                else
-                {
-                    visualsState.AllMapRooms[i].ConcentrationOverlayGroup.gameObject.SetActive(false);
-                }
+                mapRoom.ConcentrationOverlayGroup.gameObject.SetActive(true);
+            }
+            else
+            {
+                mapRoom.ConcentrationOverlayGroup.gameObject.SetActive(false);
             }
         }
 
