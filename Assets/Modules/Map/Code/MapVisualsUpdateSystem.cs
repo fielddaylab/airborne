@@ -73,8 +73,9 @@ namespace Airborne
                     StringHash32 featureId = BuildingLookup.GetFeatureId(buildingManifest, i);
                     FeatureTimeline featureTimeline = scheduler.DefaultFeatureTimelines[i];
                     bool isEnabled = ((featureTimeline.EnabledMask >> currHourIndex) & 1) == 1;
+                    bool isObserved = inventory.FeaturesObserved.IsSet(i);
                     FeatureInstance featureInstance = buildingManifest.Features[i];
-                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, featureInstance.MapElement.ActiveStateIcons);
+                    MapVisualsUtility.RefreshFeatureVisuals(visualsState, featureId, isEnabled, isObserved, featureInstance.MapElement.ActiveStateIcons);
                 }
 
                 // update passages
@@ -84,8 +85,9 @@ namespace Airborne
                     PassageTimeline passageTimeline = scheduler.DefaultPassageTimelines[i];
                     PassageInstance passageInstance = buildingManifest.Passages[i];
                     bool isOpen = ((passageTimeline.EnabledMask >> currHourIndex) & 1) == 1;
+                    bool isObserved = inventory.PassagesRevealedBits.IsSet(i);
 
-                    if (passageInstance.IsBidirectional)
+                    if (!visualsState.TwoIconPassagesMask.IsSet(i))
                     {
                         MapVisualsUtility.RefreshPassageVisuals(visualsState, passageId, isOpen);
                     }

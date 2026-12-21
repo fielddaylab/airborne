@@ -48,6 +48,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2839129230880974195, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839129230880974195, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2887562464599630323, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -72,6 +80,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway
       objectReference: {fileID: 0}
+    - target: {fileID: 6910444726481013865, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e35f6fdc4182eb842af6dde5c25cffcc, type: 3}
+    - target: {fileID: 6910444726481013865, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910444726481013865, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910444726481013865, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Size.x
       value: 2
@@ -81,8 +105,12 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295871347766687655, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_Offset.y
-      value: -0.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8705007501122612177, guid: 4963cfc6a18727b46ba32aedaf99f26a, type: 3}
       propertyPath: m_LocalPosition.y

@@ -1,4 +1,4 @@
-// #define SIM_DIFFUSION_DEBUG
+#define SIM_DIFFUSION_DEBUG
 
 using System;
 using System.Runtime.InteropServices;

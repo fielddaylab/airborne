@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 293490d854c8c3c48a2a6c5af6f72586, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 462682079bf31064fa04d0a93c140d0a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -192,12 +192,44 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4039061067727327634, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -10.000015
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039061067727327634, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -9.999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039061067727327634, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 159.79997
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4039061067727327634, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 63.09998
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308188020951447303, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4320767208757140400, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -227,14 +259,54 @@ PrefabInstance:
       propertyPath: m_text
       value: Stove
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 6639605296359607124, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 6535971286348253314, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5975587882569108407, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2478856546254687093}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 949718146897692635, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5381334934394353434}
   m_SourcePrefab: {fileID: 100100000, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+--- !u!1 &4062488300104319304 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 949718146897692635, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}
+  m_PrefabInstance: {fileID: 3841227480982767251}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5381334934394353434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4062488300104319304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: c6de12638c889f141b73a00df962a763, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!224 &7467889084268760356 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5975587882569108407, guid: bd4ffa9c9ccece04eab59928e75bb536, type: 3}

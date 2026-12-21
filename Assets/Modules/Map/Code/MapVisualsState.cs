@@ -42,6 +42,8 @@ namespace Airborne
         [HideInInspector] public MapRoom[] AllMapRooms;
         [HideInInspector] public MapPassage[] AllMapPassages;
 
+        [NonSerialized] public BitSet64 TwoIconPassagesMask;
+
         [Header("Map Movement")]
         public RectTransform MapContent;
         public RectTransform MapViewport;
@@ -75,7 +77,8 @@ namespace Airborne
                     i++;
                 }
             }
-            
+
+            TwoIconPassagesMask = passagesWithTwoIcons;
 
             // construct a lookup of residentId to InteractableIcon, featureId to InteractableIcon, etc.
             // also include keys to the baked interactables like passageways
@@ -108,8 +111,6 @@ namespace Airborne
             }
             // passages
             for (int i = 0; i < AllMapPassages.Length; i++) {
-                if (i >= buildingManifest.Passages.Length) { continue; } // TEMP skip until all passages are defined
-
                 int passageIndex = AllMapPassages[i].PassageIndex;
                 if (!passagesWithTwoIcons[passageIndex]) {
                     ObjectLookup.Add(buildingManifest.PassageNames[passageIndex], AllMapPassages[i].Interactable);
@@ -194,7 +195,7 @@ namespace Airborne
             }
         }
 
-        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled, FeatureIconSet iconSet)
+        public static void RefreshFeatureVisuals(MapVisualsState visualsState, StringHash32 featureId, bool isEnabled, bool isObserved, FeatureIconSet iconSet)
         {
             var interactable = visualsState.ObjectLookup[featureId];
             InteractableIconUtility.SetMainDisplayActive(interactable, true);
@@ -203,14 +204,14 @@ namespace Airborne
             // update features on/off
             interactable.PrimaryImage.sprite = isEnabled ? iconSet.On : iconSet.Off;
 
-            // TODO: features don't show up on map until player has observed them
+            interactable.PrimaryImage.enabled = isObserved;
         }
 
         public static void RefreshPassageVisuals(MapVisualsState visualsState, StringHash32 passageId, bool isOpen)
         {
             if (!visualsState.ObjectLookup.ContainsKey(passageId))
             {
-                Debug.LogWarning("[MapVisualsState] Passage in the map has no matching instance in the scene!");
+                Debug.LogWarningFormat("[MapVisualsState] Passage in the map '{0}' has no matching instance in the scene!", passageId.ToDebugString());
                 return;
             }
 
